@@ -7,3 +7,7 @@ tags:
   - "Agent"
   - "Python"
 ---
+
+# AI智能应用开发-Agent与RAG
+
+> Agent、RAG、LangChain、LangGraph 与保险顾问项目课程讲义。
