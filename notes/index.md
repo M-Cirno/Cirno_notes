@@ -39,10 +39,6 @@ features:
     details: Agent、RAG、LangChain、LangGraph 与保险顾问项目。
     link: /AI智能应用开发-Agent与RAG/
     linkText: 进入笔记
-  - title: AI 全栈开发基础-Python
-    details: Python 基础、AI 应用实战与课程作业。
-    link: /课程资料/AI全栈开发基础-Python/
-    linkText: 进入笔记
   - title: Java 后端开发-轻客管家
     details: 第 1–13 章讲义、接口文档与项目资料。
     link: /Java后端开发-轻客管家/

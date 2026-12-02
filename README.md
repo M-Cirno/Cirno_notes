@@ -64,7 +64,7 @@ https://m-cirno.github.io/Cirno_notes/
 └─ pnpm-lock.yaml                      依赖锁文件
 ```
 
-`notes/` 下目前约有 300 篇 Markdown，一级栏目为首页上展示的七个内容分类。
+`notes/` 下目前约有 300 篇 Markdown，一级栏目为首页上展示的六个内容分类。
 
 ## 快速开始
 
