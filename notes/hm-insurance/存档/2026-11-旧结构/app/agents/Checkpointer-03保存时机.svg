@@ -1,0 +1,56 @@
+<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Checkpointer 保存快照的时机</title>
+<desc>框架在每个 super-step 结束后调用 aput 保存快照，节点内的写操作先攒在 writes 里；aupdate_state 是额外的手动写入点。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="300" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">核心时机：每个 super-step 结束，框架自动拍一次快照</text>
+
+<rect x="40" y="44" width="120" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="100" y="63" font-size="10" font-weight="500" fill="#0C447C" text-anchor="middle">super-step 1</text>
+<text x="100" y="79" font-size="9" fill="#185FA5" text-anchor="middle">router 节点</text>
+
+<path d="M160 66L196 66" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="178" y="59" font-size="9" fill="#534AB7" text-anchor="middle">aput</text>
+
+<rect x="200" y="44" width="130" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="265" y="63" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">快照 #1</text>
+<text x="265" y="79" font-size="9" fill="#534AB7" text-anchor="middle">checkpoints 一行</text>
+
+<path d="M330 66L366 66" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="370" y="44" width="120" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="430" y="63" font-size="10" font-weight="500" fill="#0C447C" text-anchor="middle">super-step 2</text>
+<text x="430" y="79" font-size="9" fill="#185FA5" text-anchor="middle">子图 / 工具节点</text>
+
+<path d="M490 66L526 66" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="508" y="59" font-size="9" fill="#534AB7" text-anchor="middle">aput</text>
+
+<rect x="530" y="44" width="110" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="585" y="63" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">快照 #2</text>
+<text x="585" y="79" font-size="9" fill="#534AB7" text-anchor="middle">parent=#1</text>
+
+<text x="40" y="118" font-size="10" fill="#5F5E5A">parent_checkpoint_id 把快照串成链——这就是断点恢复和历史回放的基础</text>
+
+<path d="M40 136L640 136" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="160" font-size="11" font-weight="500" fill="#0F6E56">另外两个写入点</text>
+
+<rect x="40" y="172" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="192" font-size="10" font-weight="500" fill="#04342C">aput_writes（框架自动）</text>
+<text x="56" y="212" font-size="9" fill="#0F6E56">节点产生的待应用写入，先落 writes 表</text>
+
+<rect x="350" y="172" width="290" height="54" rx="8" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="366" y="192" font-size="10" font-weight="500" fill="#412402">aupdate_state（你手动调）</text>
+<text x="366" y="212" font-size="9" fill="#854F0B">stream 结束后补写 additional_info，也触发一次保存</text>
+
+<path d="M40 246L640 246" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="270" font-size="10" fill="#A32D2D">一轮对话可能写多次：router 后一次 · 子图每个节点后一次 · 工具后一次 · 补写引用再一次</text>
+<text x="40" y="290" font-size="10" fill="#5F5E5A">writer() 不触发任何保存——它只走事件流，这一点最容易搞混</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 680 440" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>会话状态存储的四种主要方案</title>
+<desc>前端持有、自建消息表、Redis、Checkpointer 四种会话存储方案对比，本项目选择 PostgresSaver。</desc><style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs><rect x="0" y="0" width="680" height="440" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="15" font-weight="500" fill="#26215C">会话状态存在哪：四种方案，四种代价</text>
+<rect x="40" y="46" width="292" height="92" rx="10" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="68" font-size="12" font-weight="500" fill="#2C2C2A">A　前端持有，后端无状态</text>
+<text x="56" y="88" font-size="11" font-weight="500" fill="#3B6D11">+ 扩展最容易、实现最简单</text>
+<text x="56" y="108" font-size="11" font-weight="500" fill="#A32D2D">− 每轮重传浪费 token，刷新/换设备丢</text>
+<text x="56" y="127" font-size="11" fill="#5F5E5A">适合：一次性问答、demo</text>
+<rect x="348" y="46" width="292" height="92" rx="10" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="364" y="68" font-size="12" font-weight="500" fill="#2C2C2A">B　自建消息表 + 手动组装</text>
+<text x="364" y="88" font-size="11" font-weight="500" fill="#3B6D11">+ 完全可控、可审计、可查询</text>
+<text x="364" y="108" font-size="11" font-weight="500" fill="#A32D2D">− 只存消息不存状态，中断恢复要自己写</text>
+<text x="364" y="127" font-size="11" fill="#5F5E5A">适合：强审计需求的系统</text>
+<rect x="40" y="150" width="292" height="92" rx="10" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="172" font-size="12" font-weight="500" fill="#2C2C2A">D　Redis + TTL</text>
+<text x="56" y="192" font-size="11" font-weight="500" fill="#3B6D11">+ 极快、临时会话自动回收</text>
+<text x="56" y="212" font-size="11" font-weight="500" fill="#A32D2D">− 引入新组件，长期历史留不住</text>
+<text x="56" y="231" font-size="11" fill="#5F5E5A">适合：客服类短期会话</text>
+<rect x="348" y="150" width="292" height="92" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="364" y="172" font-size="12" font-weight="500" fill="#04342C">C　Checkpointer（本项目选）✓</text>
+<text x="364" y="192" font-size="11" font-weight="500" fill="#0F6E56">+ 存完整图状态，原生中断续接</text>
+<text x="364" y="212" font-size="11" font-weight="500" fill="#A32D2D">− 绑定 LangGraph，SQL 查询不灵活</text>
+<text x="364" y="231" font-size="11" fill="#0F6E56">适合：有人工确认/恢复的 Agent</text>
+<rect x="40" y="262" width="600" height="162" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="284" font-size="13" font-weight="500" fill="#26215C">选 C 的决定性理由：要记的不只是"消息"，而是"整个图的进度"</text>
+<text x="56" y="309" font-size="12" fill="#534AB7">① 业务要"中途确认方案再继续"——前端确认弹窗就是 interrupt，恢复必须靠 Checkpointer</text>
+<text x="56" y="333" font-size="12" fill="#534AB7">② 已有 PG，PostgresSaver 不引入新组件；规模适中，不值得为会话单独上 Redis</text>
+<text x="56" y="357" font-size="12" fill="#534AB7">③ 会话要长期保留（用户回来看历史方案），PG 持久化比前端持有/Redis TTL 合适</text>
+<text x="56" y="381" font-size="12" fill="#534AB7">④ 若强审计是硬需求，方案 B 更合适——但本项目重心在流程恢复，不在会话分析</text>
+<text x="56" y="406" font-size="11" fill="#3C3489">注意：Checkpointer 这里的选择，会在第四章流程编排再次发挥作用——同一状态快照服务两个业务问题。</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>关键字匹配流程与原生工具调用的对比</title>
+<desc>关键字匹配意图识别覆盖不了自由表达，原生 function calling 让模型自主判断。本项目工具少、意图不确定，选原生工具调用。</desc><style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs><rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="15" font-weight="500" fill="#26215C">关键字匹配会漏，原生 tool calling 能兜住自由表达</text>
+<rect x="40" y="46" width="292" height="200" rx="10" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="68" font-size="13" font-weight="500" fill="#2C2C2A">方案 A：关键字匹配意图</text>
+<text x="56" y="92" font-size="11" fill="#5F5E5A">if "条款" in 问题 → 查条款</text>
+<text x="56" y="112" font-size="11" fill="#5F5E5A">elif "方案" in 问题 → 配方案</text>
+<text x="56" y="140" font-size="11" font-weight="500" fill="#3B6D11">+ 可控、可预测、零决策成本</text>
+<text x="56" y="162" font-size="11" font-weight="500" fill="#A32D2D">− 用户不按关键字说话</text>
+<text x="56" y="182" font-size="11" fill="#5F5E5A">「我得过肝炎」→ 无"条款"二字</text>
+<text x="56" y="200" font-size="11" fill="#A32D2D">→ 漏检，答非所问</text>
+<text x="56" y="226" font-size="11" fill="#5F5E5A">适合：用词固定的菜单式客服</text>
+<rect x="348" y="46" width="292" height="200" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="364" y="68" font-size="13" font-weight="500" fill="#26215C">方案 B：原生 tool calling ✓</text>
+<text x="364" y="92" font-size="11" fill="#534AB7">模型读 tools schema 自己判断</text>
+<text x="364" y="112" font-size="11" fill="#534AB7">该查条款就查，该配方案就配</text>
+<text x="364" y="140" font-size="11" font-weight="500" fill="#0F6E56">+ 覆盖自由表达，不用穷举意图</text>
+<text x="364" y="162" font-size="11" font-weight="500" fill="#0F6E56">+ 结构化参数由服务端保证</text>
+<text x="364" y="182" font-size="11" fill="#534AB7">「我得过肝炎」→ 模型重写成</text>
+<text x="364" y="200" font-size="11" fill="#534AB7">专业 query 查条款工具</text>
+<text x="364" y="226" font-size="11" fill="#5F5E5A">主流模型几乎都原生支持 = 事实标准</text>
+<rect x="40" y="262" width="600" height="122" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="284" font-size="13" font-weight="500" fill="#04342C">为什么不选多 Agent（方案 C）</text>
+<text x="56" y="308" font-size="12" fill="#0F6E56">当前就两个工具、一个角色，拆多 Agent 是过度设计——token 和延迟白白翻倍，调试还更难</text>
+<text x="56" y="332" font-size="12" fill="#0F6E56">user_id 用 ToolRuntime 注入：模型看不到身份、无法伪造，安全边界清晰</text>
+<text x="56" y="356" font-size="12" fill="#0F6E56">关键字匹配能覆盖的，tool calling 都能覆盖；反过来不成立——业务不确定性决定选后者</text>
+<text x="56" y="377" font-size="11" fill="#3C3489">关键：模型原生 function calling 已是标配，这是选型前提——不需要自己造解析层。</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg viewBox="0 0 680 312" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>号段模式的双 buffer 预取</title>
+<desc>服务启动时从数据库领一个号段，内存里递增发号；消耗到阈值时异步预取下一段放进备用 buffer，当前段用完立刻切换，避免取号时卡顿。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="312" rx="12" fill="#F1EFE8"/>
+
+<rect x="40" y="42" width="180" height="60" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="130" y="64" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">数据库号段表</text>
+<text x="130" y="84" font-size="10" fill="#185FA5" text-anchor="middle">max_id=2000, step=1000</text>
+
+<path d="M220 72L268 72" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="244" y="60" font-size="10" fill="#534AB7" text-anchor="middle">领取</text>
+
+<rect x="272" y="34" width="368" height="152" rx="10" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="288" y="56" font-size="11" font-weight="500" fill="#2C2C2A">服务进程内存</text>
+
+<text x="288" y="82" font-size="10" fill="#5F5E5A">当前号段</text>
+<rect x="348" y="68" width="130" height="28" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="413" y="86" font-size="10" font-weight="500" fill="#04342C" text-anchor="middle">[1, 1000]</text>
+<rect x="348" y="68" width="52" height="28" rx="4" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="374" y="86" font-size="10" fill="#04342C" text-anchor="middle">已发</text>
+<text x="490" y="82" font-size="10" fill="#A32D2D">↑ 发到 200 触发预取</text>
+
+<text x="288" y="118" font-size="10" fill="#5F5E5A">备用号段</text>
+<rect x="348" y="104" width="130" height="28" rx="4" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="413" y="122" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">[1001, 2000]</text>
+<text x="490" y="118" font-size="10" fill="#534AB7">异步加载，不阻塞发号</text>
+
+<path d="M348 152L478 152" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="288" y="156" font-size="10" fill="#0F6E56">用完切换</text>
+<text x="288" y="176" font-size="10" fill="#5F5E5A">切换只换指针，微秒级，无 DB 等待</text>
+
+<path d="M40 208L640 208" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="232" font-size="11" font-weight="500" fill="#26215C">双 buffer 解决什么问题</text>
+<text x="40" y="254" font-size="10" fill="#5F5E5A">单段模式：号发完了才去 DB 取，那一次请求要等一次 DB 往返（几十毫秒），并发一高就堆积</text>
+<text x="40" y="274" font-size="10" fill="#5F5E5A">双 buffer：提前在后台把下一段取好，切换时只换内存指针，发号耗时恒定在微秒级</text>
+<text x="40" y="296" font-size="10" fill="#854F0B">代价：重启会浪费当前段剩余未发的号，出现 ID 空洞——短链不在乎空洞，只要求唯一</text>
+</svg>

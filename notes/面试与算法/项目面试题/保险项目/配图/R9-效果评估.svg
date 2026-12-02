@@ -1,0 +1,32 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>没有标注集，就没有调优基线</title>
+<desc>四个指标各看一面；单题 Recall 会退化成 0/1。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">没有标注集，就没有调优基线</text>
+<rect x="40" y="52" width="600" height="104" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="54" y="72" font-size="11" font-weight="500" fill="#0C447C">四个指标</text>
+<text x="54" y="90" font-size="9" fill="#0C447C">Hit Rate@k：前 k 条里有没有正确答案    → 命中题数 / 总题数</text>
+<text x="54" y="106" font-size="9" fill="#0C447C">Recall@k：覆盖了多少相关条款        → 命中数 / 标注相关总数</text>
+<text x="54" y="122" font-size="9" fill="#0C447C">MRR：第一个正确答案排得多靠前      → 平均(1 / 首次命中排名)</text>
+<text x="54" y="138" font-size="9" fill="#0C447C">NDCG@k：考虑位置与分级相关性      → 折损累计增益 / 理想增益</text>
+<rect x="40" y="170" width="290" height="76" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="54" y="190" font-size="11" font-weight="500" fill="#412402">单条 query 的陷阱</text>
+<text x="54" y="208" font-size="9" fill="#412402">一个问题通常只有一个正确条款</text>
+<text x="54" y="224" font-size="9" fill="#412402">此时 Recall@k 退化成 0/1，等价于 Hit Rate</text>
+<rect x="350" y="170" width="290" height="76" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="364" y="190" font-size="11" font-weight="500" fill="#04342C">算例（40 题 top-5）</text>
+<text x="364" y="208" font-size="9" fill="#04342C">命中 30 题 → Hit Rate@5 = 0.75</text>
+<text x="364" y="224" font-size="9" fill="#04342C">第1名22题/第2名5题/第3名3题 → MRR≈0.64</text>
+<rect x="40" y="262" width="600" height="54" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="54" y="282" font-size="11" font-weight="500" fill="#2C2C2A">现状与最小可行方案</text>
+<text x="54" y="300" font-size="9" fill="#2C2C2A">现状：没标注集没脚本，靠人工抽查；方案：挑 30-50 题标注 section_path，脚本跑 retrieve 比对</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">没有基线，任何参数改动都无法判断是变好还是变坏。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">五个着力点只有 Query / 召回 / 排序这三层改检索指标。</text>
+</svg>

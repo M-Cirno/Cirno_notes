@@ -1,0 +1,48 @@
+<svg viewBox="0 0 680 440" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>AI 回复的两条外发路径</title>
+<desc>节点内 LLM 的 token 流由 writer 主动发到 custom 事件，不写 State；节点 return 的完整消息经 ChannelWrite 走主线，边界合并后才由 values 事件推出。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="440" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">同一次 LLM 调用，两条路互不自动同步</text>
+<rect x="40" y="48" width="200" height="84" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="140" y="70" font-size="11" font-weight="500" fill="#042C53" text-anchor="middle">节点内部</text>
+<text x="140" y="94" font-size="9" fill="#0C447C" text-anchor="middle">llm.astream()</text>
+<text x="140" y="114" font-size="9" fill="#185FA5" text-anchor="middle">同一个 token 流</text>
+<path d="M244 66 L280 66" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="262" y="58" font-size="9" fill="#534AB7" text-anchor="middle">旁路</text>
+<path d="M244 112 L280 112" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="262" y="128" font-size="9" fill="#185FA5" text-anchor="middle">主线</text>
+<rect x="284" y="48" width="196" height="40" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="382" y="65" font-size="9" fill="#26215C" text-anchor="middle">writer(token)</text>
+<text x="382" y="80" font-size="9" fill="#534AB7" text-anchor="middle">主动发 custom 事件</text>
+<rect x="284" y="94" width="196" height="40" rx="6" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="382" y="111" font-size="9" fill="#412402" text-anchor="middle">return messages</text>
+<text x="382" y="126" font-size="9" fill="#854F0B" text-anchor="middle">节点结束产完整消息</text>
+<path d="M484 66 L510 66" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="514" y="46" width="126" height="42" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="577" y="63" font-size="9" fill="#26215C" text-anchor="middle">stream.put</text>
+<text x="577" y="79" font-size="9" fill="#534AB7" text-anchor="middle">custom 即时</text>
+<path d="M484 112 L510 112" fill="none" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="514" y="92" width="126" height="42" rx="6" fill="#FFFFFF" stroke="#BA7517" stroke-width="0.5"/>
+<text x="577" y="109" font-size="9" fill="#412402" text-anchor="middle">ChannelWrite</text>
+<text x="577" y="125" font-size="9" fill="#854F0B" text-anchor="middle">等边界合并</text>
+<rect x="40" y="152" width="600" height="60" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="172" font-size="10" font-weight="500" fill="#501313">两边不会自动同步</text>
+<text x="56" y="192" font-size="9" fill="#A32D2D">writer 发出去的 token 不进 State；return 的完整消息不会变成逐字事件</text>
+<text x="56" y="206" font-size="9" fill="#A32D2D">要逐字显示又要留档，必须显式做两件事：逐块 writer＋节点末尾返回完整消息</text>
+<rect x="40" y="226" width="600" height="70" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="246" font-size="10" font-weight="500" fill="#04342C">主线走到边界之后</text>
+<text x="56" y="266" font-size="9" fill="#04342C">task.writes → aput_writes 落过程 → apply_writes 合并 → channel 版本 +1</text>
+<text x="56" y="284" font-size="9" fill="#0F6E56">下一个 super-step 的 values / messages 事件才把新状态推给外部</text>
+<rect x="40" y="310" width="600" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="330" font-size="10" font-weight="500" fill="#042C53">外部拿到的三样东西</text>
+<text x="56" y="350" font-size="9" fill="#0C447C">values 事件：每步之后的完整 State　messages 事件：写进 messages 的回复</text>
+<text x="56" y="368" font-size="9" fill="#0C447C">custom 事件：writer 主动发的内容，必须挂 CustomTransformer 才出现</text>
+<text x="40" y="412" font-size="9" fill="#5F5E5A">项目的 additional_info 把两条路在业务层接起来：工具 writer 发 SSE，流结束后 service 层 aupdate_state 补写回 State</text>
+<text x="40" y="430" font-size="9" fill="#5F5E5A">这个衔接由应用代码完成，框架不会自动把 custom 事件落成状态</text>
+</svg>

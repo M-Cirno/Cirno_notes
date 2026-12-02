@@ -1,0 +1,42 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>MinerU 站内两个签发凭证的入口</title>
+<desc>右上角登录进入上海人工智能实验室统一认证体系，生成的密钥不能用于 MinerU API；导航栏 API 管理页面创建的 token 才是文档解析接口认可的凭证。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="28" font-size="15" font-weight="500" fill="#26215C">同一个域名，两个入口，两种凭证</text>
+
+<rect x="240" y="46" width="200" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="340" y="68" font-size="12" font-weight="500" fill="#0C447C" text-anchor="middle">mineru.net</text>
+<text x="340" y="82" font-size="10" fill="#185FA5" text-anchor="middle">同一个账号登录</text>
+
+<path d="M290 90L180 120" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M390 90L500 120" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="122" width="280" height="120" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="144" font-size="12" font-weight="500" fill="#501313">右上角 → 上海人工智能实验室 用户认证体系</text>
+<text x="56" y="166" font-size="11" fill="#A32D2D">生成的是统一认证体系的密钥</text>
+<text x="56" y="186" font-size="11" fill="#A32D2D">格式也是 40 位，肉眼分不出</text>
+<text x="56" y="208" font-size="11" font-weight="500" fill="#501313">→ 用于 MinerU API 报 401</text>
+<text x="56" y="228" font-size="11" fill="#A32D2D">A0202 user authenticate failed</text>
+
+<rect x="360" y="122" width="280" height="120" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="376" y="144" font-size="12" font-weight="500" fill="#04342C">导航栏 → API / API 管理</text>
+<text x="376" y="166" font-size="11" fill="#0F6E56">创建的是 MinerU 文档解析 API 的 token</text>
+<text x="376" y="186" font-size="11" fill="#0F6E56">Authorization: Bearer &lt;token&gt;</text>
+<text x="376" y="208" font-size="11" font-weight="500" fill="#04342C">→ 这才是接口认的凭证</text>
+<text x="376" y="228" font-size="11" fill="#0F6E56">正常创建解析任务</text>
+
+<rect x="40" y="264" width="600" height="60" rx="10" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="286" font-size="12" font-weight="500" fill="#3C3489">快速判断：看返回的 msgCode</text>
+<text x="56" y="308" font-size="11" fill="#5F5E5A">A0202 = 值不对（先查入口是否正确）　｜　A0211 = 过期了（才需要重新生成）</text>
+
+<rect x="40" y="336" width="600" height="46" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="356" font-size="12" font-weight="500" fill="#26215C">排查技巧：拿"故意乱写同样长度"的字符串对照请求</text>
+<text x="56" y="374" font-size="11" fill="#534AB7">若两者返回完全一致，说明服务端认不出该值——问题在 token 本身，不在代码、路径或请求格式。</text>
+</svg>

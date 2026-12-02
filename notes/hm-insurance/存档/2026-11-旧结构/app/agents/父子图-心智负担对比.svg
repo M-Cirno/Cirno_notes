@@ -1,0 +1,46 @@
+<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Day06 与 Day11 开发者需要手动管理的内容对比</title>
+<desc>Day06 只需提供模型和工具，框架管理循环和状态；Day11 需要手动定义状态字段、路由跳转、子图嵌入、消息流和中断恢复。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="300" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="28" font-size="12" font-weight="500" fill="#0F6E56">Day06 单 Agent：框架全包，你只填两个参数</text>
+<rect x="40" y="40" width="600" height="72" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="62" font-size="10" fill="#04342C">你提供的：model + tools + system_prompt</text>
+<text x="56" y="82" font-size="10" fill="#0F6E56">框架管的：ReAct 循环、messages 累积、tool_calls 回填、Checkpointer、流式</text>
+<text x="56" y="102" font-size="10" fill="#0F6E56">State 只有 messages——你几乎不碰状态</text>
+
+<text x="40" y="144" font-size="12" font-weight="500" fill="#A32D2D">Day11 父子图：以下全变成你手动管</text>
+
+<rect x="40" y="156" width="188" height="58" rx="8" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="176" font-size="10" font-weight="500" fill="#501313">① State 设计</text>
+<text x="56" y="194" font-size="9" fill="#A32D2D">5 个字段 + reducer</text>
+<text x="56" y="207" font-size="9" fill="#A32D2D">谁写、怎么合并</text>
+
+<rect x="246" y="156" width="188" height="58" rx="8" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="262" y="176" font-size="10" font-weight="500" fill="#501313">② 路由与跳转</text>
+<text x="262" y="194" font-size="9" fill="#A32D2D">Command 的 goto</text>
+<text x="262" y="207" font-size="9" fill="#A32D2D">条件边替代循环</text>
+
+<rect x="452" y="156" width="188" height="58" rx="8" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="468" y="176" font-size="10" font-weight="500" fill="#501313">③ 子图嵌入</text>
+<text x="468" y="194" font-size="9" fill="#A32D2D">父图节点 = 编译后的图</text>
+<text x="468" y="207" font-size="9" fill="#A32D2D">消息怎么冒泡</text>
+
+<rect x="40" y="222" width="188" height="58" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="242" font-size="10" font-weight="500" fill="#412402">④ 跨轮状态</text>
+<text x="56" y="260" font-size="9" fill="#854F0B">previous / active</text>
+<text x="56" y="273" font-size="9" fill="#854F0B">上一轮 → 这一轮</text>
+
+<rect x="246" y="222" width="188" height="58" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="262" y="242" font-size="10" font-weight="500" fill="#412402">⑤ 中断与恢复</text>
+<text x="262" y="260" font-size="9" fill="#854F0B">interrupt / resume</text>
+<text x="262" y="273" font-size="9" fill="#854F0B">前端回传 decision</text>
+
+<rect x="452" y="222" width="188" height="58" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="468" y="242" font-size="10" font-weight="500" fill="#412402">⑥ 流式穿透</text>
+<text x="468" y="260" font-size="9" fill="#854F0B">namespace / subgraph</text>
+<text x="468" y="273" font-size="9" fill="#854F0B">子图消息到前端</text>
+
+<text x="40" y="298" font-size="10" fill="#854F0B">难度不在某个概念，而在六件事同时出现，且彼此耦合</text>
+</svg>

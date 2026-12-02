@@ -1,0 +1,94 @@
+<svg viewBox="0 0 680 700" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>三轮对话触发 Checkpointer 保存的完整时间线</title>
+<desc>第一轮寒暄规则命中保存两次，第二轮路由进子图并多轮工具调用保存多次，第三轮工具内 interrupt 挂起、resume 后落库再补写引用。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="700" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="24" font-size="13" font-weight="500" fill="#26215C">三轮对话，15 次快照写入</text>
+<text x="40" y="42" font-size="9" fill="#5F5E5A">数据取自项目真实会话 14a7c08b，step 号可从 checkpoints.metadata 里核到</text>
+
+<rect x="40" y="54" width="600" height="120" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="74" font-size="11" font-weight="500" fill="#0C447C">第 1 轮「你好」— 正则命中，不进子图</text>
+
+<circle cx="76" cy="96" r="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="1.5"/>
+<text x="76" y="100" font-size="9" fill="#0C447C" text-anchor="middle">1</text>
+<text x="94" y="100" font-size="9" fill="#0C447C">step=-1  input  __start__</text>
+<text x="300" y="100" font-size="9" fill="#5F5E5A">用户输入落盘，parent 为空（会话的第一个快照）</text>
+
+<circle cx="76" cy="126" r="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="1.5"/>
+<text x="76" y="130" font-size="9" fill="#0C447C" text-anchor="middle">2</text>
+<text x="94" y="130" font-size="9" fill="#0C447C">step=0   loop   branch:to:router + messages</text>
+<text x="300" y="130" font-size="9" fill="#5F5E5A">router 跑完：active=chitchat，写到 branch:to:END</text>
+
+<text x="56" y="156" font-size="9" fill="#A32D2D">寒暄走规则短路，所以只 2 次；如果进 chitchat 子图会多 3~4 次</text>
+
+<rect x="40" y="184" width="600" height="196" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="204" font-size="11" font-weight="500" fill="#04342C">第 2 轮「达尔文12号的等待期是多久」— 路由进子图，多轮工具</text>
+
+<circle cx="76" cy="226" r="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="76" y="230" font-size="9" fill="#04342C" text-anchor="middle">3</text>
+<text x="94" y="230" font-size="9" fill="#04342C">step=2   input  __start__（根）</text>
+<text x="330" y="230" font-size="9" fill="#5F5E5A">新输入追加，parent 指向上一个快照</text>
+
+<circle cx="76" cy="254" r="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="76" y="258" font-size="9" fill="#04342C" text-anchor="middle">4</text>
+<text x="94" y="258" font-size="9" fill="#04342C">step=2   loop   branch:to:router（根）</text>
+<text x="330" y="258" font-size="9" fill="#5F5E5A">router 判出 recommendation_plan</text>
+
+<circle cx="76" cy="282" r="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="76" y="286" font-size="9" fill="#04342C" text-anchor="middle">5</text>
+<text x="94" y="286" font-size="9" fill="#04342C">step=3   loop   active + previous + branch:to:recommendation_plan</text>
+<text x="330" y="286" font-size="9" fill="#5F5E5A">跳子图，接力棒交接：active 变成本轮意图</text>
+
+<circle cx="76" cy="310" r="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="76" y="314" font-size="9" fill="#04342C" text-anchor="middle">6</text>
+<text x="94" y="314" font-size="9" fill="#04342C">step=3   input  子图 __start__（ns=recommendation_plan）</text>
+<text x="330" y="314" font-size="9" fill="#5F5E5A">子图独立命名空间，靠 checkpoint_ns 隔离</text>
+
+<circle cx="76" cy="338" r="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="76" y="342" font-size="9" fill="#04342C" text-anchor="middle">7</text>
+<text x="94" y="342" font-size="9" fill="#04342C">step=4~9   loop  子图内 model ⇄ tools 循环 6 次</text>
+<text x="330" y="342" font-size="9" fill="#5F5E5A">每轮 tool_calls 都拍一次，含 __pregel_tasks</text>
+
+<text x="56" y="368" font-size="9" fill="#0F6E56">子图里 ReAct 循环几轮，就多几次保存——这就是「一轮对话十几个快照」的来源</text>
+
+<rect x="40" y="392" width="600" height="256" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="412" font-size="11" font-weight="500" fill="#412402">第 3 轮「就这个，帮我保存」— 工具内 interrupt 挂起，resume 后落库</text>
+
+<circle cx="76" cy="434" r="8" fill="#FFFFFF" stroke="#854F0B" stroke-width="1.5"/>
+<text x="76" y="438" font-size="9" fill="#412402" text-anchor="middle">8</text>
+<text x="94" y="438" font-size="9" fill="#412402">step=14  input  __start__（根）</text>
+<text x="330" y="438" font-size="9" fill="#5F5E5A">第三轮输入</text>
+
+<circle cx="76" cy="462" r="8" fill="#A32D2D" stroke="#A32D2D" stroke-width="1.5"/>
+<text x="76" y="466" font-size="9" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="94" y="466" font-size="9" fill="#501313">step=14  loop  子图 __pregel_tasks + __interrupt__</text>
+<text x="330" y="466" font-size="9" fill="#A32D2D">工具调 interrupt() → 图挂起，run 结束</text>
+
+<text x="56" y="486" font-size="9" fill="#A32D2D">此刻前端收到 interrupt 事件，库里的状态是「停在这一步，等 resume」</text>
+
+<circle cx="76" cy="508" r="8" fill="#FFFFFF" stroke="#854F0B" stroke-width="1.5"/>
+<text x="76" y="512" font-size="9" fill="#412402" text-anchor="middle">10</text>
+<text x="94" y="512" font-size="9" fill="#412402">resume  子图 __resume__ + 落库后的 ToolMessage</text>
+<text x="330" y="512" font-size="9" fill="#5F5E5A">interrupt 那一行返回 decision，继续往下执行</text>
+
+<circle cx="76" cy="536" r="8" fill="#FFFFFF" stroke="#854F0B" stroke-width="1.5"/>
+<text x="76" y="540" font-size="9" fill="#412402" text-anchor="middle">11</text>
+<text x="94" y="540" font-size="9" fill="#412402">step=15  loop  根 branch:to:router + messages</text>
+<text x="330" y="540" font-size="9" fill="#5F5E5A">子图跑完回父图</text>
+
+<circle cx="76" cy="564" r="8" fill="#FFFFFF" stroke="#854F0B" stroke-width="1.5"/>
+<text x="76" y="568" font-size="9" fill="#412402" text-anchor="middle">12</text>
+<text x="94" y="568" font-size="9" fill="#412402">step=16  loop  根 active + messages + previous</text>
+<text x="330" y="568" font-size="9" fill="#5F5E5A">最终回答写进 messages</text>
+
+<circle cx="76" cy="596" r="8" fill="#FFFFFF" stroke="#A32D2D" stroke-width="1.5"/>
+<text x="76" y="600" font-size="9" fill="#501313" text-anchor="middle">13</text>
+<text x="94" y="600" font-size="9" fill="#501313">手动  aupdate_state  additional_info</text>
+<text x="330" y="600" font-size="9" fill="#A32D2D">service 补写引用，框架再拍一次</text>
+
+<text x="56" y="628" font-size="9" fill="#854F0B">这一轮共 6 次自动 + 1 次手动；interrupt 跨了两次 run，所以 parent 链在这里断成两段</text>
+
+<text x="40" y="676" font-size="10" fill="#5F5E5A">每次保存都做三件事：checkpoints 插一行（快照头）、blobs 写变了的 channel、writes 记待应用写入</text>
+<text x="40" y="694" font-size="10" fill="#5F5E5A">step 号是全局递增的，不是每轮重置——所以同一个会话的 step 能从 -1 一直数到几十</text>
+</svg>

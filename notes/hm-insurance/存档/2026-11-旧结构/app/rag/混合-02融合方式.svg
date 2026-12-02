@@ -1,0 +1,34 @@
+<svg viewBox="0 0 680 312" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>RRF 与 WeightedRanker 两种融合方式对比</title>
+<desc>RRF 只按名次算分、不依赖分数尺度；WeightedRanker 把分数归一化后加权求和、权重可调但两路量纲不同。本项目传了 reranker 后两者都不生效。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="312" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="30" font-size="14" font-weight="500" fill="#26215C">两种融合方式：一个看排名，一个看分数</text>
+
+<rect x="40" y="46" width="290" height="190" rx="10" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="70" font-size="12" font-weight="500" fill="#0C447C">RRF · 倒数排名融合</text>
+<text x="56" y="92" font-size="10" fill="#185FA5">只看「排第几」，不看原始分数</text>
+<rect x="56" y="104" width="258" height="30" rx="5" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="0.5"/>
+<text x="185" y="124" font-size="11" fill="#0C447C" text-anchor="middle">score = Σ 1 / (60 + rank)</text>
+<path d="M56 146L314 146" fill="none" stroke="#B5D4F4" stroke-width="0.5"/>
+<text x="56" y="166" font-size="10" fill="#2C2C2A">特点　不用归一化，天然可比</text>
+<text x="56" y="186" font-size="10" fill="#2C2C2A">　　　调一个平滑常数 k 即可</text>
+<text x="56" y="206" font-size="10" fill="#0F6E56">适合　两路分数尺度不同、不想调权重</text>
+<text x="56" y="226" font-size="10" fill="#A32D2D">局限　丢了分数信息，不能表达「更信哪路」</text>
+
+<rect x="350" y="46" width="290" height="190" rx="10" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="366" y="70" font-size="12" font-weight="500" fill="#04342C">WeightedRanker · 加权融合</text>
+<text x="366" y="92" font-size="10" fill="#0F6E56">分数归一化后按权重相加</text>
+<rect x="366" y="104" width="258" height="30" rx="5" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="0.5"/>
+<text x="495" y="124" font-size="11" fill="#04342C" text-anchor="middle">score = w1·s1 + w2·s2</text>
+<path d="M366 146L624 146" fill="none" stroke="#9FE1CB" stroke-width="0.5"/>
+<text x="366" y="166" font-size="10" fill="#2C2C2A">特点　权重可调、可解释</text>
+<text x="366" y="186" font-size="10" fill="#A32D2D">　　　但两路分数范围差很远（见下）</text>
+<text x="366" y="206" font-size="10" fill="#0F6E56">适合　明确知道哪一路更可信</text>
+<text x="366" y="226" font-size="10" fill="#A32D2D">局限　权重靠拍脑袋，没有标注集调不准</text>
+
+<path d="M40 250L640 250" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="273" font-size="10" fill="#854F0B">本项目传了 reranker，这两种都不生效——融合与重排由 cross-encoder 一步完成，不再合并分数</text>
+<text x="40" y="296" font-size="10" fill="#5F5E5A">换句话说：它们回答的是「两路分数怎么合」，reranker 直接绕过了这个问题</text>
+</svg>

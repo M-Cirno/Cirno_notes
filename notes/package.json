@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "name": "teek-notes",
+  "version": "0.1.0",
+  "description": "个人项目笔记与学习笔记",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev --port 5175 --strictPort",
+    "build": "vitepress build",
+    "preview": "vitepress preview --port 4175 --strictPort"
+  },
+  "devDependencies": {
+    "sass": "catalog:",
+    "vitepress": "catalog:",
+    "vitepress-theme-teek": "workspace:*"
+  }
+}

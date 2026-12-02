@@ -1,0 +1,45 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>子块回挂父块：顺序就是相关性</title>
+<desc>四步顺序流，任何一步打乱顺序都会丢掉检索的排序信息。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">子块回挂父块：顺序就是相关性</text>
+<rect x="40" y="64" width="140" height="104" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="54" y="84" font-size="10" font-weight="500" fill="#0C447C">① 取 parent_id</text>
+<text x="54" y="102" font-size="9" fill="#0C447C">从每个子块 metadata 取</text>
+<text x="54" y="118" font-size="9" fill="#0C447C">dict.fromkeys 保序去重</text>
+<rect x="190" y="64" width="140" height="104" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="204" y="84" font-size="10" font-weight="500" fill="#0C447C">② 批量回查</text>
+<text x="204" y="102" font-size="9" fill="#0C447C">parent_ids 调 list_by_ids</text>
+<text x="204" y="118" font-size="9" fill="#0C447C">一次批量，不是逐条查</text>
+<rect x="340" y="64" width="140" height="104" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="354" y="84" font-size="10" font-weight="500" fill="#26215C">③ 建映射表</text>
+<text x="354" y="102" font-size="9" fill="#26215C">{str(parent.id): parent}</text>
+<text x="354" y="118" font-size="9" fill="#26215C">用字符串 id 做 key</text>
+<rect x="490" y="64" width="140" height="104" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="504" y="84" font-size="10" font-weight="500" fill="#26215C">④ 按序组装</text>
+<text x="504" y="102" font-size="9" fill="#26215C">遍历 parent_ids 取映射</text>
+<text x="504" y="118" font-size="9" fill="#26215C">DB 不保序，必须手动重排</text>
+<path d="M180 116L190 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M330 116L340 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M480 116L490 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="190" width="290" height="84" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="54" y="210" font-size="11" font-weight="500" fill="#412402">为什么必须重排</text>
+<text x="54" y="228" font-size="9" fill="#412402">向量检索和 reranker 的结果有相关性顺序</text>
+<text x="54" y="244" font-size="9" fill="#412402">list_by_ids 返回顺序不保证</text>
+<rect x="350" y="190" width="290" height="84" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="364" y="210" font-size="11" font-weight="500" fill="#04342C">父块带回什么</text>
+<text x="364" y="228" font-size="9" fill="#04342C">section_path / clause_name / content</text>
+<text x="364" y="244" font-size="9" fill="#04342C">既给 LLM 当上下文，也供前端展示来源</text>
+<rect x="40" y="288" width="600" height="30" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="54" y="308" font-size="11" font-weight="500" fill="#2C2C2A"></text>
+<text x="54" y="306" font-size="9" fill="#2C2C2A" text-anchor="start">查不到召回就返回空列表；去重保序靠 dict 而不是 set</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">回挂父块不是附加信息，是把「命中」变成「可用答案」。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">关键：DB 查询不保序，按 parent_ids 的召回顺序遍历映射表。</text>
+</svg>

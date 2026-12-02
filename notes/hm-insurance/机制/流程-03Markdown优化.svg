@@ -1,0 +1,42 @@
+<svg viewBox="0 0 680 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Markdown 优化：把视觉标题变成语法标题</title>
+<desc>解析出的 Markdown 中，PDF 的加粗大字只是普通文本，没有井号标记，切分器无法识别；经大模型按四条约束重排后补齐标题层级。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="340" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="28" font-size="15" font-weight="500" fill="#26215C">② Markdown 优化：视觉上的大字，不叫标题</text>
+
+<rect x="40" y="46" width="600" height="88" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="68" font-size="12" font-weight="500" fill="#2C2C2A">优化前：MinerU 直接输出</text>
+<text x="56" y="90" font-size="11" fill="#5F5E5A">第二部分 保障内容</text>
+<text x="56" y="108" font-size="11" fill="#5F5E5A">第六条 保险责任</text>
+<text x="56" y="126" font-size="11" fill="#5F5E5A">1. 一般医疗及外购药械费用医疗保险金</text>
+<text x="470" y="90" font-size="11" fill="#A32D2D">没有 # 标记</text>
+<text x="470" y="108" font-size="11" fill="#A32D2D">切分器认不出标题</text>
+<text x="470" y="126" font-size="11" fill="#A32D2D">整篇会被当成一个块</text>
+
+<path d="M340 134L340 162" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="352" y="152" font-size="11" fill="#534AB7">DeepSeek + 4 条约束</text>
+
+<rect x="40" y="170" width="360" height="124" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="192" font-size="12" font-weight="500" fill="#04342C">优化后：标题层级补齐</text>
+<text x="56" y="214" font-size="11" fill="#0F6E56"># 第二部分 保障内容</text>
+<text x="56" y="234" font-size="11" fill="#0F6E56">## 第六条 保险责任</text>
+<text x="56" y="254" font-size="11" fill="#0F6E56">### （一）一般医疗费用保险金</text>
+<text x="56" y="276" font-size="10" fill="#0F6E56">切分器按标题切，一个条款小节一个父块</text>
+
+<rect x="412" y="170" width="228" height="124" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="426" y="192" font-size="12" font-weight="500" fill="#0C447C">四条提示词约束，各防一个坑</text>
+<text x="426" y="214" font-size="11" fill="#185FA5">① 标题从一级开始</text>
+<text x="426" y="232" font-size="10" fill="#5F5E5A">否则层级残缺、路径不全</text>
+<text x="426" y="250" font-size="11" fill="#185FA5">② 目录不计入标题</text>
+<text x="426" y="268" font-size="10" fill="#5F5E5A">否则切出一堆「第 X 页」垃圾块</text>
+<text x="426" y="286" font-size="11" fill="#185FA5">③ 只输出正文　④ 不改条款</text>
+
+<text x="40" y="322" font-size="11" fill="#854F0B">场景：原始解析开头是目录页（「第一章 总则 …… 第 1 页」）。若不剔除，目录会被切成十几个父块，在向量空间里和任何问题都「有点像」，是最脏的噪音。</text>
+</svg>

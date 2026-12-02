@@ -1,0 +1,36 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>State 是跨工作流唯一的共享白板</title>
+<desc>中心是 State，四个字段各有职责；右侧是隔离机制。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">State 是跨工作流唯一的共享白板</text>
+<rect x="238" y="120" width="204" height="92" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="252" y="140" font-size="11" font-weight="500" fill="#26215C">InsuranceAgentState</text>
+<text x="252" y="158" font-size="9" fill="#26215C">跨工作流共享</text>
+<text x="252" y="174" font-size="9" fill="#26215C">MessagesState 子类</text>
+<rect x="40" y="48" width="176" height="62" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="54" y="68" font-size="11" font-weight="500" fill="#0C447C">messages</text>
+<text x="54" y="86" font-size="9" fill="#0C447C">用户提问 / 历史回复</text>
+<rect x="464" y="48" width="176" height="62" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="478" y="68" font-size="11" font-weight="500" fill="#0C447C">workflow 字段</text>
+<text x="478" y="86" font-size="9" fill="#0C447C">previous / active</text>
+<rect x="40" y="226" width="176" height="62" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="54" y="246" font-size="11" font-weight="500" fill="#412402">chitchat_count</text>
+<text x="54" y="264" font-size="9" fill="#412402">跨轮累计，NotRequired</text>
+<rect x="464" y="226" width="176" height="62" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="478" y="246" font-size="11" font-weight="500" fill="#04342C">additional_info</text>
+<text x="478" y="264" font-size="9" fill="#04342C">reducer 按消息 id 合并</text>
+<path d="M216 79L238 130" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+<path d="M464 79L442 130" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+<path d="M216 257L238 202" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+<path d="M464 257L442 202" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+<text x="40" y="314" font-size="9" fill="#5F5E5A">隔离机制：同一 thread_id 下靠 checkpoint_ns 隔离快照；子图 checkpointer=True 继承父图检查点，不接收实例</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">共享靠字段约定，隔离靠命名空间，两者不能混为一谈。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">输入分支：request.decision 存在走 Command(resume=...)，否则包成 HumanMessage。</text>
+</svg>

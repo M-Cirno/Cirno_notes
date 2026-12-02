@@ -1,0 +1,34 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>先捞宽再收窄：fetch_k 与 k 是两个方向</title>
+<desc>三层漏斗：召回保不漏，重排提精度，生成控噪音。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">先捞宽再收窄：fetch_k 与 k 是两个方向</text>
+<text x="40" y="82" font-size="10" fill="#185FA5" text-anchor="start">20 条</text>
+<text x="40" y="172" font-size="10" fill="#534AB7" text-anchor="start">20 条</text>
+<text x="40" y="268" font-size="10" fill="#0F6E56" text-anchor="start">3~5 条</text>
+<rect x="110" y="52" width="530" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="124" y="72" font-size="11" font-weight="500" fill="#0C447C">召回层 · fetch_k=10</text>
+<text x="124" y="90" font-size="9" fill="#0C447C">dense 与 sparse 每一路各取 10 条候选，先保召回不漏</text>
+<text x="124" y="106" font-size="9" fill="#0C447C">正确答案常在 3-8 位——粗排第一名经常不是它</text>
+<text x="124" y="122" font-size="9" fill="#0C447C">候选池里没有正确答案，reranker 再准也救不回来</text>
+<path d="M375 128L375 144" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="150" y="152" width="450" height="76" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="164" y="172" font-size="11" font-weight="500" fill="#26215C">排序层 · gte-rerank-v2</text>
+<text x="164" y="190" font-size="9" fill="#26215C">cross-encoder 逐条看 query + doc 交互打分</text>
+<text x="164" y="206" font-size="9" fill="#26215C">把「真正在回答」的顶上来，不只看排名</text>
+<text x="164" y="222" font-size="9" fill="#26215C">Milvus 服务端外调 DashScope，不在 Python 里跑</text>
+<path d="M375 228L375 244" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="210" y="252" width="330" height="60" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="224" y="272" font-size="11" font-weight="500" fill="#04342C">生成层 · k=3~5</text>
+<text x="224" y="290" font-size="9" fill="#04342C">只留 3-5 个子块给模型</text>
+<text x="224" y="306" font-size="9" fill="#04342C">控噪音与 token</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">召回率与精确率天然对立，漏斗是工程折中。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">fetch_k 必须大于 k：要重排才多召回，重排贵才不能无限召回；口径：双路各 10 → 打分 → 留 3~5。</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Day11 的双层结构：外层一次性路由，内层 ReAct 循环</title>
+<desc>父图是 START 到 router 到子图到 END 的单向路径；子图内部模型与工具之间才是双向循环，可多轮交互。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="320" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="12" font-weight="500" fill="#26215C">外层父图：每条消息只走一次，单向不可逆</text>
+
+<rect x="40" y="40" width="88" height="40" rx="8" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/>
+<text x="84" y="64" font-size="11" fill="#444441" text-anchor="middle">START</text>
+<path d="M128 60L156 60" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="160" y="40" width="88" height="40" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="204" y="56" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">router</text>
+<text x="204" y="70" font-size="9" fill="#534AB7" text-anchor="middle">判断一次</text>
+<path d="M248 60L276 60" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="280" y="40" width="200" height="40" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="380" y="56" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">子图（chitchat / 保险顾问）</text>
+<text x="380" y="70" font-size="9" fill="#185FA5" text-anchor="middle">内层，可跑多轮</text>
+<path d="M480 60L508 60" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="512" y="40" width="88" height="40" rx="8" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/>
+<text x="556" y="64" font-size="11" fill="#444441" text-anchor="middle">END</text>
+
+<text x="40" y="94" font-size="10" fill="#A32D2D">关键：没有任何一条边从子图指回 router——路由不参与「还要不要继续」的判断</text>
+
+<path d="M40 110L640 110" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="134" font-size="12" font-weight="500" fill="#0F6E56">内层子图（create_agent 生成的那张）：ReAct 循环在这里</text>
+
+<rect x="240" y="150" width="160" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="320" y="170" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">model</text>
+<text x="320" y="186" font-size="9" fill="#0F6E56" text-anchor="middle">决定调不调工具</text>
+
+<path d="M320 198L320 236" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<text x="332" y="222" font-size="9" fill="#0F6E56">有 tool_calls 就循环，可能 2 轮、3 轮……</text>
+
+<rect x="240" y="240" width="160" height="48" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="320" y="260" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">tools</text>
+<text x="320" y="276" font-size="9" fill="#0F6E56" text-anchor="middle">query_* / save_*</text>
+
+<rect x="40" y="156" width="180" height="132" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="178" font-size="10" font-weight="500" fill="#412402">外层不关心的事</text>
+<text x="56" y="198" font-size="9" fill="#854F0B">· 模型调了几次工具</text>
+<text x="56" y="216" font-size="9" fill="#854F0B">· 工具结果要不要再来一轮</text>
+<text x="56" y="234" font-size="9" fill="#854F0B">· 中间态 AIMessage 长啥样</text>
+<text x="56" y="252" font-size="9" fill="#854F0B">这些全封装在子图内部</text>
+<text x="56" y="274" font-size="9" fill="#854F0B">外层只看到最终回复</text>
+
+<text x="40" y="312" font-size="10" fill="#854F0B">「路由层没考虑工具结果的第二第三次循环」不是缺陷——那本来就不归它管</text>
+</svg>

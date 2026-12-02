@@ -1,0 +1,60 @@
+<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>previous_workflow 与 active_workflow 的跨轮流转</title>
+<desc>第 1 轮 router 节点写入 active_workflow=chitchat，第 2 轮开始时读取它作为 previous_workflow，再写入新的 active_workflow。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="320" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="12" font-weight="500" fill="#26215C">第 1 轮：「你好」→ 正则命中寒暄</text>
+
+<rect x="40" y="40" width="180" height="62" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="60" font-size="10" font-weight="500" fill="#0C447C">router 进入时读到</text>
+<text x="56" y="80" font-size="10" fill="#185FA5">active = ""（空串）</text>
+<text x="56" y="94" font-size="9" fill="#5F5E5A">state 是空的，取默认值</text>
+
+<path d="M220 71L248 71" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="252" y="40" width="188" height="62" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="268" y="60" font-size="10" font-weight="500" fill="#26215C">result 是字符串</text>
+<text x="268" y="80" font-size="9" fill="#534AB7">Command.update 写了：</text>
+<text x="268" y="94" font-size="9" fill="#534AB7">previous="", active="chitchat"</text>
+
+<path d="M440 71L468 71" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="472" y="40" width="168" height="62" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="488" y="60" font-size="10" font-weight="500" fill="#04342C">没有 goto → 去 END</text>
+<text x="488" y="80" font-size="9" fill="#0F6E56">但状态已经写进去了</text>
+<text x="488" y="94" font-size="9" fill="#0F6E56">没跳子图 ≠ 没写状态</text>
+
+<path d="M340 110L340 152" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<text x="352" y="136" font-size="10" font-weight="500" fill="#A32D2D">Checkpointer 存住 active="chitchat"</text>
+
+<text x="40" y="176" font-size="12" font-weight="500" fill="#26215C">第 2 轮：「达尔文12号等待期」→ 走模型分类</text>
+
+<rect x="40" y="190" width="180" height="62" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="210" font-size="10" font-weight="500" fill="#0C447C">router 进入时读到</text>
+<text x="56" y="230" font-size="10" font-weight="500" fill="#A32D2D">active = "chitchat"</text>
+<text x="56" y="244" font-size="9" fill="#5F5E5A">← 上一轮写的值</text>
+
+<path d="M220 221L248 221" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="252" y="190" width="188" height="62" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="268" y="210" font-size="10" font-weight="500" fill="#26215C">局部变量 previous = chitchat</text>
+<text x="268" y="230" font-size="9" fill="#534AB7">result 是 RouteResult</text>
+<text x="268" y="244" font-size="9" fill="#534AB7">intent = "recommendation_plan"</text>
+
+<path d="M440 221L468 221" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="472" y="190" width="168" height="62" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="488" y="210" font-size="10" font-weight="500" fill="#04342C">goto="recommendation_plan"</text>
+<text x="488" y="230" font-size="9" fill="#0F6E56">同时写 active=新意图</text>
+<text x="488" y="244" font-size="9" fill="#0F6E56">接力棒交给下一轮</text>
+
+<path d="M40 274L640 274" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="296" font-size="10" fill="#854F0B">为什么需要两个字段：一个轮次里既要知道「上轮在干嘛」（判断追问），又要记录「这轮要去哪」（下轮用）</text>
+<text x="40" y="314" font-size="10" fill="#5F5E5A">今天写的 active = 明天的 previous，这就是跨轮接力</text>
+</svg>

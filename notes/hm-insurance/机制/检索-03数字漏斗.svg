@@ -1,0 +1,47 @@
+<svg viewBox="0 0 680 230" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>从两路候选到父块的数字变化</title>
+<desc>两路各取十条约二十条候选，融合去重后由 reranker 取 top-k 子块，再按 parent_id 去重得到父块。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="230" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="15" font-weight="500" fill="#26215C">fetch_k 定候选池，k 定子块数，parent_id 去重定父块数</text>
+
+<rect x="40" y="52" width="140" height="66" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="110" y="76" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">两路召回</text>
+<text x="110" y="96" font-size="18" font-weight="500" fill="#185FA5" text-anchor="middle">20</text>
+<text x="110" y="110" font-size="9" fill="#5F5E5A" text-anchor="middle">10 + 10</text>
+
+<path d="M180 85L206 85" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="210" y="52" width="140" height="66" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="280" y="76" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">融合去重</text>
+<text x="280" y="96" font-size="18" font-weight="500" fill="#185FA5" text-anchor="middle">≤ 20</text>
+<text x="280" y="110" font-size="9" fill="#5F5E5A" text-anchor="middle">同一子块两路都中</text>
+
+<path d="M350 85L376 85" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="380" y="52" width="140" height="66" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="450" y="76" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">rerank 取 top-k</text>
+<text x="450" y="96" font-size="18" font-weight="500" fill="#534AB7" text-anchor="middle">k</text>
+<text x="450" y="110" font-size="9" fill="#5F5E5A" text-anchor="middle">子块，通常 3–5</text>
+
+<path d="M520 85L546 85" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="550" y="52" width="90" height="66" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="595" y="76" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">父块</text>
+<text x="595" y="96" font-size="18" font-weight="500" fill="#0F6E56" text-anchor="middle">≤ k</text>
+<text x="595" y="110" font-size="9" fill="#5F5E5A" text-anchor="middle">parent_id 去重</text>
+
+<text x="110" y="136" font-size="9" fill="#854F0B" text-anchor="middle">fetch_k=10</text>
+<text x="450" y="136" font-size="9" fill="#854F0B" text-anchor="middle">k 由调用方传</text>
+
+<path d="M40 156L640 156" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="180" font-size="11" fill="#5F5E5A">例：20 条候选 → 两路重叠 3 条 → 17 条进 rerank → 取 k=5 条子块 → 其中 2 条属同一父块 → 返回 4 个父块</text>
+<text x="40" y="204" font-size="11" fill="#A32D2D">所以「返回数量」可能同时小于 k，也小于 fetch_k × 2——两个参数都只管子块</text>
+</svg>

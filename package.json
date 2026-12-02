@@ -1,0 +1,29 @@
+{
+  "version": "1.6.3",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.7.1",
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "notes:dev": "pnpm run -C notes dev",
+    "notes:build": "pnpm run -C notes build",
+    "notes:preview": "pnpm run -C notes preview",
+    "stub:helper": "pnpm --filter @teek/helper run stub"
+  },
+  "dependencies": {
+    "@teek/components": "workspace:*",
+    "@teek/composables": "workspace:*",
+    "@teek/config": "workspace:*",
+    "@teek/helper": "workspace:*",
+    "@teek/locale": "workspace:*",
+    "@teek/markdown": "workspace:*",
+    "@teek/static": "workspace:*",
+    "@teek/theme-chalk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.2",
+    "typescript": "^6.0.2",
+    "unbuild": "3.4.2",
+    "vue": "catalog:vue"
+  }
+}

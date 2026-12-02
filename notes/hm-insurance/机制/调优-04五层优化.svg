@@ -1,0 +1,61 @@
+<svg viewBox="0 0 680 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>端到端准确率的五层与项目现状</title>
+<desc>准确率优化分 Query、召回、排序、生成、工程五层，左列为已实现，右列为待补齐。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="340" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="15" font-weight="500" fill="#26215C">五个着力点：前三层改检索指标，后两层保障答案</text>
+
+<rect x="40" y="38" width="10" height="10" rx="2" fill="#0F6E56"/>
+<text x="56" y="47" font-size="9" fill="#5F5E5A">已实现</text>
+<rect x="112" y="38" width="10" height="10" rx="2" fill="#B4B2A9"/>
+<text x="128" y="47" font-size="9" fill="#5F5E5A">待补齐</text>
+
+<rect x="40" y="60" width="104" height="44" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="92" y="87" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">Query 层</text>
+<rect x="152" y="60" width="240" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="166" y="79" font-size="10" fill="#04342C">模型重写为条款用语</text>
+<text x="166" y="95" font-size="9" fill="#0F6E56">实测：能保吗 → 承保范围 免责</text>
+<rect x="400" y="60" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="414" y="79" font-size="10" fill="#5F5E5A">查询扩展 / HyDE</text>
+<text x="414" y="95" font-size="9" fill="#888780">一条问题生成多个变体</text>
+
+<rect x="40" y="110" width="104" height="44" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="92" y="137" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">召回层</text>
+<rect x="152" y="110" width="240" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="166" y="129" font-size="10" fill="#04342C">向量 + BM25 双路、product_id 过滤</text>
+<text x="166" y="145" font-size="9" fill="#0F6E56">bge-m3（1024 维）＋ fetch_k=10</text>
+<rect x="400" y="110" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="414" y="129" font-size="10" fill="#5F5E5A">领域同义词扩展</text>
+<text x="414" y="145" font-size="9" fill="#888780">补「既往症 ↔ 肝炎」这类词对</text>
+
+<rect x="40" y="160" width="104" height="44" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="92" y="187" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">排序层</text>
+<rect x="152" y="160" width="240" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="166" y="179" font-size="10" fill="#04342C">gte-rerank-v2 逐条打分</text>
+<text x="166" y="195" font-size="9" fill="#0F6E56">parent_id 去重并保序</text>
+<rect x="400" y="160" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="414" y="179" font-size="10" fill="#5F5E5A">分数阈值截断</text>
+<text x="414" y="195" font-size="9" fill="#888780">低于门槛宁可不返回</text>
+
+<rect x="40" y="210" width="104" height="44" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="92" y="237" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">生成层</text>
+<rect x="152" y="210" width="240" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="166" y="229" font-size="10" fill="#04342C">必须基于检索结果，没有就说没有</text>
+<text x="166" y="245" font-size="9" fill="#0F6E56">SYSTEM_PROMPT 第 5 条</text>
+<rect x="400" y="210" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="414" y="229" font-size="10" fill="#5F5E5A">引用溯源、答案自检</text>
+<text x="414" y="245" font-size="9" fill="#888780">答完再核一遍条款编号</text>
+
+<rect x="40" y="260" width="104" height="44" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="92" y="287" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">工程层</text>
+<rect x="152" y="260" width="240" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="166" y="279" font-size="10" fill="#04342C">异步检索、日志与耗时可查</text>
+<text x="166" y="295" font-size="9" fill="#0F6E56">工具调用参数入日志</text>
+<rect x="400" y="260" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="414" y="279" font-size="10" fill="#5F5E5A">高频问题缓存、两库一致性校验</text>
+<text x="414" y="295" font-size="9" fill="#888780">父块缺失时不应 KeyError</text>
+
+<path d="M40 314L640 314" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="334" font-size="10" fill="#854F0B">优先级：先建评测集（否则无法验证）→ 补阈值截断 → 查询扩展 → 缓存</text>
+</svg>

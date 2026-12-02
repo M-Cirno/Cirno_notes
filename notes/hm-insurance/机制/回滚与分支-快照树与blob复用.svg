@@ -1,0 +1,58 @@
+<svg viewBox="0 0 680 440" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>分支形成与 blob 复用</title>
+<desc>在 ck2 处回滚或复制会产生第二个 child，新分支的 channel_versions 继承 ck2，messages 仍指向 v2 那一行 blob，不新增存储。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="440" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">在 ck2 处分叉：树多一个 child，blob 不复制</text>
+<rect x="40" y="44" width="600" height="150" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="64" font-size="11" font-weight="500" fill="#042C53">① 快照树：parent 指针决定分叉</text>
+<rect x="60" y="84" width="70" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="95" y="103" font-size="9" fill="#0C447C" text-anchor="middle">ck1</text>
+<rect x="160" y="84" width="70" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="195" y="103" font-size="9" fill="#0C447C" text-anchor="middle">ck2</text>
+<rect x="270" y="76" width="70" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="305" y="95" font-size="9" fill="#0C447C" text-anchor="middle">ck3</text>
+<rect x="380" y="76" width="70" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="415" y="95" font-size="9" fill="#0C447C" text-anchor="middle">ck4</text>
+<rect x="270" y="142" width="70" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="305" y="161" font-size="9" fill="#26215C" text-anchor="middle">ck5</text>
+<rect x="380" y="142" width="70" height="30" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="415" y="161" font-size="9" fill="#26215C" text-anchor="middle">ck6</text>
+<path d="M130 99 L156 99" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M230 99 L266 91" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M340 91 L376 91" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M230 99 L266 157" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar-purple)"/>
+<path d="M340 157 L376 157" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar-purple)"/>
+<text x="470" y="92" font-size="9" fill="#5F5E5A">原分支</text>
+<text x="470" y="158" font-size="9" fill="#534AB7">回滚 / __copy__ 后的新分支</text>
+<text x="56" y="184" font-size="9" fill="#185FA5">ck2 有两个 child（ck3 与 ck5），这就是分叉；旧分支不删不改</text>
+<rect x="40" y="208" width="600" height="150" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="228" font-size="11" font-weight="500" fill="#26215C">② blob 表：ck5 继承 ck2 的版本号，不写新行</text>
+<rect x="56" y="238" width="568" height="104" rx="4" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/>
+<line x1="56" y1="260" x2="624" y2="260" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="210" y1="238" x2="210" y2="342" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="330" y1="238" x2="330" y2="342" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="64" y="252" font-size="9" font-weight="500" fill="#2C2C2A">快照</text>
+<text x="218" y="252" font-size="9" font-weight="500" fill="#2C2C2A">channel_versions[messages]</text>
+<text x="338" y="252" font-size="9" font-weight="500" fill="#2C2C2A">实际读取的 blob 行</text>
+<text x="64" y="282" font-size="9" fill="#5F5E5A">ck2</text>
+<text x="218" y="282" font-size="9" fill="#5F5E5A">v2</text>
+<text x="338" y="282" font-size="9" fill="#185FA5">(t, '', messages, v2)</text>
+<text x="64" y="306" font-size="9" fill="#26215C">ck5（新分支）</text>
+<text x="218" y="306" font-size="9" fill="#26215C">v2 —— 未变，沿用</text>
+<text x="338" y="306" font-size="9" fill="#534AB7">同一行，不新增</text>
+<text x="64" y="330" font-size="9" fill="#5F5E5A">ck6（改了 messages）</text>
+<text x="218" y="330" font-size="9" fill="#5F5E5A">v3</text>
+<text x="338" y="330" font-size="9" fill="#854F0B">(t, '', messages, v3) 新行</text>
+<text x="40" y="388" font-size="10" fill="#26215C">分叉的代价只有一行 checkpoints；只有真正改过的 channel 才产生新 blob</text>
+<text x="40" y="408" font-size="9" fill="#5F5E5A">__copy__ 走 get_new_channel_versions(…, {})，连改过的 channel 都不写——复制品与原快照共享全部 blob</text>
+<text x="40" y="426" font-size="9" fill="#5F5E5A">状态复用不是拷贝值，是「版本号相同 → 查询落到同一行」</text>
+</svg>

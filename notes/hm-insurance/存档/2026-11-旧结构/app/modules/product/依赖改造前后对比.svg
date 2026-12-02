@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 510" width="680" height="510" role="img">
+<title>依赖改造前后对比</title>
+<desc>改造前组装函数在 router.py 内、ProductService 内部自行构造仓储；改造后组装集中到 dependses.py，仓储与 service 都由 Depends 逐层解析。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<style>
+text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+.tt { font-size: 16px; font-weight: 500; }
+.th { font-size: 14px; font-weight: 500; }
+.ts { font-size: 12px; font-weight: 400; }
+.tn { font-size: 12.5px; font-weight: 400; }
+</style>
+</defs>
+<rect x="0" y="0" width="680" height="510" rx="12" fill="#FFFFFF" stroke="#E5E3DC" stroke-width="1"/>
+<text class="tt" x="40" y="30" fill="#2C2C2A">依赖改造前后对比</text>
+<text class="th" x="40" y="62" fill="#5F5E5A">改造前 · 半程 DI</text>
+<text class="th" x="350" y="62" fill="#0F6E56">改造后 · 全程 DI</text>
+<g>
+<rect x="40" y="90" width="290" height="52" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="185" y="107" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">router.py</text>
+<text class="ts" x="185" y="127" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">组装函数也定义在这里</text>
+</g>
+<path d="M185 142 L185 158" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="158" width="290" height="52" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="185" y="175" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">Depends(get_session)</text>
+<text class="ts" x="185" y="195" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">框架提供 AsyncSession</text>
+</g>
+<path d="M185 210 L185 226" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="226" width="290" height="52" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="185" y="243" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">ProductService(session)</text>
+<text class="ts" x="185" y="263" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">组装函数构造 service</text>
+</g>
+<path d="M185 278 L185 294" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="294" width="290" height="52" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.8"/>
+<text class="th" x="185" y="311" text-anchor="middle" dominant-baseline="central" fill="#501313">service.__init__ 内部 new</text>
+<text class="ts" x="185" y="331" text-anchor="middle" dominant-baseline="central" fill="#A32D2D">ProductRepository(session)</text>
+</g>
+<path d="M185 346 L185 362" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="362" width="290" height="52" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="185" y="379" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">service 同时持有 session</text>
+<text class="ts" x="185" y="399" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">与 repository</text>
+</g>
+<g>
+<rect x="350" y="90" width="290" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="495" y="107" text-anchor="middle" dominant-baseline="central" fill="#04342C">router.py</text>
+<text class="ts" x="495" y="127" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">只声明 Depends(get_product_service)</text>
+</g>
+<path d="M495 142 L495 158" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="350" y="158" width="290" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="495" y="175" text-anchor="middle" dominant-baseline="central" fill="#04342C">dependses.py</text>
+<text class="ts" x="495" y="195" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">独立装配模块，两个依赖工厂</text>
+</g>
+<path d="M495 210 L495 226" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="350" y="226" width="290" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="495" y="243" text-anchor="middle" dominant-baseline="central" fill="#04342C">get_product_repository</text>
+<text class="ts" x="495" y="263" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">Depends(get_session) → 构造仓储</text>
+</g>
+<path d="M495 278 L495 294" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="350" y="294" width="290" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="495" y="311" text-anchor="middle" dominant-baseline="central" fill="#04342C">get_product_service</text>
+<text class="ts" x="495" y="331" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">Depends(get_product_repository) → service</text>
+</g>
+<path d="M495 346 L495 362" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="350" y="362" width="290" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="495" y="379" text-anchor="middle" dominant-baseline="central" fill="#04342C">service 只拿 repository</text>
+<text class="ts" x="495" y="399" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">不碰 session、不自己 new</text>
+</g>
+<text class="tn" x="40" y="440" fill="#2C2C2A">差异：仓储是否由框架解析。改造后可单独 override 仓储，单测可直接传 FakeRepo。</text>
+<text class="tn" x="40" y="462" fill="#5F5E5A">两条链的 session 都由 get_session 的 yield 收尾，请求级缓存保证只解析一次。</text>
+</svg>

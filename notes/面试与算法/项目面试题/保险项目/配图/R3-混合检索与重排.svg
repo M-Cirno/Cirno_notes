@@ -1,0 +1,40 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>四个设计各自解决一个问题</title>
+<desc>加载、切分、父子块、混合检索不是一件事，别混着答。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">四个设计各自解决一个问题</text>
+<rect x="40" y="56" width="140" height="140" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="54" y="76" font-size="11" font-weight="500" fill="#0C447C">加载</text>
+<text x="54" y="94" font-size="9" fill="#0C447C">复杂 PDF 多表格</text>
+<text x="54" y="110" font-size="9" fill="#0C447C">MinerU 转 Markdown</text>
+<text x="54" y="126" font-size="9" fill="#0C447C">模型只修标题不改条款</text>
+<rect x="190" y="56" width="140" height="140" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="204" y="76" font-size="11" font-weight="500" fill="#26215C">切分</text>
+<text x="204" y="94" font-size="9" fill="#26215C">父块按标题结构切</text>
+<text x="204" y="110" font-size="9" fill="#26215C">子块 500 字 / 50 重叠</text>
+<text x="204" y="126" font-size="9" fill="#26215C">章节路径做前缀</text>
+<rect x="340" y="56" width="140" height="140" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="354" y="76" font-size="11" font-weight="500" fill="#04342C">父子块</text>
+<text x="354" y="94" font-size="9" fill="#04342C">子块找得准</text>
+<text x="354" y="110" font-size="9" fill="#04342C">父块给得全</text>
+<text x="354" y="126" font-size="9" fill="#04342C">靠 parent_id 回挂</text>
+<rect x="490" y="56" width="140" height="140" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="504" y="76" font-size="11" font-weight="500" fill="#412402">混合检索</text>
+<text x="504" y="94" font-size="9" fill="#412402">dense 语义 + sparse BM25</text>
+<text x="504" y="110" font-size="9" fill="#412402">reranker 统一打分</text>
+<text x="504" y="126" font-size="9" fill="#412402">product_id 限定产品</text>
+<rect x="40" y="212" width="600" height="96" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="54" y="232" font-size="11" font-weight="500" fill="#2C2C2A">两个容易被追问的点</text>
+<text x="54" y="250" font-size="9" fill="#2C2C2A">为什么父块不也进向量库？——重复向量影响精度，也增加存储压力</text>
+<text x="54" y="266" font-size="9" fill="#2C2C2A">为什么两路检索？——「肝炎」与条款「既往症」字面无关，只有语义能命中</text>
+<text x="54" y="282" font-size="9" fill="#2C2C2A">子块不只决定能否命中，还决定谁排前面——它带章节路径前缀</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">每个设计有明确职责，面试时按块讲，不要笼统一句「做了 RAG」。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">课堂口径：RRF 融合 + rerank 二选一，详见第 7 题。</text>
+</svg>

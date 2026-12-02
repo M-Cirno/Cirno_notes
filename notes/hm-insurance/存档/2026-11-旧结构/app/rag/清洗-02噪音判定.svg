@@ -1,0 +1,34 @@
+<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>噪音层的四类与判定方式</title>
+<desc>页眉页脚、页码、水印印章、目录封面四类噪音，各自依赖位置、重复率、颜色、旋转等版面特征来判定。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="300" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="15" font-weight="500" fill="#26215C">四类噪音的判定：都靠版面信息，不靠文本语义</text>
+
+<rect x="40" y="44" width="290" height="102" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="66" font-size="11" font-weight="500" fill="#0C447C">页眉 / 页脚</text>
+<text x="56" y="86" font-size="10" fill="#5F5E5A">特征：位置固定在边缘、每页重复、内容几乎不变</text>
+<text x="56" y="106" font-size="10" fill="#185FA5">判定：顶部 8% 区域文本的出现率 &gt; 80%</text>
+<text x="56" y="126" font-size="9" fill="#888780">阈值不用 100%：首页是封面，通常没有页眉</text>
+
+<rect x="350" y="44" width="290" height="102" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="366" y="66" font-size="11" font-weight="500" fill="#0C447C">页码</text>
+<text x="366" y="86" font-size="10" fill="#5F5E5A">特征：纯数字，位于页脚居中或右下</text>
+<text x="366" y="106" font-size="10" fill="#185FA5">判定：独立成行的 第\d+页 / - \d+ - / \d+/\d+</text>
+<text x="366" y="126" font-size="9" fill="#A32D2D">必须限定「独立成行」，否则会误删「第 3 条」</text>
+
+<rect x="40" y="158" width="290" height="102" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="180" font-size="11" font-weight="500" fill="#0C447C">水印 / 印章</text>
+<text x="56" y="200" font-size="10" fill="#5F5E5A">特征：字体颜色浅、旋转一定角度、贯穿正文</text>
+<text x="56" y="220" font-size="10" fill="#185FA5">判定：颜色灰度 &gt; 阈值 且 变换矩阵非水平</text>
+<text x="56" y="240" font-size="9" fill="#888780">印章是图片时，靠 OCR 低置信度 + 位置过滤</text>
+
+<rect x="350" y="158" width="290" height="102" rx="8" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="366" y="180" font-size="11" font-weight="500" fill="#0C447C">目录 / 封面</text>
+<text x="366" y="200" font-size="10" fill="#5F5E5A">特征：集中在前 1–2 页，无正文段落</text>
+<text x="366" y="220" font-size="10" fill="#185FA5">判定：「标题 + 行尾页码」连续 5 行以上 → 目录</text>
+<text x="366" y="240" font-size="9" fill="#888780">目录内容在正文会重复出现，删错影响小</text>
+
+<text x="40" y="286" font-size="10" fill="#854F0B">共同点：判定依据是坐标、重复率、颜色、旋转——这些都是「版面特征」，纯文本正则拿不到</text>
+</svg>

@@ -1,0 +1,73 @@
+.VPSidebarItem .item,
+.VPSidebarItem .link {
+  min-width: 0;
+}
+
+.VPSidebarItem .text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tk-featured-star {
+  display: inline-block;
+  margin-right: 4px;
+  color: #f5a623;
+  font-size: 12px;
+  line-height: 1;
+  text-shadow: 0 0 6px rgb(245 166 35 / 65%);
+  animation: tk-featured-pulse 2.2s ease-in-out infinite;
+}
+
+.tk-featured-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 0 14px;
+}
+
+.tk-featured-toggle__button.is-featured {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border-color: var(--vp-c-brand-soft);
+}
+
+.tk-featured-toggle__button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.tk-featured-toggle__star {
+  color: currentColor;
+  font-size: 1em;
+}
+
+.tk-featured-toggle__hint {
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+}
+
+.tk-featured-toggle__error {
+  color: var(--vp-c-danger-1);
+  font-size: 12px;
+}
+
+@keyframes tk-featured-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tk-featured-star {
+    animation: none;
+  }
+}

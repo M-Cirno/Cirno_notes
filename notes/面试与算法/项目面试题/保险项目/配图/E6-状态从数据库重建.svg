@@ -1,0 +1,41 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>State 里的阶段只是快照，数据库才是真相</title>
+<desc>两道门深度不同：router 守卫读内存，load_plan 读库对账。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">State 里的阶段只是快照，数据库才是真相</text>
+<rect x="40" y="50" width="250" height="96" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="54" y="70" font-size="11" font-weight="500" fill="#412402">State 快照（可能过期）</text>
+<text x="54" y="88" font-size="9" fill="#412402">enrollment_stage 是上次执行时写的</text>
+<text x="54" y="104" font-size="9" fill="#412402">用户可能在页面直接改方案</text>
+<text x="54" y="120" font-size="9" fill="#412402">跨进程 / 跨会话操作都感知不到</text>
+<rect x="390" y="50" width="250" height="96" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="404" y="70" font-size="11" font-weight="500" fill="#04342C">数据库（唯一真相）</text>
+<text x="404" y="88" font-size="9" fill="#04342C">insurance_plans.status 是当前值</text>
+<text x="404" y="104" font-size="9" fill="#04342C">load_plan 一进来就查</text>
+<text x="404" y="120" font-size="9" fill="#04342C">归属校验也在这里做</text>
+<path d="M290 98L388 98" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar2)"/>
+<text x="339" y="90" font-size="9" fill="#0F6E56" text-anchor="middle">reconcile_stage</text>
+<rect x="40" y="162" width="600" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="54" y="182" font-size="9" fill="#26215C">对账后按阶段分流：cancelled / already_enrolled / no_plan / issue —— 全看数据库，不看 State</text>
+<rect x="40" y="208" width="290" height="100" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="54" y="228" font-size="11" font-weight="500" fill="#0C447C">第一道门 · router 守卫</text>
+<text x="54" y="246" font-size="9" fill="#0C447C">读 State 快照</text>
+<text x="54" y="262" font-size="9" fill="#0C447C">无 I/O，成本极低</text>
+<text x="54" y="278" font-size="9" fill="#0C447C">防：意图与业务状态不匹配</text>
+<text x="54" y="294" font-size="9" fill="#0C447C">局限：快照可能过期</text>
+<rect x="350" y="208" width="290" height="100" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="364" y="228" font-size="11" font-weight="500" fill="#04342C">第二道门 · load_plan 对账</text>
+<text x="364" y="246" font-size="9" fill="#04342C">查数据库</text>
+<text x="364" y="262" font-size="9" fill="#04342C">有一次 IO</text>
+<text x="364" y="278" font-size="9" fill="#04342C">防：快照过期与越权</text>
+<text x="364" y="294" font-size="9" fill="#04342C">归属失败与不存在同样返回 404</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">把数据库当唯一真相，State 只当执行上下文。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">两道门不是重复校验，深度不同：一个防错配，一个防过期。</text>
+</svg>

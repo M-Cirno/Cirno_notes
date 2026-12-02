@@ -1,0 +1,37 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>关键词检索与语义检索在保险条款场景的差别</title>
+<desc>用户问肝炎能否购买，关键词检索因字面不匹配漏检，语义检索能命中承保范围条款。父子块解决检索精度与语义完整的两难。</desc><style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs><rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="15" font-weight="500" fill="#26215C">同一个问题，两种检索的结果天差地别</text>
+<rect x="240" y="40" width="200" height="40" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="340" y="65" font-size="12" font-weight="500" fill="#412402" text-anchor="middle">用户问：得过肝炎能买吗</text>
+<path d="M290 80L180 104" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M390 80L500 104" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="106" width="280" height="130" rx="10" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="128" font-size="13" font-weight="500" fill="#501313">ES 关键词检索</text>
+<text x="56" y="152" font-size="11" fill="#A32D2D">搜「肝炎」→ 条款里写着</text>
+<text x="56" y="172" font-size="11" fill="#A32D2D">「既往症」「健康告知」</text>
+<text x="56" y="192" font-size="11" fill="#A32D2D">字面不匹配 → 漏检</text>
+<text x="56" y="218" font-size="11" font-weight="500" fill="#501313">结果：答「不知道」或瞎编</text>
+<rect x="360" y="106" width="280" height="130" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="376" y="128" font-size="13" font-weight="500" fill="#04342C">向量语义检索</text>
+<text x="376" y="152" font-size="11" fill="#0F6E56">「肝炎」的向量接近</text>
+<text x="376" y="172" font-size="11" fill="#0F6E56">「既往症/承保范围」的向量</text>
+<text x="376" y="192" font-size="11" fill="#0F6E56">语义命中 → 召回相关条款</text>
+<text x="376" y="218" font-size="11" font-weight="500" fill="#04342C">结果：有据可依，还能溯源</text>
+<rect x="40" y="256" width="600" height="148" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="278" font-size="13" font-weight="500" fill="#26215C">为什么还要父子块：检索精度 vs 语义完整度的两难</text>
+<text x="56" y="302" font-size="12" fill="#534AB7">块太大（整章节）→ 噪音多检索不准但语义全　｜　块太小（一句话）→ 命中准但上下文断了</text>
+<rect x="56" y="316" width="270" height="72" rx="8" fill="#FFFFFF" stroke="#5DCAA5" stroke-width="0.5"/>
+<text x="68" y="337" font-size="11" font-weight="500" fill="#04342C">子块 → Milvus 向量库</text>
+<text x="68" y="357" font-size="11" fill="#0F6E56">小块，检索精度高</text>
+<text x="68" y="375" font-size="11" fill="#0F6E56">带 product_id 过滤防串味</text>
+<path d="M330 352L360 352" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="362" y="316" width="260" height="72" rx="8" fill="#FFFFFF" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="374" y="337" font-size="11" font-weight="500" fill="#3C3489">父块 → PostgreSQL</text>
+<text x="374" y="357" font-size="11" fill="#534AB7">按 parent_id 回查完整章节</text>
+<text x="374" y="375" font-size="11" fill="#534AB7">补语义完整度，两全</text>
+</svg>

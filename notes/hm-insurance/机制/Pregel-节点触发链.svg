@@ -1,0 +1,31 @@
+<svg viewBox="0 0 680 440" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>node1 到 node2 的触发链</title>
+<desc>add_edge 让 node1 的 writers 多一条 branch:to:node2 的写入；node1 执行后信号落 checkpoint_writes，边界合并进 channel，下一轮 Plan 命中 node2 的 trigger 才生成 task。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="440" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">node1 → node2：一条边在运行时的四个环节</text>
+<rect x="40" y="46" width="600" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="66" font-size="11" font-weight="500" fill="#042C53">① 编译期：add_edge(node1, node2)</text>
+<text x="56" y="88" font-size="9" fill="#0C447C">node2 拥有 branch:to:node2 通道（add_node 时注册，EphemeralValue）</text>
+<text x="56" y="106" font-size="9" fill="#185FA5">node1 的 writers 追加一条 ChannelWriteEntry(branch:to:node2, None)</text>
+<path d="M340 122 L340 146" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="150" width="600" height="76" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="170" font-size="11" font-weight="500" fill="#26215C">② node1 执行完：信号进入待应用写入</text>
+<text x="56" y="192" font-size="9" fill="#534AB7">task.writes 里有 (branch:to:node2, None)，连同业务字段一起交给 writer</text>
+<text x="56" y="210" font-size="9" fill="#534AB7">此时 node2 还看不到——本步写入互不可见</text>
+<path d="M340 226 L340 250" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="254" width="600" height="76" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="56" y="274" font-size="11" font-weight="500" fill="#412402">③ 落盘与合并：writes 表留痕，边界刷进 channel</text>
+<text x="56" y="296" font-size="9" fill="#633806">checkpoint_writes：channel=branch:to:node2　type=null　blob=0</text>
+<text x="56" y="314" font-size="9" fill="#854F0B">apply_writes 把 None 刷进 branch:to:node2，通道 available、版本 +1</text>
+<path d="M340 330 L340 354" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="358" width="600" height="66" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="378" font-size="11" font-weight="500" fill="#04342C">④ 下一轮 Plan：node2 的 trigger 命中</text>
+<text x="56" y="400" font-size="9" fill="#04342C">node2.triggers = [branch:to:node2]；is_available 且版本 &gt; seen → 生成 task</text>
+<text x="40" y="438" font-size="9" fill="#5F5E5A">所以不是「node1 调用 node2」，是「写信号 → 边界合并 → 下一轮扫描」——这就是 BSP 的一步</text>
+</svg>

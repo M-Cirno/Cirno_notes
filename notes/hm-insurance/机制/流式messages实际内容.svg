@@ -1,0 +1,45 @@
+<svg viewBox="0 0 680 508" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>流式 messages 里实际流过的对象</title>
+<desc>实测一次文字加工具调用的响应：文字 chunk 的 content 与 text 有值会推给前端；工具调用 chunk 的 content 为空、内容在 tool_calls 字段；ToolMessage 有 text 但只在 v2 路径出现，本项目 v3 路径的 messages 通道只有模型输出。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="508" rx="12" fill="#F1EFE8"/>
+
+
+<text x="40" y="26" font-size="14" font-weight="500" fill="#26215C">实测：一次「文字 + 工具调用」响应流过的对象</text>
+
+<rect x="40" y="40" width="600" height="66" rx="10" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text x="56" y="60" font-size="12" font-weight="500" fill="#173404">[1] AIMessageChunk　文字</text>
+<text x="56" y="79" font-size="11" font-family="monospace" fill="#3B6D11">content='我先帮你查一下：'  .text=['我','先',...]  tool_calls=[]</text>
+<text x="56" y="97" font-size="11" font-weight="500" fill="#3B6D11">→ 内层循环 yield 这些字，前端看到「我先帮你查一下」</text>
+
+<rect x="40" y="114" width="600" height="66" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="134" font-size="12" font-weight="500" fill="#412402">[2] AIMessageChunk　工具调用轮</text>
+<text x="56" y="153" font-size="11" font-family="monospace" fill="#854F0B">content=''  .text=[]  tool_calls=[{name:'query',...}]</text>
+<text x="56" y="171" font-size="11" fill="#854F0B">→ content 空，因为内容在 tool_calls 字段；内层循环不执行</text>
+
+<rect x="40" y="188" width="600" height="66" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="208" font-size="12" font-weight="500" fill="#412402">[3] AIMessageChunk　工具参数分片</text>
+<text x="56" y="227" font-size="11" font-family="monospace" fill="#854F0B">content=''  .text=[]  tool_call_chunks=[{args:'["medical"]}',...}]</text>
+<text x="56" y="245" font-size="11" fill="#854F0B">→ 参数由 DeepSeek 分片流式返回，合并后才解析成 dict</text>
+
+<rect x="40" y="262" width="600" height="66" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="282" font-size="12" font-weight="500" fill="#26215C">[4] ToolMessage　框架执行工具后</text>
+<text x="56" y="301" font-size="11" font-family="monospace" fill="#534AB7">content='[{"name":"测试产品"}]'  .text=['[','{','"',...]</text>
+<text x="56" y="319" font-size="11" fill="#534AB7">→ 有 text 能流字符，但只在 v2 路径才出现在 messages 里</text>
+
+<rect x="40" y="348" width="288" height="140" rx="12" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="368" font-size="13" font-weight="500" fill="#501313">v2: astream(mode="messages")</text>
+<text x="56" y="389" font-size="11" fill="#A32D2D">messages 里有 ToolMessage</text>
+<text x="56" y="408" font-size="11" fill="#A32D2D">其 .text 会流出工具 JSON 字符</text>
+<text x="56" y="427" font-size="11" fill="#791F1F">早期探针用的这条路径</text>
+<text x="56" y="446" font-size="11" fill="#791F1F">结论曾误导了 v3 的判断</text>
+<text x="56" y="472" font-size="11" font-weight="500" fill="#A32D2D">≠ 本项目用的路径</text>
+
+<rect x="352" y="348" width="288" height="140" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="368" y="368" font-size="13" font-weight="500" fill="#04342C">v3: astream_events(v3)</text>
+<text x="368" y="389" font-size="11" fill="#0F6E56">messages 只有 AsyncChatModelStream</text>
+<text x="368" y="408" font-size="11" fill="#0F6E56">实测：2 轮调用 = 2 条，全是模型输出</text>
+<text x="368" y="427" font-size="11" fill="#085041">ToolMessage 走 updates/values 通道</text>
+<text x="368" y="446" font-size="11" fill="#085041">工具 JSON 天然不进你的 SSE</text>
+<text x="368" y="472" font-size="11" font-weight="500" fill="#0F6E56">✓ 本项目 service.py 用的路径</text>
+</svg>

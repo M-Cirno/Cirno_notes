@@ -1,0 +1,48 @@
+<svg viewBox="0 0 680 390" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>节点返回字典后的状态合并链路</title>
+<desc>节点返回值被拆成 channel writes，apply_writes 按 channel 分组并调用 reducer 合并，下一个 super-step 由 _proc_input 组装成下游节点输入。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="390" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">节点 return 的字典如何变成 State 的新值，又是谁读走它</text>
+<rect x="40" y="42" width="600" height="136" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#042C53">① 写入：Pregel 调度循环在每个 super-step 结束时合并</text>
+<rect x="56" y="76" width="120" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="116" y="91" font-size="10" fill="#0C447C" text-anchor="middle" dominant-baseline="central">节点 return dict</text>
+<path d="M180 91 L196 91" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar-blue)"/>
+<rect x="200" y="76" width="150" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="275" y="91" font-size="10" fill="#0C447C" text-anchor="middle" dominant-baseline="central">writes: (channel, value)</text>
+<path d="M354 91 L370 91" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar-blue)"/>
+<rect x="374" y="76" width="100" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="424" y="91" font-size="10" fill="#0C447C" text-anchor="middle" dominant-baseline="central">apply_writes</text>
+<path d="M478 91 L494 91" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar-blue)"/>
+<rect x="498" y="76" width="122" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="559" y="91" font-size="10" fill="#0C447C" text-anchor="middle" dominant-baseline="central">channel.update(vals)</text>
+<text x="56" y="126" font-size="10" fill="#0C447C">apply_writes 先按 task path 排序保证合并顺序确定，再按 channel 把多个值分组</text>
+<text x="56" y="146" font-size="10" fill="#0C447C">channel.update(vals) 调 reducer：messages 追加、普通字段取最后一个</text>
+<text x="56" y="166" font-size="10" fill="#185FA5">写到未声明的 channel：warning 后忽略，不抛异常</text>
+<rect x="40" y="192" width="600" height="112" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="212" font-size="11" font-weight="500" fill="#04342C">② 读取：下一个 super-step 组装节点输入</text>
+<rect x="56" y="226" width="110" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="111" y="241" font-size="10" fill="#04342C" text-anchor="middle" dominant-baseline="central">channels</text>
+<path d="M170 241 L186 241" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar-teal)"/>
+<rect x="190" y="226" width="110" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="245" y="241" font-size="10" fill="#04342C" text-anchor="middle" dominant-baseline="central">_proc_input</text>
+<path d="M304 241 L320 241" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar-teal)"/>
+<rect x="324" y="226" width="120" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="384" y="241" font-size="10" fill="#04342C" text-anchor="middle" dominant-baseline="central">节点输入 dict</text>
+<path d="M448 241 L464 241" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar-teal)"/>
+<rect x="468" y="226" width="110" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="523" y="241" font-size="10" fill="#04342C" text-anchor="middle" dominant-baseline="central">节点执行</text>
+<text x="56" y="276" font-size="10" fill="#04342C">只取 is_available 的 channel；节点收到的是它订阅的 key，不是整份 State 对象</text>
+<text x="56" y="296" font-size="10" fill="#04342C">tool 返回值先被包成 ToolMessage，再由调用它的节点写入 messages channel</text>
+<text x="40" y="336" font-size="11" font-weight="500" fill="#26215C">没有谁「拥有」State：它是每个 super-step 结束时由 apply_writes 重建的 channel 值集合</text>
+<text x="40" y="356" font-size="9" fill="#5F5E5A">图对象只持有拓扑与编译器；执行中的状态在本次 run 的 channel 字典与 checkpoint 里</text>
+</svg>

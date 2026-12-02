@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img">
+<title>依赖注入的分层与依赖方向</title>
+<desc>路由层只声明所需类型，组装根负责拼装，业务层与数据访问层不依赖 Web 框架，资源层拥有引擎与会话生命周期；允许方向为外层指向内层。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<style>
+text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+.tt { font-size: 17px; font-weight: 500; }
+.th { font-size: 15px; font-weight: 500; }
+.ts { font-size: 12.5px; font-weight: 400; }
+.tn { font-size: 13px; font-weight: 400; }
+</style>
+</defs>
+<rect x="0" y="0" width="900" height="440" rx="12" fill="#FFFFFF" stroke="#E5E3DC" stroke-width="1"/>
+<text class="tt" x="40" y="34" fill="#2C2C2A">分层与依赖方向</text>
+<g>
+<rect x="40" y="58" width="700" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="60" y="78" dominant-baseline="central" fill="#04342C">router.py　接口层</text>
+<text class="ts" x="60" y="98" dominant-baseline="central" fill="#0F6E56">只声明「我要 ProductService」；可以用 FastAPI</text>
+</g>
+<text class="ts" x="760" y="86" dominant-baseline="central" fill="#5F5E5A">Depends</text>
+<path d="M390 114 L390 130" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="130" width="700" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text class="th" x="60" y="150" dominant-baseline="central" fill="#412402">dependencies.py　组装根（建议抽出）</text>
+<text class="ts" x="60" y="170" dominant-baseline="central" fill="#854F0B">唯一知道「怎么把各层拼起来」的地方</text>
+</g>
+<text class="ts" x="760" y="158" dominant-baseline="central" fill="#5F5E5A">构造</text>
+<path d="M390 186 L390 202" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="202" width="700" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="60" y="222" dominant-baseline="central" fill="#2C2C2A">service.py　业务层</text>
+<text class="ts" x="60" y="242" dominant-baseline="central" fill="#5F5E5A">不 import fastapi，也不 import database</text>
+</g>
+<path d="M390 258 L390 274" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="274" width="700" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="60" y="294" dominant-baseline="central" fill="#2C2C2A">repository.py　数据访问层</text>
+<text class="ts" x="60" y="314" dominant-baseline="central" fill="#5F5E5A">只依赖传进来的 AsyncSession</text>
+</g>
+<path d="M390 330 L390 346" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="346" width="700" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="60" y="366" dominant-baseline="central" fill="#04342C">infra/database.py　资源层</text>
+<text class="ts" x="60" y="386" dominant-baseline="central" fill="#0F6E56">拥有 engine / session 的创建与回收，框架无关</text>
+</g>
+<text class="tn" x="40" y="422" fill="#2C2C2A">允许方向：外层 → 内层；禁止内层 import 外层框架。只有最外层知道怎么拼。</text>
+</svg>

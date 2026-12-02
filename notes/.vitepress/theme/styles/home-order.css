@@ -1,0 +1,14 @@
+.VPHome {
+  display: flex;
+  flex-direction: column;
+}
+
+.VPHome > .VPHero,
+.VPHome > .VPFeatures {
+  order: 1;
+}
+
+.VPHome > .tk-home-main {
+  order: 2;
+  width: 100%;
+}

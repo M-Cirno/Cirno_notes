@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="900" height="380" role="img">
+<title>Docker 端口发布的两条路径</title>
+<desc>外部或非 loopback 请求走内核 DNAT 与转发，受 ip_forward 控制；loopback 请求由 docker-proxy 用户态代理，不经过内核转发。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<style>
+text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+.tt { font-size: 17px; font-weight: 500; }
+.th { font-size: 15px; font-weight: 500; }
+.ts { font-size: 12.5px; font-weight: 400; }
+.tn { font-size: 13px; font-weight: 400; }
+</style>
+</defs>
+<rect x="0" y="0" width="900" height="380" rx="12" fill="#FFFFFF" stroke="#E5E3DC" stroke-width="1"/>
+<text class="tt" x="40" y="34" fill="#2C2C2A">Docker 端口发布：两条路径</text>
+<text class="th" x="40" y="70" fill="#2C2C2A">路径 A · 内核 DNAT + 转发（外部访问、guest 内访问 192.168.150.101）</text>
+<g>
+<rect x="40" y="85" width="170" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="125" y="108" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">请求</text>
+<text class="ts" x="125" y="128" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">目标 :5432</text>
+</g>
+<path d="M210 115 L240 115" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="240" y="85" width="190" height="60" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text class="th" x="335" y="108" text-anchor="middle" dominant-baseline="central" fill="#412402">PREROUTING DNAT</text>
+<text class="ts" x="335" y="128" text-anchor="middle" dominant-baseline="central" fill="#854F0B">目标改 172.18.0.3</text>
+</g>
+<path d="M430 115 L460 115" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="460" y="85" width="190" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="555" y="108" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">路由决策</text>
+<text class="ts" x="555" y="128" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">目标非本机 → 需转发</text>
+</g>
+<path d="M650 115 L680 115" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="680" y="85" width="180" height="60" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.8"/>
+<text class="th" x="770" y="108" text-anchor="middle" dominant-baseline="central" fill="#501313">ip_forward</text>
+<text class="ts" x="770" y="128" text-anchor="middle" dominant-baseline="central" fill="#A32D2D">0 → 包被丢弃</text>
+</g>
+<text class="th" x="40" y="185" fill="#2C2C2A">路径 B · docker-proxy 用户态代理（仅 127.0.0.1）</text>
+<g>
+<rect x="40" y="200" width="170" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="125" y="223" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">本机 loopback</text>
+<text class="ts" x="125" y="243" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">127.0.0.1:5432</text>
+</g>
+<path d="M210 230 L240 230" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="240" y="200" width="190" height="60" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="335" y="223" text-anchor="middle" dominant-baseline="central" fill="#04342C">不做 DNAT</text>
+<text class="ts" x="335" y="243" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">落到本地 socket</text>
+</g>
+<path d="M430 230 L460 230" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="460" y="200" width="190" height="60" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="555" y="223" text-anchor="middle" dominant-baseline="central" fill="#04342C">docker-proxy</text>
+<text class="ts" x="555" y="243" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">主动连容器</text>
+</g>
+<path d="M650 230 L680 230" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="680" y="200" width="180" height="60" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="770" y="223" text-anchor="middle" dominant-baseline="central" fill="#04342C">容器</text>
+<text class="ts" x="770" y="243" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">正常响应</text>
+</g>
+<text class="tn" x="40" y="305" fill="#2C2C2A">只有 A 经过内核转发；B 是本机上的进程重新发一次请求，不受这个开关影响。</text>
+<text class="tn" x="40" y="332" fill="#5F5E5A">判据是「目标地址是不是本机」，不是「请求来自哪里」。</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>链式编排与图式编排的结构差别</title>
+<desc>链式编排是单向 DAG 无法循环，图式编排支持模型与工具之间的循环、条件分支和人工中断恢复，本项目因此选择 LangGraph。</desc><style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style><defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs><rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="15" font-weight="500" fill="#26215C">工具调用的本质是循环，链做不到，图才能做</text>
+<rect x="40" y="46" width="292" height="180" rx="10" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="68" font-size="13" font-weight="500" fill="#2C2C2A">方案 B：链（LCEL，DAG）</text>
+<rect x="64" y="86" width="72" height="34" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="100" y="107" font-size="11" fill="#2C2C2A" text-anchor="middle">prompt</text>
+<path d="M136 103L156 103" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="158" y="86" width="72" height="34" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="194" y="107" font-size="11" fill="#2C2C2A" text-anchor="middle">LLM</text>
+<path d="M230 103L250 103" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="252" y="86" width="64" height="34" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="284" y="107" font-size="11" fill="#2C2C2A" text-anchor="middle">输出</text>
+<text x="56" y="142" font-size="11" font-weight="500" fill="#3B6D11">+ 简洁、组合性好</text>
+<text x="56" y="162" font-size="11" font-weight="500" fill="#A32D2D">− 单向，无法回到 LLM</text>
+<text x="56" y="182" font-size="11" fill="#5F5E5A">工具调完回不去 → 做不了工具循环</text>
+<text x="56" y="206" font-size="11" fill="#5F5E5A">适合：固定流水线（纯 RAG 问答）</text>
+<rect x="348" y="46" width="292" height="180" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="364" y="68" font-size="13" font-weight="500" fill="#26215C">方案 C：图（LangGraph）</text>
+<rect x="372" y="86" width="90" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="417" y="107" font-size="11" fill="#3C3489" text-anchor="middle">model 节点</text>
+<path d="M462 103L482 103" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="484" y="86" width="90" height="34" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="529" y="107" font-size="11" fill="#04342C" text-anchor="middle">tools 节点</text>
+<path d="M529 120L529 140L417 140L417 120" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="473" y="154" font-size="10" fill="#0F6E56" text-anchor="middle">ToolMessage 回到 model（循环）</text>
+<text x="364" y="174" font-size="11" font-weight="500" fill="#0F6E56">+ 循环、条件边、状态持久化</text>
+<text x="364" y="194" font-size="11" font-weight="500" fill="#0F6E56">+ interrupt 原生人工确认</text>
+<text x="364" y="214" font-size="11" fill="#534AB7">适合：有循环/中断/恢复的 Agent</text>
+<rect x="40" y="246" width="600" height="140" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="268" font-size="13" font-weight="500" fill="#04342C">为什么是 C 而不是 A 或 D</text>
+<text x="56" y="292" font-size="12" fill="#0F6E56">不选 A（手写循环）：加"中断确认 + 断点恢复 + 流式 + 状态持久化"后，等于自己重写一个框架</text>
+<text x="56" y="314" font-size="12" fill="#0F6E56">不选 D（Temporal/Airflow）：面向长时任务，和 token 流式交互不契合，规模适中不值得重投入</text>
+<text x="56" y="336" font-size="12" fill="#0F6E56">C 的 Checkpointer 和上下文记忆复用同一套——图状态快照既服务"记上下文"也服务"中断续接"</text>
+<text x="56" y="360" font-size="11" fill="#3C3489">决定性因素：业务要"AI 出方案 → 停下来等用户确认 → 继续"，中断恢复只有图状态快照能做。</text>
+<text x="56" y="378" font-size="11" fill="#5F5E5A">代价是学习曲线陡，但换来流程可控、可恢复、可观测——业务复杂度已到该付这个成本的阶段。</text>
+</svg>

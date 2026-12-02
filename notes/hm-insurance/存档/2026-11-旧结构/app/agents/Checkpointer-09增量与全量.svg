@@ -1,0 +1,57 @@
+<svg viewBox="0 0 680 460" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>checkpoint_blobs 何时增量写、何时全量写</title>
+<desc>写入前有三道判断：原始类型不进 blob、版本没变的 channel 跳过、版本变了的复杂对象写该 channel 的完整值。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="460" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">跨 channel 是增量，单个 channel 内部是全量</text>
+<text x="40" y="44" font-size="9" fill="#5F5E5A">三道判断依次过，任一不满足就不写 blob</text>
+
+<rect x="230" y="58" width="220" height="34" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="340" y="79" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">某个 channel 有新值了</text>
+
+<path d="M340 92L340 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="180" y="120" width="320" height="48" rx="6" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/>
+<text x="340" y="140" font-size="10" font-weight="500" fill="#2C2C2A">判断 ① 值是原始类型吗</text>
+<text x="340" y="158" font-size="9" fill="#5F5E5A">str / int / float / bool / None</text>
+
+<path d="M500 144L560 144" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="528" y="136" font-size="9" fill="#0F6E56">是</text>
+<text x="504" y="166" font-size="9" fill="#0F6E56">→ 内联主表，不进 blob</text>
+
+<path d="M340 168L340 192" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="352" y="186" font-size="9" fill="#854F0B">否</text>
+
+<rect x="180" y="196" width="320" height="48" rx="6" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/>
+<text x="340" y="216" font-size="10" font-weight="500" fill="#2C2C2A">判断 ② 版本号变大了吗</text>
+<text x="340" y="234" font-size="9" fill="#5F5E5A">channel 在 new_versions 里吗</text>
+
+<path d="M500 220L560 220" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="528" y="212" font-size="9" fill="#A32D2D">否</text>
+<text x="504" y="242" font-size="9" fill="#A32D2D">→ 跳过，一条不写</text>
+
+<path d="M340 244L340 268" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="352" y="262" font-size="9" fill="#0F6E56">是</text>
+
+<rect x="180" y="272" width="320" height="48" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="292" font-size="10" font-weight="500" fill="#04342C">写一行：该 channel 的完整值</text>
+<text x="340" y="310" font-size="9" fill="#0F6E56">不是 diff，是这个字段此刻的全部内容</text>
+
+<path d="M340 320L340 344" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="352" y="338" font-size="9" fill="#5F5E5A">同一 (channel, version) 已存在 → DO NOTHING</text>
+
+<rect x="180" y="348" width="320" height="34" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="340" y="369" font-size="10" font-weight="500" fill="#412402">落库：channel + version + msgpack blob</text>
+
+<path d="M40 396L640 396" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="418" font-size="10" fill="#854F0B">实测证据：messages 各版本 blob 大小 180B → 487B → 1535B → 9485B → 13020B</text>
+<text x="40" y="436" font-size="9" fill="#5F5E5A">大小随对话增长而增大，证明存的是完整列表（全量）；而 active_workflow 因是字符串，blob 表里一条都没有</text>
+<text x="40" y="454" font-size="9" fill="#5F5E5A">框架也为 DeltaChannel 留了增量路径（_DeltaSnapshot），但项目用的 add_messages 不是 DeltaChannel</text>
+</svg>

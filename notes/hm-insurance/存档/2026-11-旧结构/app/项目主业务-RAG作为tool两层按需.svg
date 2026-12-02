@@ -1,0 +1,59 @@
+<svg viewBox="0 0 680 470" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Agent 层按需与检索层按需是两个不同层面</title>
+<desc>query_product_clause 作为 tool 让 Agent 决定何时检索、查哪个产品，这是第一层按需；tool 内部用向量检索从该产品的海量条款中挑出相关片段，这是第二层按需。两层叠加实现精准且成本可控。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="470" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="15" font-weight="500" fill="#26215C">「写成 tool」和 RAG 不冲突，是两层不同的「按需」</text>
+
+<rect x="40" y="42" width="600" height="150" rx="12" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="64" font-size="13" font-weight="500" fill="#26215C">第一层按需：Agent 层 —— 决定「要不要查、查哪个产品」</text>
+<text x="56" y="86" font-size="11" fill="#534AB7">用户问「得过肝炎能买吗」→ 模型判断：这是条款问题，得查 → 调用工具</text>
+
+<rect x="56" y="100" width="568" height="76" rx="8" fill="#FFFFFF" stroke="#AFA9EC" stroke-width="0.5"/>
+<text x="68" y="120" font-size="12" font-weight="500" fill="#3C3489">@tool query_product_clause(query: str, k: int, product_id: int)</text>
+<text x="68" y="140" font-size="11" fill="#534AB7">自己判断要不要检索（Agentic 模式，教程明确选这个，不是无脑 2-Step）</text>
+<text x="68" y="158" font-size="11" fill="#534AB7">product_id 做隔离 → 只查这款产品的条款，不串味</text>
+<text x="68" y="173" font-size="11" fill="#534AB7">query 由模型重写成专业查询语句（如「既往症 肝炎 承保范围」）</text>
+
+<path d="M340 192L340 212" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="214" width="600" height="164" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="236" font-size="13" font-weight="500" fill="#04342C">第二层按需：检索层 —— tool 内部「怎么从这款产品的条款里精确找几段」</text>
+
+<rect x="56" y="250" width="170" height="112" rx="8" fill="#FFFFFF" stroke="#5DCAA5" stroke-width="0.5"/>
+<text x="141" y="270" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">子块（小块）</text>
+<text x="141" y="289" font-size="11" fill="#0F6E56" text-anchor="middle">存 Milvus 向量库</text>
+<text x="141" y="307" font-size="11" fill="#0F6E56" text-anchor="middle">query 向量化后</text>
+<text x="141" y="325" font-size="11" fill="#0F6E56" text-anchor="middle">语义相似度命中</text>
+<text x="141" y="343" font-size="11" fill="#0F6E56" text-anchor="middle">「肝炎」→「承保范围」</text>
+
+<path d="M226 306L254 306" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="240" y="298" font-size="10" fill="#0F6E56" text-anchor="middle">parent_id</text>
+
+<rect x="256" y="250" width="170" height="112" rx="8" fill="#FFFFFF" stroke="#5DCAA5" stroke-width="0.5"/>
+<text x="341" y="270" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">父块（完整条款）</text>
+<text x="341" y="289" font-size="11" fill="#0F6E56" text-anchor="middle">存 PostgreSQL</text>
+<text x="341" y="307" font-size="11" fill="#0F6E56" text-anchor="middle">按 parent_id 回查</text>
+<text x="341" y="325" font-size="11" fill="#0F6E56" text-anchor="middle">拿完整章节，补语义</text>
+<text x="341" y="343" font-size="11" fill="#0F6E56" text-anchor="middle">避免只看到半句话</text>
+
+<path d="M426 306L454 306" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="456" y="250" width="168" height="112" rx="8" fill="#FFFFFF" stroke="#5DCAA5" stroke-width="0.5"/>
+<text x="540" y="270" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">返回给模型</text>
+<text x="540" y="289" font-size="11" fill="#0F6E56" text-anchor="middle">只带 k 个相关片段</text>
+<text x="540" y="307" font-size="11" fill="#0F6E56" text-anchor="middle">几百 token</text>
+<text x="540" y="325" font-size="11" fill="#0F6E56" text-anchor="middle">附章节路径可溯源</text>
+<text x="540" y="343" font-size="11" fill="#0F6E56" text-anchor="middle">成本可控 ✓</text>
+
+<rect x="40" y="392" width="600" height="62" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="412" font-size="12" font-weight="500" fill="#3C3489">关键：tool 是「壳」，解决何时查/查哪个；RAG 是「核」，解决怎么精确查。</text>
+<text x="56" y="432" font-size="11" fill="#5F5E5A">如果 tool 内部不用向量检索、而是把该产品全部条款返回——那又回到"成本高/注意力稀释"的老问题。</text>
+<text x="56" y="448" font-size="11" fill="#5F5E5A">所以两者叠加：外层 Agentic 决策 + 内层父子块语义检索 = 又智能又便宜又准。</text>
+</svg>

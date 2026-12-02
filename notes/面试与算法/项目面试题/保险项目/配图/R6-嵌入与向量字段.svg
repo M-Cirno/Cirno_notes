@@ -1,0 +1,34 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>字段设计与嵌入口径是两回事</title>
+<desc>左列讲 schema 怎么定，右列讲实际用的是哪个模型——后者口径不一致。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">字段设计与嵌入口径是两回事</text>
+<rect x="40" y="52" width="290" height="200" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="54" y="72" font-size="11" font-weight="500" fill="#0C447C">字段设计</text>
+<text x="54" y="90" font-size="9" fill="#0C447C">子块：id / parent_id / content / product_id</text>
+<text x="54" y="106" font-size="9" fill="#0C447C">Milvus：text / pk / dense / sparse</text>
+<text x="54" y="122" font-size="9" fill="#0C447C">另有 product_id / parent_id 标量字段</text>
+<text x="54" y="138" font-size="9" fill="#0C447C">vector_field=[dense, sparse]</text>
+<text x="54" y="154" font-size="9" fill="#0C447C">稠密与稀疏由 LangChain 生成</text>
+<text x="54" y="170" font-size="9" fill="#0C447C">内置 BM25 函数做稀疏检索</text>
+<rect x="350" y="52" width="290" height="200" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="364" y="72" font-size="11" font-weight="500" fill="#412402">嵌入口径（不一致）</text>
+<text x="364" y="90" font-size="9" fill="#412402">入库脚本 / Notebook：</text>
+<text x="364" y="106" font-size="9" fill="#412402">  Ollama qwen3-embedding:0.6b</text>
+<text x="364" y="122" font-size="9" fill="#412402">  dimensions=1024</text>
+<text x="364" y="138" font-size="9" fill="#412402">app.rag 模块：</text>
+<text x="364" y="154" font-size="9" fill="#412402">  DashScope text-embedding-v4</text>
+<text x="364" y="170" font-size="9" fill="#412402">  没写维度参数</text>
+<rect x="40" y="268" width="600" height="48" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="54" y="288" font-size="11" font-weight="500" fill="#2C2C2A">稠密检索做什么</text>
+<text x="54" y="306" font-size="9" fill="#2C2C2A">文本映射成向量按相似度找最近邻：「肝炎」能匹配「既往症」，但编号金额弱于 BM25</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">同一套库内入库与检索必须用同一模型，否则向量空间不一致。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">面试时说明两处口径差异比掩盖更可信——这是真实项目的常态。</text>
+</svg>

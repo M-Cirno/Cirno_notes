@@ -1,0 +1,49 @@
+<svg viewBox="0 0 680 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>一次 aput 内部写入三张表的分工</title>
+<desc>一次保存拆成三份写入：checkpoints 存快照头与版本映射，checkpoint_blobs 按 channel 存序列化的值，checkpoint_writes 存节点产生的待应用写入。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="360" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">为什么拆三张表：一份快照，三种用途</text>
+
+<rect x="240" y="42" width="200" height="42" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="340" y="60" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">一个 super-step 结束</text>
+<text x="340" y="76" font-size="9" fill="#534AB7" text-anchor="middle">State 变化 + 待写入</text>
+
+<path d="M300 84L160 128" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M340 84L340 128" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M380 84L520 128" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="132" width="240" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="152" font-size="10" font-weight="500" fill="#0C447C">checkpoints</text>
+<text x="56" y="170" font-size="9" fill="#185FA5">thread_id · ns · checkpoint_id · parent</text>
+<text x="56" y="188" font-size="9" fill="#185FA5">checkpoint JSONB · metadata JSONB</text>
+<text x="56" y="202" font-size="9" fill="#5F5E5A">一行，轻量，只放头信息与版本映射</text>
+
+<rect x="220" y="132" width="240" height="76" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="236" y="152" font-size="10" font-weight="500" fill="#04342C">checkpoint_blobs</text>
+<text x="236" y="170" font-size="9" fill="#0F6E56">channel + version → blob BYTEA</text>
+<text x="236" y="188" font-size="9" fill="#0F6E56">msgpack 序列化的实际值</text>
+<text x="236" y="202" font-size="9" fill="#5F5E5A">只写本步变了的 channel</text>
+
+<rect x="400" y="132" width="240" height="76" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="416" y="152" font-size="10" font-weight="500" fill="#412402">checkpoint_writes</text>
+<text x="416" y="170" font-size="9" fill="#854F0B">task_id + idx + channel → blob</text>
+<text x="416" y="188" font-size="9" fill="#854F0B">节点产生、尚未应用的写入</text>
+<text x="416" y="202" font-size="9" fill="#5F5E5A">含 branch 信号与 __interrupt__</text>
+
+<path d="M40 228L640 228" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="252" font-size="11" font-weight="500" fill="#26215C">三张表各自解决一个问题</text>
+
+<text x="40" y="274" font-size="10" fill="#185FA5">checkpoints　按 id 能直接寻址——列历史、读某个时刻、追 parent 链，不用解 blob</text>
+<text x="40" y="294" font-size="10" fill="#0F6E56">blobs　　　　按 channel 增量写——messages 涨到几千条时，没变的 channel 不重复落盘</text>
+<text x="40" y="314" font-size="10" fill="#854F0B">writes　　　留中间结果——崩在应用前能从这恢复；并行分支各写各的，靠 task_id 区分</text>
+
+<text x="40" y="342" font-size="9" fill="#5F5E5A">索引都建在 thread_id 上，因为所有查询都先按会话过滤</text>
+</svg>

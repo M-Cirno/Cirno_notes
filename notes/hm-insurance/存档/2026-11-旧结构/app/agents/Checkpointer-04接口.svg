@@ -1,0 +1,20 @@
+<svg viewBox="0 0 680 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Checkpointer 的接口分层</title>
+<desc>面向业务的接口有 aget_state、aupdate_state 等，底层接口有 aput、aput_writes、aget_tuple、alist、adelete_thread 等。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="250" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">接口分两层：平时用上层，框架用底层</text>
+
+<rect x="40" y="42" width="600" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">上层（CompiledStateGraph 暴露，项目里用这些）</text>
+<text x="56" y="84" font-size="10" fill="#185FA5">agent.aget_state(config)          读最新快照</text>
+<text x="56" y="102" font-size="10" fill="#185FA5">agent.aupdate_state(config, {...})  手动改 State 并保存</text>
+
+<rect x="40" y="130" width="600" height="76" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="150" font-size="11" font-weight="500" fill="#26215C">底层（AsyncPostgresSaver 的方法，框架内部调用）</text>
+<text x="56" y="170" font-size="9" fill="#534AB7">写：aput(checkpoint) · aput_writes(writes)      读：aget / aget_tuple · alist</text>
+<text x="56" y="188" font-size="9" fill="#534AB7">管：setup 建表 · adelete_thread 删会话 · acopy_thread 复制 · aprune 裁剪 · adelete_for_runs</text>
+
+<text x="40" y="230" font-size="10" fill="#854F0B">同步版同名方法去掉 a 前缀（put / get / list / delete_thread）——项目全异步，只用 a* 版</text>
+</svg>

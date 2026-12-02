@@ -1,0 +1,40 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>三段代码从定义到执行的完整流程</title>
+<desc>前三步只是定义生成器与包装，不产生任何执行；进入 async with 后两个生成器并发拉取各自的投影，谁先有数据就先 yield 给 SSE。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+
+<rect x="40" y="30" width="600" height="112" rx="10" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="60" y="52" font-size="12" font-weight="500" fill="#2C2C2A">准备阶段：全部是定义，一行都没真正执行</text>
+<text x="60" y="78" font-size="10" fill="#5F5E5A">① stream = await agent.astream_events(..., version="v3")　→ 只拿到流对象，图还没跑</text>
+<text x="60" y="100" font-size="10" fill="#5F5E5A">② async def stream_messages() / async def stream_custom()　→ 造了两个生成器函数</text>
+<text x="60" y="122" font-size="10" fill="#5F5E5A">③ merged = astream.merge(a, b)　→ 只是包装，没有启动</text>
+
+<path d="M340 142L340 172" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="352" y="162" font-size="10" font-weight="500" fill="#0F6E56">进入 async with 才真正开始</text>
+
+<rect x="40" y="176" width="600" height="106" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="60" y="198" font-size="12" font-weight="500" fill="#04342C">执行阶段：两个投影并发拉取</text>
+<text x="60" y="220" font-size="10" fill="#0F6E56">④ async with merged.stream() as streamer:</text>
+
+<rect x="76" y="230" width="250" height="30" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="201" y="249" font-size="10" fill="#0C447C" text-anchor="middle">stream_messages 取文本增量</text>
+<rect x="354" y="230" width="250" height="30" rx="5" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="479" y="249" font-size="10" fill="#04342C" text-anchor="middle">stream_custom 取 custom 事件</text>
+
+<text x="60" y="274" font-size="10" fill="#0F6E56">⑤ async for event in streamer: yield event　→ 谁先有数据就先交出谁</text>
+
+<path d="M340 282L340 312" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="220" y="316" width="240" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="340" y="338" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">SSE 写给浏览器</text>
+<text x="340" y="354" font-size="9" fill="#534AB7" text-anchor="middle">event: message / additional_info</text>
+
+<path d="M40 378L640 378" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="396" font-size="10" fill="#854F0B">async with 同时负责收尾：客户端断开时关闭两个子生成器，避免连接和任务泄漏</text>
+</svg>

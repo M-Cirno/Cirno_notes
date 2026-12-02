@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img">
+<title>双路径导入导致 products 表重复注册</title>
+<desc>同一个 models.py 被 app.modules.product.models 与 modules.product.models 两个模块名各加载一次，Product 类定义两次并向同一个 Base.metadata 注册 products 表，触发报错。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<style>
+text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+.tt { font-size: 17px; font-weight: 500; }
+.th { font-size: 15px; font-weight: 500; }
+.ts { font-size: 12.5px; font-weight: 400; }
+.tn { font-size: 13px; font-weight: 400; }
+</style>
+</defs>
+<rect x="0" y="0" width="900" height="340" rx="12" fill="#FFFFFF" stroke="#E5E3DC" stroke-width="1"/>
+<text class="tt" x="40" y="34" fill="#2C2C2A">两条导入路径，同一个文件被加载两次</text>
+<g>
+<rect x="40" y="62" width="290" height="70" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="185" y="86" text-anchor="middle" dominant-baseline="central" fill="#04342C">repository.py:4</text>
+<text class="ts" x="185" y="108" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">from app.modules.product.models import Product</text>
+</g>
+<path d="M330 97 L360 97" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="360" y="62" width="230" height="70" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="475" y="86" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">app.modules.product.models</text>
+<text class="ts" x="475" y="108" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">第 1 次定义 Product</text>
+</g>
+<path d="M590 97 L620 97" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="40" y="160" width="290" height="70" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.8"/>
+<text class="th" x="185" y="184" text-anchor="middle" dominant-baseline="central" fill="#501313">service.py:5（原，少了 app.）</text>
+<text class="ts" x="185" y="206" text-anchor="middle" dominant-baseline="central" fill="#A32D2D">from modules.product.models import Product</text>
+</g>
+<path d="M330 195 L360 195" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="360" y="160" width="230" height="70" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="475" y="184" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">modules.product.models</text>
+<text class="ts" x="475" y="206" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">第 2 次定义（同一个物理文件）</text>
+</g>
+<path d="M590 195 L620 195" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="620" y="111" width="240" height="100" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.8"/>
+<text class="th" x="740" y="140" text-anchor="middle" dominant-baseline="central" fill="#412402">同一个 Base.metadata</text>
+<text class="ts" x="740" y="165" text-anchor="middle" dominant-baseline="central" fill="#854F0B">全局单例，两条路径共用</text>
+<text class="ts" x="740" y="187" text-anchor="middle" dominant-baseline="central" fill="#854F0B">products 表被注册两次</text>
+</g>
+<rect x="40" y="258" width="820" height="56" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.8"/>
+<text class="tn" x="450" y="286" text-anchor="middle" dominant-baseline="central" fill="#501313">InvalidRequestError: Table 'products' is already defined for this MetaData instance.</text>
+</svg>

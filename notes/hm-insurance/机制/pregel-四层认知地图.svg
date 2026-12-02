@@ -1,0 +1,63 @@
+<svg viewBox="0 0 680 540" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>LangGraph 四层认知地图</title>
+<desc>上层抽象、控制流原语、持久化原语依次归约到核心骨架：Channel 与 PregelNode 上的 Plan、Execution、Update 循环。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="540" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">四层：越往上越易变，越往下越稳定</text>
+<rect x="40" y="48" width="600" height="96" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<line x1="190" y1="48" x2="190" y2="144" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="500" y1="48" x2="500" y2="144" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="78" font-size="11" font-weight="500" fill="#042C53">上层抽象</text>
+<text x="56" y="98" font-size="9" fill="#185FA5">你直接写的那层</text>
+<text x="206" y="78" font-size="10" fill="#0C447C">StateGraph API　ReAct　Deep Agent</text>
+<text x="206" y="102" font-size="9" fill="#0C447C">add_node、add_edge、条件路由、create_agent</text>
+<text x="206" y="122" font-size="9" fill="#185FA5">写法最自由，也最容易随版本变化</text>
+<text x="516" y="78" font-size="9" fill="#0C447C">归约成</text>
+<text x="516" y="98" font-size="9" fill="#0C447C">Channel</text>
+<text x="516" y="116" font-size="9" fill="#0C447C">+ PregelNode</text>
+<text x="516" y="134" font-size="9" fill="#0C447C">+ branch 写入</text>
+<path d="M340 144 L340 160" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="164" width="600" height="96" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<line x1="190" y1="164" x2="190" y2="260" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="500" y1="164" x2="500" y2="260" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="194" font-size="11" font-weight="500" fill="#26215C">控制流原语</text>
+<text x="56" y="214" font-size="9" fill="#534AB7">骨架之上的扩展语法</text>
+<text x="206" y="194" font-size="10" fill="#26215C">Command　Send　interrupt</text>
+<text x="206" y="218" font-size="9" fill="#534AB7">动态跳转、并行分发、人为暂停与恢复</text>
+<text x="206" y="238" font-size="9" fill="#534AB7">它们不改变骨架，只是换了写入的通道</text>
+<text x="516" y="194" font-size="9" fill="#534AB7">归约成</text>
+<text x="516" y="214" font-size="9" fill="#534AB7">goto → branch:to</text>
+<text x="516" y="232" font-size="9" fill="#534AB7">Send → TASKS</text>
+<text x="516" y="250" font-size="9" fill="#534AB7">interrupt → __interrupt__</text>
+<path d="M340 260 L340 276" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="280" width="600" height="96" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<line x1="190" y1="280" x2="190" y2="376" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="500" y1="280" x2="500" y2="376" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="310" font-size="11" font-weight="500" fill="#412402">持久化原语</text>
+<text x="56" y="330" font-size="9" fill="#854F0B">围绕边界长出的层</text>
+<text x="206" y="310" font-size="10" fill="#633806">aput　aput_writes　三张表</text>
+<text x="206" y="334" font-size="9" fill="#633806">不参与调度，只负责让状态可恢复、可回溯</text>
+<text x="206" y="354" font-size="9" fill="#854F0B">挂在 super-step 边界与 task 完成两个时点</text>
+<text x="516" y="310" font-size="9" fill="#633806">归约成</text>
+<text x="516" y="330" font-size="9" fill="#633806">过程 → writes</text>
+<text x="516" y="348" font-size="9" fill="#633806">快照 → checkpoints</text>
+<text x="516" y="366" font-size="9" fill="#633806">+ blobs</text>
+<path d="M340 376 L340 392" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="396" width="600" height="104" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<line x1="190" y1="396" x2="190" y2="500" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="500" y1="396" x2="500" y2="500" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="428" font-size="11" font-weight="500" fill="#04342C">核心骨架</text>
+<text x="56" y="448" font-size="9" fill="#0F6E56">图能跑起来的最小内核</text>
+<text x="206" y="428" font-size="10" font-weight="500" fill="#04342C">Plan → Execution → Update</text>
+<text x="206" y="452" font-size="9" fill="#04342C">Channel（含 reducer）+ PregelNode / Actor</text>
+<text x="206" y="472" font-size="9" fill="#0F6E56">循环直到没有 task 可生成；本步写入下一步才可见</text>
+<text x="516" y="428" font-size="9" fill="#04342C">不可再分</text>
+<text x="516" y="448" font-size="9" fill="#04342C">所有上层写法</text>
+<text x="516" y="466" font-size="9" fill="#04342C">最终都落在这里</text>
+<text x="40" y="524" font-size="9" fill="#5F5E5A">判断一个特性属于哪层：看它是否改变了「谁写哪个 channel、下一轮谁被触发」——改变的是骨架，只是换了写入通道的是原语</text>
+</svg>

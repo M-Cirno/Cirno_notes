@@ -1,0 +1,45 @@
+<svg viewBox="0 0 680 380" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>数据清洗的五层与各层具体做法</title>
+<desc>清洗分格式、噪音、文本、结构、内容五层，每层有明确的处理对象和判定方式。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="380" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="15" font-weight="500" fill="#26215C">五层清洗：每层处理什么、怎么判定</text>
+
+<rect x="40" y="42" width="110" height="54" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="95" y="64" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">① 格式层</text>
+<text x="95" y="82" font-size="9" fill="#0F6E56" text-anchor="middle">PDF → 文本</text>
+<rect x="166" y="42" width="474" height="54" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="182" y="62" font-size="10" fill="#2C2C2A">先判有没有文本层：page.get_text() 为空 → 走 OCR；不为空 → 直接抽取</text>
+<text x="182" y="82" font-size="10" fill="#5F5E5A">多栏、表格、公式混排 → 用版面分析（MinerU / Unstructured）而非纯文本抽取</text>
+
+<rect x="40" y="106" width="110" height="54" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="95" y="128" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">② 噪音层</text>
+<text x="95" y="146" font-size="9" fill="#0F6E56" text-anchor="middle">去掉非内容</text>
+<rect x="166" y="106" width="474" height="54" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="182" y="126" font-size="10" fill="#2C2C2A">页眉页脚：按「位置固定 + 跨页重复率 &gt; 80%」判定，不是按文本内容</text>
+<text x="182" y="146" font-size="10" fill="#5F5E5A">页码：正则 第\d+页 / 独立纯数字行；目录：前几页「标题 + 页码」成组出现</text>
+
+<rect x="40" y="170" width="110" height="54" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="95" y="192" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">③ 文本层</text>
+<text x="95" y="210" font-size="9" fill="#0F6E56" text-anchor="middle">归一化</text>
+<rect x="166" y="170" width="474" height="54" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="182" y="190" font-size="10" fill="#2C2C2A">断行合并：行尾无句读 且 下一行不以编号开头 → 拼接</text>
+<text x="182" y="210" font-size="10" fill="#5F5E5A">全角半角用 NFKC 归一；空行压缩；替换字符 U+FFFD 占比过高判为乱码</text>
+
+<rect x="40" y="234" width="110" height="54" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="95" y="256" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">④ 结构层</text>
+<text x="95" y="274" font-size="9" fill="#0F6E56" text-anchor="middle">还原层级</text>
+<rect x="166" y="234" width="474" height="54" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="182" y="254" font-size="10" fill="#2C2C2A">标题：字号 + 加粗 + 编号模式（第X条 / 一、/（一））三者结合判定层级</text>
+<text x="182" y="274" font-size="10" fill="#5F5E5A">表格：检测行列对齐 → 还原为 Markdown 表格或 HTML；列表按项目符号还原</text>
+
+<rect x="40" y="298" width="110" height="54" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="95" y="320" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">⑤ 内容层</text>
+<text x="95" y="338" font-size="9" fill="#0F6E56" text-anchor="middle">去重与过滤</text>
+<rect x="166" y="298" width="474" height="54" rx="6" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="182" y="318" font-size="10" fill="#2C2C2A">去重：精确用内容 md5，近似用 SimHash / MinHash（跨页重复的表头就靠它）</text>
+<text x="182" y="338" font-size="10" fill="#5F5E5A">过滤：正文长度 &lt; 50 字、或只有标题没有内容的块直接丢弃</text>
+
+<text x="40" y="370" font-size="10" fill="#854F0B">判定逻辑比工具更重要：先能用规则判出「这是噪音」，再谈用什么库去删</text>
+</svg>

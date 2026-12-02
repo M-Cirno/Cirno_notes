@@ -1,0 +1,48 @@
+<svg viewBox="0 0 680 400" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>checkpoints 表的读法四步</title>
+<desc>先按 thread_id 与 checkpoint_ns 锁定一条链，再按 checkpoint_id 升序排，接着看 step 与 source 判断快照性质，最后用 parent 与 channel_versions 验证结构。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">读一条链：先锁范围，再排序，然后读性质与结构</text>
+<rect x="40" y="46" width="140" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="66" font-size="10" font-weight="500" fill="#042C53">① 锁定链</text>
+<text x="56" y="86" font-size="9" fill="#0C447C">thread_id</text>
+<text x="56" y="102" font-size="9" fill="#0C447C">checkpoint_ns</text>
+<text x="56" y="116" font-size="9" fill="#185FA5">ns 不同 = 不同链</text>
+<path d="M184 84 L206 84" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="210" y="46" width="140" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="226" y="66" font-size="10" font-weight="500" fill="#042C53">② 排序</text>
+<text x="226" y="86" font-size="9" fill="#0C447C">order by checkpoint_id</text>
+<text x="226" y="102" font-size="9" fill="#0C447C">UUIDv6，时间有序</text>
+<text x="226" y="116" font-size="9" fill="#185FA5">别按插入顺序</text>
+<path d="M354 84 L376 84" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="380" y="46" width="130" height="76" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="396" y="66" font-size="10" font-weight="500" fill="#26215C">③ 读性质</text>
+<text x="396" y="86" font-size="9" fill="#534AB7">metadata.step</text>
+<text x="396" y="102" font-size="9" fill="#534AB7">metadata.source</text>
+<text x="396" y="116" font-size="9" fill="#534AB7">(-1 是输入快照)</text>
+<path d="M514 84 L536 84" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="540" y="46" width="100" height="76" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="556" y="66" font-size="10" font-weight="500" fill="#04342C">④ 验结构</text>
+<text x="556" y="86" font-size="9" fill="#04342C">parent 链</text>
+<text x="556" y="102" font-size="9" fill="#04342C">channel_versions</text>
+<text x="556" y="116" font-size="9" fill="#0F6E56">是否分叉</text>
+<rect x="40" y="142" width="600" height="120" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="162" font-size="10" font-weight="500" fill="#2C2C2A">实读：thread 884f06c8，ns=''，共 65 条</text>
+<text x="56" y="182" font-size="9" fill="#5F5E5A">step=-1  input  parent=NULL          输入快照，链起点</text>
+<text x="56" y="200" font-size="9" fill="#5F5E5A">step=0   loop   parent=…-d785        第一个节点跑完</text>
+<text x="56" y="218" font-size="9" fill="#5F5E5A">step=1   loop   parent=…-d789        第二个节点跑完</text>
+<text x="56" y="236" font-size="9" fill="#5F5E5A">step=2   input  parent=…-e55b        第二条用户消息进入（照样有 parent）</text>
+<text x="56" y="254" font-size="9" fill="#854F0B">只有第一条 input 的 parent 为空；后续 input 都接在上一条后面</text>
+<rect x="40" y="274" width="600" height="106" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="56" y="294" font-size="10" font-weight="500" fill="#412402">同一 thread 的版本分布（说明值没变就不新增）</text>
+<text x="56" y="316" font-size="9" fill="#633806">65 个快照　messages 只有 50 个 blob 版本 → 15 个快照复用了旧版本</text>
+<text x="56" y="334" font-size="9" fill="#633806">__start__ 15 个版本　__pregel_tasks 20 个版本　branch:to:model 无 blob（纯信号）</text>
+<text x="56" y="352" font-size="9" fill="#854F0B">channel_versions 里有名字、blobs 里没有行，不一定是缺失——先看是否纯信号或内联小值</text>
+<text x="40" y="392" font-size="9" fill="#5F5E5A">writes 表另有 106 行，记录的是这些快照之间各节点产出的待应用写入</text>
+</svg>

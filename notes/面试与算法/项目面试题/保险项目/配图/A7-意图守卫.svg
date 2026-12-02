@@ -1,0 +1,35 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>guard_intent 看的是 State，不是用户措辞</title>
+<desc>同一句「帮我投保」，State 不同走不同分支。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">guard_intent 看的是 State，不是用户措辞</text>
+<rect x="250" y="46" width="180" height="50" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="264" y="66" font-size="11" font-weight="500" fill="#0C447C">intent = enrollment</text>
+<text x="264" y="84" font-size="9" fill="#0C447C">用户说「帮我投保」</text>
+<path d="M340 96L340 118" fill="none" stroke="#534AB7" stroke-width="1.5"/>
+<rect x="170" y="118" width="340" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="184" y="138" font-size="11" font-weight="500" fill="#26215C">判据：current_plan_id / enrollment_stage</text>
+<text x="184" y="156" font-size="9" fill="#26215C">只看 State 字段，不看用户措辞</text>
+<path d="M260 166L160 204" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="182" y="182" font-size="9" fill="#A32D2D">无方案</text>
+<path d="M420 166L520 204" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar2)"/>
+<text x="478" y="182" font-size="9" fill="#0F6E56">已出单</text>
+<rect x="40" y="212" width="240" height="84" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="54" y="232" font-size="11" font-weight="500" fill="#501313">改道 recommendation_plan</text>
+<text x="54" y="250" font-size="9" fill="#501313">让 enrollment 空跑一趟，用户被拒一次才知道方向错</text>
+<text x="54" y="266" font-size="9" fill="#501313">在路由层引导，体验是「被带过去」</text>
+<rect x="400" y="212" width="240" height="84" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="414" y="232" font-size="11" font-weight="500" fill="#04342C">不改道，放行</text>
+<text x="414" y="250" font-size="9" fill="#04342C">让 enrollment 明确告知「保过了」并展示保单</text>
+<text x="414" y="266" font-size="9" fill="#04342C">用户想听到确认，不是被悄悄支开</text>
+<text x="40" y="314" font-size="9" fill="#5F5E5A">不把 has_plan 拼进提示词：那是把确定性判断交给概率模型，还可能忽略、理解偏差、白花 token</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">意图对不对取决于业务状态，所以守卫只能在路由层。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">代价：路由层开始承担业务判断，新增工作流要同步维护规则。</text>
+</svg>

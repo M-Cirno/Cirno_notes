@@ -1,0 +1,49 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>一次确认对应一次原子提交</title>
+<desc>逐项 PATCH 留下半成品与版本错配，单事务一次解决。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">一次确认对应一次原子提交</text>
+<rect x="40" y="48" width="290" height="84" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="54" y="68" font-size="11" font-weight="500" fill="#501313">逐项 PATCH 的两个问题</text>
+<text x="54" y="86" font-size="9" fill="#501313">3 成功 1 失败 → 半成品，说不清保了哪些</text>
+<text x="54" y="102" font-size="9" fill="#501313">确认的是 v4，执行时已改成 v5</text>
+<text x="54" y="118" font-size="9" fill="#501313">没有版本概念：授权 A 却发生 B</text>
+<rect x="350" y="48" width="290" height="84" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="364" y="68" font-size="11" font-weight="500" fill="#04342C">单事务的保证</text>
+<text x="364" y="86" font-size="9" fill="#04342C">全部建单成功才提交</text>
+<text x="364" y="102" font-size="9" fill="#04342C">任一步异常整体回滚</text>
+<text x="364" y="118" font-size="9" fill="#04342C">版本不一致直接 409</text>
+<rect x="40" y="160" width="88" height="38" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="84.0" y="183" font-size="9" fill="#0C447C" text-anchor="middle">归属校验</text>
+<path d="M128 179L138 179" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="138" y="160" width="88" height="38" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="182.0" y="183" font-size="9" fill="#0C447C" text-anchor="middle">版本比对</text>
+<path d="M226 179L236 179" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="236" y="160" width="88" height="38" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="280.0" y="183" font-size="9" fill="#0C447C" text-anchor="middle">逐项建单</text>
+<path d="M324 179L334 179" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="334" y="160" width="88" height="38" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="378.0" y="183" font-size="9" fill="#0C447C" text-anchor="middle">标记 item</text>
+<path d="M422 179L432 179" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="432" y="160" width="88" height="38" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="476.0" y="183" font-size="9" fill="#0C447C" text-anchor="middle">重算状态</text>
+<path d="M520 179L530 179" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="530" y="160" width="88" height="38" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="574.0" y="183" font-size="9" fill="#04342C" text-anchor="middle">提交</text>
+<rect x="40" y="216" width="600" height="60" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="54" y="236" font-size="11" font-weight="500" fill="#412402">跳过项必须如实说</text>
+<text x="54" y="254" font-size="9" fill="#412402">已投保 / 已下架的项记 skipped，不是成功——出单摘要要分开列</text>
+<text x="54" y="270" font-size="9" fill="#412402">否则用户以为全保上了，实际只保了两项</text>
+<rect x="40" y="286" width="600" height="30" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="54" y="306" font-size="11" font-weight="500" fill="#2C2C2A"></text>
+<text x="54" y="305" font-size="9" fill="#2C2C2A" text-anchor="start">为什么不用分布式事务：保单与方案项在同一 PG 实例、同一 session，单事务就是最强保证</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">单事务防半成品，版本锁防授权错配。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">expected_version 来自 confirm 前的 pending_enroll 快照，不是实时查库。</text>
+</svg>

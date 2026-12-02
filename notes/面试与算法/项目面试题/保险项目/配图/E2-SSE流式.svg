@@ -1,0 +1,49 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>v3 拿不到子图消息，就别用官方 messages 投影</title>
+<desc>一个循环按 method 分派，四类事件各推各的前端动作。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">v3 拿不到子图消息，就别用官方 messages 投影</text>
+<rect x="40" y="52" width="200" height="120" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="54" y="72" font-size="11" font-weight="500" fill="#26215C">astream_events v3</text>
+<text x="54" y="90" font-size="9" fill="#26215C">async for event in stream</text>
+<text x="54" y="106" font-size="9" fill="#26215C">按 event[&quot;method&quot;] 分派</text>
+<text x="54" y="122" font-size="9" fill="#26215C">主图与子图事件统一处理</text>
+<text x="54" y="138" font-size="9" fill="#26215C">message-start 记 final_message_id</text>
+<rect x="280" y="44" width="150" height="32" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="355" y="65" font-size="10" fill="#0C447C" text-anchor="middle">message</text>
+<path d="M240 112L258 112L258 60L276 60" fill="none" stroke="#534AB7" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="280" y="84" width="150" height="32" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="355" y="105" font-size="10" fill="#04342C" text-anchor="middle">additional_info</text>
+<path d="M240 112L258 112L258 100L276 100" fill="none" stroke="#534AB7" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="280" y="124" width="150" height="32" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="355" y="145" font-size="10" fill="#412402" text-anchor="middle">interrupt</text>
+<path d="M240 112L258 112L258 140L276 140" fill="none" stroke="#534AB7" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="280" y="164" width="150" height="32" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="355" y="185" font-size="10" fill="#2C2C2A" text-anchor="middle">done</text>
+<path d="M240 112L258 112L258 180L276 180" fill="none" stroke="#534AB7" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="470" y="44" width="170" height="32" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="484" y="65" font-size="9" fill="#0C447C">文本增量 → 打字机</text>
+<rect x="470" y="84" width="170" height="32" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="484" y="105" font-size="9" fill="#04342C">引用来源 → 可点击标记</text>
+<rect x="470" y="124" width="170" height="32" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="484" y="145" font-size="9" fill="#412402">待确认方案 → 确认卡</text>
+<rect x="470" y="164" width="170" height="32" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="484" y="185" font-size="9" fill="#2C2C2A">[DONE] → 收尾</text>
+<rect x="40" y="190" width="600" height="60" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="54" y="210" font-size="11" font-weight="500" fill="#501313">为什么不用 stream.messages</text>
+<text x="54" y="228" font-size="9" fill="#501313">v3 的 messages 投影只处理父图消息，子图的增量拿不到</text>
+<text x="54" y="244" font-size="9" fill="#501313">两个独立 async for 等于两个事件循环——第一个结束，第二个就收不到事件</text>
+<rect x="40" y="254" width="600" height="58" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="54" y="274" font-size="11" font-weight="500" fill="#2C2C2A">另一条路：aiostream 合并</text>
+<text x="54" y="292" font-size="9" fill="#2C2C2A">astream.merge 把 messages 与 subgraphs 合成一个循环，也能解决</text>
+<text x="54" y="308" font-size="9" fill="#2C2C2A">项目没走这条，因为自定义分派能同时处理 custom 事件，代码更集中</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">事件驱动的关键是一个循环里统一分派，不是接两根管子。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">前端必须用 localhost；用 127.0.0.1 连不上，是实际踩过的坑。</text>
+</svg>

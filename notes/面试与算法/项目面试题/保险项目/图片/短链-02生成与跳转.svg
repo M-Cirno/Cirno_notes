@@ -1,0 +1,49 @@
+<svg viewBox="0 0 680 340" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>短链接的生成与访问流程</title>
+<desc>生成时把长链接和元数据存入映射表得到短码；用户访问短码时服务端查表并 302 重定向到原始链接，同时记录点击。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="340" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="28" font-size="12" font-weight="500" fill="#26215C">生成</text>
+<rect x="40" y="42" width="150" height="52" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="115" y="62" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">长链接 + 元数据</text>
+<text x="115" y="80" font-size="10" fill="#185FA5" text-anchor="middle">source / 过期时间</text>
+<path d="M190 68L224 68" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="228" y="42" width="150" height="52" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="303" y="62" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">生成 6 位短码</text>
+<text x="303" y="80" font-size="10" fill="#534AB7" text-anchor="middle">自增 ID + Base62</text>
+<path d="M378 68L412 68" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="416" y="42" width="224" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="528" y="62" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">存映射表（DB + Redis）</text>
+<text x="528" y="80" font-size="10" fill="#0F6E56" text-anchor="middle">short_code → long_url</text>
+
+<path d="M40 116L640 116" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="142" font-size="12" font-weight="500" fill="#26215C">访问</text>
+<rect x="40" y="156" width="150" height="52" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="115" y="176" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">用户点短链</text>
+<text x="115" y="194" font-size="10" fill="#185FA5" text-anchor="middle">axb.cn/s/aB3dX</text>
+<path d="M190 182L224 182" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="228" y="156" width="150" height="52" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="303" y="176" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">先查 Redis，后查 DB</text>
+<text x="303" y="194" font-size="10" fill="#534AB7" text-anchor="middle">过期 / 禁用校验</text>
+<path d="M378 182L412 182" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="416" y="156" width="224" height="52" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="528" y="176" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">302 重定向 + 记录点击</text>
+<text x="528" y="194" font-size="10" fill="#0F6E56" text-anchor="middle">Location: 原始长链接</text>
+
+<path d="M40 228L640 228" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="252" font-size="10" font-weight="500" fill="#26215C">三个设计要点</text>
+<text x="40" y="274" font-size="10" fill="#5F5E5A">① 302 不用 301：301 会被浏览器永久缓存，改不了映射、统计不到点击</text>
+<text x="40" y="296" font-size="10" fill="#5F5E5A">② 自增 ID 转 Base62：无碰撞、长度可控，比随机串更适合扩容</text>
+<text x="40" y="318" font-size="10" fill="#5F5E5A">③ Redis 缓存热点短码：DB 只做持久化兜底，高并发不能每次查库</text>
+</svg>

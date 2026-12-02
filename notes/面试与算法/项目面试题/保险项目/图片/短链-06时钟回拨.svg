@@ -1,0 +1,50 @@
+<svg viewBox="0 0 680 300" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Snowflake 的时钟回拨问题与三种应对</title>
+<desc>NTP 校时会让机器时间倒退，导致同一时间戳被重复使用。按回拨幅度分三种处理：小幅等待、大幅切换机器号、超阈值直接拒绝服务。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="300" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="28" font-size="12" font-weight="500" fill="#26215C">正常情况：时间单调递增，ID 不重复</text>
+<path d="M56 62L300 62" fill="none" stroke="#0F6E56" stroke-width="1.5"/>
+<text x="56" y="52" font-size="10" fill="#0F6E56">t=1000</text>
+<text x="150" y="52" font-size="10" fill="#0F6E56">1001</text>
+<text x="240" y="52" font-size="10" fill="#0F6E56">1002</text>
+
+<text x="352" y="28" font-size="12" font-weight="500" fill="#A32D2D">NTP 校时：时间被拨回，同一毫秒再来一次</text>
+<path d="M368 62L470 62" fill="none" stroke="#A32D2D" stroke-width="1.5"/>
+<path d="M470 62L470 82L430 82" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M430 82L520 82" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="368" y="52" font-size="10" fill="#A32D2D">t=1002</text>
+<text x="404" y="100" font-size="10" fill="#A32D2D">回拨到 998，重走 999、1000</text>
+<text x="524" y="78" font-size="10" fill="#A32D2D">→ 撞号</text>
+
+<path d="M40 126L640 126" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="150" font-size="12" font-weight="500" fill="#26215C">按回拨幅度分三档处理</text>
+
+<rect x="40" y="166" width="188" height="108" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="188" font-size="11" font-weight="500" fill="#04342C">① 小幅（≤ 5ms）</text>
+<text x="56" y="210" font-size="10" fill="#0F6E56">自旋等待，直到时间追上</text>
+<text x="56" y="230" font-size="10" fill="#0F6E56">上次的 lastTimestamp</text>
+<text x="56" y="250" font-size="10" fill="#0F6E56">代价：这几毫秒请求变慢</text>
+<text x="56" y="268" font-size="10" fill="#0F6E56">最常用，实现最简单</text>
+
+<rect x="246" y="166" width="188" height="108" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="262" y="188" font-size="11" font-weight="500" fill="#412402">② 大幅（5ms ~ 秒级）</text>
+<text x="262" y="210" font-size="10" fill="#633806">切换到备用 workerId</text>
+<text x="262" y="230" font-size="10" fill="#633806">机器号变了，ID 仍唯一</text>
+<text x="262" y="250" font-size="10" fill="#633806">代价：要预先申请两个号</text>
+<text x="262" y="268" font-size="10" fill="#633806">美团 Leaf 的做法</text>
+
+<rect x="452" y="166" width="188" height="108" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="468" y="188" font-size="11" font-weight="500" fill="#501313">③ 超过阈值</text>
+<text x="468" y="210" font-size="10" fill="#A32D2D">直接拒绝服务并告警</text>
+<text x="468" y="230" font-size="10" fill="#A32D2D">短链生成失败好过撞号</text>
+<text x="468" y="250" font-size="10" fill="#A32D2D">宁可让用户重试</text>
+<text x="468" y="268" font-size="10" fill="#A32D2D">运维介入排查机器</text>
+</svg>

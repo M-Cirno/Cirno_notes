@@ -1,0 +1,34 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>大块完整但糊，小块精准但碎</title>
+<desc>两种单级切法各有缺陷，父子块把两个目标拆开。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="28" font-size="13" font-weight="500" fill="#26215C">大块完整但糊，小块精准但碎</text>
+<rect x="40" y="56" width="270" height="120" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="54" y="76" font-size="11" font-weight="500" fill="#501313">单级大块</text>
+<text x="54" y="94" font-size="9" fill="#501313">「责任免除」整节当一个 chunk</text>
+<text x="54" y="110" font-size="9" fill="#501313">语义完整但噪音大</text>
+<text x="54" y="126" font-size="9" fill="#501313">语义被稀释，检索精度低</text>
+<text x="54" y="142" font-size="9" fill="#501313">召回的是「一整章」，模型自己找答案</text>
+<rect x="370" y="56" width="270" height="120" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="384" y="76" font-size="11" font-weight="500" fill="#412402">单级小块</text>
+<text x="384" y="94" font-size="9" fill="#412402">递归切成小片段</text>
+<text x="384" y="110" font-size="9" fill="#412402">语义纯、检索精准</text>
+<text x="384" y="126" font-size="9" fill="#412402">但单看子块可能缺上下文</text>
+<text x="384" y="142" font-size="9" fill="#412402">用户拿到片段，看不出是哪一款哪一项</text>
+<path d="M310 116L368 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="196" width="600" height="112" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="54" y="216" font-size="11" font-weight="500" fill="#04342C">父子块 · 两个目标拆开</text>
+<text x="54" y="234" font-size="9" fill="#04342C">小的子块进向量库负责「找得准」；大的父块进数据库负责「给得全」</text>
+<text x="54" y="250" font-size="9" fill="#04342C">召回子块后回挂父块补上下文——检索单元与生成单元分离</text>
+<text x="54" y="266" font-size="9" fill="#04342C">子块带章节路径前缀，是多对一语义投影，不是父块的纯切片</text>
+<text x="54" y="282" font-size="9" fill="#04342C">备选方案：向量库同时存父块字段 → 重复向量影响精度也增加存储，没采用</text>
+<path d="M40 326L640 326" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">块大精度低、块小上下文缺——父子块是工程折中，不是银弹。</text>
+<text x="40" y="376" font-size="9" fill="#5F5E5A">父块按标题结构感知切，子块定长递归切——两者算法不同。</text>
+</svg>

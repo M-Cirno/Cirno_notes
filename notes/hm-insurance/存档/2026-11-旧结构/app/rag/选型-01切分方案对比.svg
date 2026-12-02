@@ -1,0 +1,99 @@
+<svg viewBox="0 0 680 410" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>单级递归切分与父子块架构对比</title>
+<desc>单级切分按固定字数断块，块边界会穿过条款标题；父子块按标题切父块、再切子块，检索用子块、返回用父块。下方为四个维度的示意评分。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="410" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="28" font-size="15" font-weight="500" fill="#26215C">两种切分方案：块边界画在哪，决定了检索能不能准</text>
+
+<text x="40" y="56" font-size="12" font-weight="500" fill="#2C2C2A">单级递归切分（固定字数 + 重叠）</text>
+<rect x="40" y="66" width="290" height="22" rx="4" fill="#D3D1C7" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="185" y="81" font-size="10" fill="#444441" text-anchor="middle">整篇 Markdown（约 5 万字）</text>
+
+<rect x="40" y="104" width="62" height="46" rx="4" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="71" y="122" font-size="10" fill="#5F5E5A" text-anchor="middle">块1</text>
+<text x="71" y="138" font-size="9" fill="#888780" text-anchor="middle">500 字</text>
+<rect x="112" y="104" width="62" height="46" rx="4" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="143" y="122" font-size="10" fill="#5F5E5A" text-anchor="middle">块2</text>
+<text x="143" y="138" font-size="9" fill="#888780" text-anchor="middle">500 字</text>
+<rect x="184" y="104" width="62" height="46" rx="4" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="215" y="122" font-size="10" fill="#5F5E5A" text-anchor="middle">块3</text>
+<text x="215" y="138" font-size="9" fill="#888780" text-anchor="middle">500 字</text>
+<rect x="256" y="104" width="74" height="46" rx="4" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="293" y="122" font-size="10" fill="#5F5E5A" text-anchor="middle">块4</text>
+<text x="293" y="138" font-size="9" fill="#888780" text-anchor="middle">500 字</text>
+
+<path d="M112 96L112 158" fill="none" stroke="#A32D2D" stroke-width="1" stroke-dasharray="3 2"/>
+<path d="M184 96L184 158" fill="none" stroke="#A32D2D" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="40" y="172" font-size="10" fill="#A32D2D">块边界由字数决定，正好切在「第七条」中间——一个条款被劈成两块</text>
+<text x="40" y="188" font-size="10" fill="#5F5E5A">overlap 只能保证相邻块有重叠字，救不回被切断的条款语义</text>
+
+<text x="350" y="56" font-size="12" font-weight="500" fill="#2C2C2A">父子块（本项目）</text>
+<rect x="350" y="66" width="290" height="22" rx="4" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.5"/>
+<text x="495" y="81" font-size="10" fill="#0C447C" text-anchor="middle">整篇 Markdown（同一份内容）</text>
+
+<rect x="350" y="104" width="140" height="30" rx="4" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.5"/>
+<text x="420" y="123" font-size="10" fill="#0C447C" text-anchor="middle">父块：第七条（完整）</text>
+<rect x="500" y="104" width="140" height="30" rx="4" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.5"/>
+<text x="570" y="123" font-size="10" fill="#0C447C" text-anchor="middle">父块：第八条（完整）</text>
+
+<path d="M385 134L385 150" fill="none" stroke="#185FA5" stroke-width="1"/>
+<path d="M455 134L455 150" fill="none" stroke="#185FA5" stroke-width="1"/>
+<path d="M535 134L535 150" fill="none" stroke="#185FA5" stroke-width="1"/>
+<path d="M605 134L605 150" fill="none" stroke="#185FA5" stroke-width="1"/>
+
+<rect x="350" y="152" width="66" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="383" y="168" font-size="9" fill="#185FA5" text-anchor="middle">子块1</text>
+<rect x="422" y="152" width="66" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="455" y="168" font-size="9" fill="#185FA5" text-anchor="middle">子块2</text>
+<rect x="500" y="152" width="66" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="533" y="168" font-size="9" fill="#185FA5" text-anchor="middle">子块3</text>
+<rect x="572" y="152" width="66" height="26" rx="4" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="605" y="168" font-size="9" fill="#185FA5" text-anchor="middle">子块4</text>
+
+<text x="350" y="194" font-size="10" fill="#0F6E56">块边界=标题，条款永远完整；子块再按 500 字拆，两全</text>
+
+<path d="M40 210L640 210" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="232" font-size="12" font-weight="500" fill="#26215C">四个维度对比（条形越长越好，示意评分）</text>
+<rect x="420" y="222" width="10" height="10" rx="2" fill="#B4B2A9"/>
+<text x="436" y="231" font-size="10" fill="#5F5E5A">单级递归</text>
+<rect x="510" y="222" width="10" height="10" rx="2" fill="#185FA5"/>
+<text x="526" y="231" font-size="10" fill="#5F5E5A">父子块</text>
+
+<text x="136" y="258" font-size="11" fill="#2C2C2A" text-anchor="end">检索准确率</text>
+<rect x="148" y="248" width="96" height="10" rx="2" fill="#B4B2A9"/>
+<text x="250" y="257" font-size="10" fill="#888780">3</text>
+<rect x="148" y="262" width="160" height="10" rx="2" fill="#185FA5"/>
+<text x="314" y="271" font-size="10" fill="#185FA5">5</text>
+
+<text x="136" y="292" font-size="11" fill="#2C2C2A" text-anchor="end">语义完整性</text>
+<rect x="148" y="282" width="96" height="10" rx="2" fill="#B4B2A9"/>
+<text x="250" y="291" font-size="10" fill="#888780">3</text>
+<rect x="148" y="296" width="160" height="10" rx="2" fill="#185FA5"/>
+<text x="314" y="305" font-size="10" fill="#185FA5">5</text>
+
+<text x="136" y="326" font-size="11" fill="#2C2C2A" text-anchor="end">存储经济性</text>
+<rect x="148" y="316" width="160" height="10" rx="2" fill="#B4B2A9"/>
+<text x="314" y="325" font-size="10" fill="#888780">5</text>
+<rect x="148" y="330" width="96" height="10" rx="2" fill="#185FA5"/>
+<text x="250" y="339" font-size="10" fill="#185FA5">3</text>
+
+<text x="136" y="360" font-size="11" fill="#2C2C2A" text-anchor="end">检索速度</text>
+<rect x="148" y="350" width="160" height="10" rx="2" fill="#B4B2A9"/>
+<text x="314" y="359" font-size="10" fill="#888780">5</text>
+<rect x="148" y="364" width="96" height="10" rx="2" fill="#185FA5"/>
+<text x="250" y="373" font-size="10" fill="#185FA5">3</text>
+
+<text x="380" y="262" font-size="10" fill="#5F5E5A">子块短而聚焦，向量不被稀释</text>
+<text x="380" y="296" font-size="10" fill="#5F5E5A">返回整节，含例外与计算方式</text>
+<text x="380" y="326" font-size="10" fill="#A32D2D">同一内容存两份，向量也要算两遍</text>
+<text x="380" y="360" font-size="10" fill="#A32D2D">多一次 PG 回查，多传父块 token</text>
+
+<text x="40" y="396" font-size="11" fill="#854F0B">取舍依据：保险条款答错的代价是理赔纠纷，准确率与完整性优先；若是一般文档问答，单级切分完全够用</text>
+</svg>

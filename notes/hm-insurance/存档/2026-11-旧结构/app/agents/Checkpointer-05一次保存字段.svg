@@ -1,0 +1,79 @@
+<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>一次保存写入三张表的字段级解剖</title>
+<desc>checkpoints 写一行快照头，checkpoint_blobs 写本步变了的 channel，checkpoint_writes 写节点产生的待应用写入，字段值取自真实数据库记录。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="560" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">一次保存 = 三张表各写一份，字段值取自真实记录</text>
+<text x="40" y="44" font-size="9" fill="#5F5E5A">样本：会话 14a7c08b 的 step=1，router 节点跑完那次</text>
+
+<rect x="40" y="58" width="600" height="150" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="78" font-size="11" font-weight="500" fill="#0C447C">checkpoints ── 一行，快照头</text>
+
+<text x="56" y="100" font-size="9" fill="#185FA5">thread_id</text>
+<text x="190" y="100" font-size="9" fill="#2C2C2A">14a7c08b-b707-4454-ad9b-0893ff041e93</text>
+<text x="470" y="100" font-size="8" fill="#888780">会话主键</text>
+
+<text x="56" y="118" font-size="9" fill="#185FA5">checkpoint_ns</text>
+<text x="190" y="118" font-size="9" fill="#2C2C2A">''（空串 = 父图）</text>
+<text x="470" y="118" font-size="8" fill="#888780">子图这里是 recommendation_plan</text>
+
+<text x="56" y="136" font-size="9" fill="#185FA5">checkpoint_id</text>
+<text x="190" y="136" font-size="9" fill="#2C2C2A">1f1e7e57-a9c8-6dd2-8001-...</text>
+<text x="470" y="136" font-size="8" fill="#888780">本快照 UUID</text>
+
+<text x="56" y="154" font-size="9" fill="#185FA5">parent_checkpoint_id</text>
+<text x="190" y="154" font-size="9" fill="#2C2C2A">1f1e7e57-a9bf-6502-8000-...</text>
+<text x="470" y="154" font-size="8" fill="#888780">上一个快照，串成链</text>
+
+<text x="56" y="172" font-size="9" fill="#185FA5">metadata</text>
+<text x="190" y="172" font-size="9" fill="#2C2C2A">{"step": 1, "source": "loop", "parents": {}}</text>
+<text x="470" y="172" font-size="8" fill="#888780">step 号 + 谁触发的</text>
+
+<text x="56" y="190" font-size="9" fill="#185FA5">checkpoint</text>
+<text x="190" y="190" font-size="9" fill="#2C2C2A">JSONB：v / id / ts / channel_values / channel_versions / updated_channels</text>
+<text x="470" y="190" font-size="8" fill="#888780">State 的元信息</text>
+
+<rect x="40" y="222" width="600" height="122" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="242" font-size="11" font-weight="500" fill="#04342C">checkpoint_blobs ── N 行，本步变了的 channel</text>
+
+<text x="56" y="266" font-size="9" fill="#0F6E56">channel</text>
+<text x="190" y="266" font-size="9" fill="#2C2C2A">messages</text>
+<text x="330" y="266" font-size="9" fill="#0F6E56">version</text>
+<text x="430" y="266" font-size="9" fill="#2C2C2A">...0003.0.7332...</text>
+<text x="560" y="266" font-size="9" fill="#5F5E5A">type=msgpack</text>
+<text x="56" y="284" font-size="8" fill="#888780">blob=487 bytes，这个版本的 messages 值</text>
+
+<text x="56" y="306" font-size="9" fill="#0F6E56">channel</text>
+<text x="190" y="306" font-size="9" fill="#2C2C2A">active_workflow</text>
+<text x="330" y="306" font-size="9" fill="#0F6E56">version</text>
+<text x="430" y="306" font-size="9" fill="#2C2C2A">...0003.0.7332...</text>
+<text x="560" y="306" font-size="9" fill="#5F5E5A">type=msgpack</text>
+<text x="56" y="324" font-size="8" fill="#888780">blob=9 bytes，就是字符串 recommendation_plan</text>
+
+<text x="56" y="338" font-size="8" fill="#5F5E5A">没变的 channel 不写；同一 channel 多个 version 并存 = 增量历史</text>
+
+<rect x="40" y="360" width="600" height="140" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="380" font-size="11" font-weight="500" fill="#412402">checkpoint_writes ── M 行，节点产生的待应用写入</text>
+
+<text x="56" y="404" font-size="9" fill="#854F0B">task_path</text>
+<text x="190" y="404" font-size="9" fill="#2C2C2A">~__pregel_pull, router</text>
+<text x="420" y="404" font-size="8" fill="#888780">这笔写入是 router 节点产生的</text>
+
+<text x="56" y="424" font-size="9" fill="#854F0B">channel / idx</text>
+<text x="190" y="424" font-size="9" fill="#2C2C2A">active_workflow / idx=2</text>
+<text x="420" y="424" font-size="8" fill="#888780">type=msgpack，blob=9 bytes</text>
+
+<text x="56" y="450" font-size="9" fill="#854F0B">task_path</text>
+<text x="190" y="450" font-size="9" fill="#2C2C2A">~__pregel_pull, __start__</text>
+<text x="420" y="450" font-size="8" fill="#888780">这一笔来自入口</text>
+
+<text x="56" y="470" font-size="9" fill="#854F0B">channel / idx</text>
+<text x="190" y="470" font-size="9" fill="#2C2C2A">branch:to:router / idx=1</text>
+<text x="420" y="470" font-size="8" fill="#888780">type=null，blob=0 bytes</text>
+
+<text x="56" y="492" font-size="8" fill="#5F5E5A">branch:to:* 是纯信号（type=null），表示「下一步该走哪」，不带数据</text>
+
+<text x="40" y="532" font-size="10" fill="#26215C">所以「保存了什么」的完整答案是：一行头 + N 个变更 channel + M 笔待应用写入</text>
+<text x="40" y="550" font-size="9" fill="#5F5E5A">你查一次保存，就是按 checkpoint_id 去这三张表各捞一遍</text>
+</svg>

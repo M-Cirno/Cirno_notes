@@ -1,0 +1,58 @@
+<svg viewBox="0 0 680 470" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>写 trigger channel 的五条路径</title>
+<desc>静态边、条件边、Command.goto、Command.PARENT 与显式字段写入都会落到 branch:to 通道；Send 走另一条路，写 TASKS 通道由 Plan 生成 task。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="470" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">派发有两条路：写 branch:to，或写 TASKS</text>
+<rect x="40" y="44" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="10" fill="#0C447C">add_edge(A, B)</text>
+<text x="56" y="78" font-size="9" fill="#185FA5">编译期定死</text>
+<rect x="40" y="98" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="116" font-size="10" fill="#0C447C">add_conditional_edges</text>
+<text x="56" y="132" font-size="9" fill="#185FA5">挂 Branch，运行时求值</text>
+<rect x="40" y="152" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="170" font-size="10" fill="#26215C">Command(goto=...)</text>
+<text x="56" y="186" font-size="9" fill="#534AB7">运行时决定，可多个目标</text>
+<rect x="40" y="206" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="224" font-size="10" fill="#26215C">Command(graph=PARENT)</text>
+<text x="56" y="240" font-size="9" fill="#534AB7">子图跳父图，跨命名空间</text>
+<rect x="40" y="260" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/>
+<text x="56" y="278" font-size="10" fill="#2C2C2A">return {"branch:to:x": None}</text>
+<text x="56" y="294" font-size="9" fill="#5F5E5A">可行但绕过 API，不推荐</text>
+<path d="M284 66 L316 120" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M284 120 L316 130" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M284 174 L316 150" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M284 228 L316 160" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M284 282 L316 170" fill="none" stroke="#888780" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="320" y="108" width="160" height="76" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="400" y="130" font-size="10" font-weight="500" fill="#412402" text-anchor="middle">branch:to:&lt;node&gt;</text>
+<text x="400" y="150" font-size="9" fill="#854F0B" text-anchor="middle">EphemeralValue</text>
+<text x="400" y="166" font-size="9" fill="#854F0B" text-anchor="middle">值恒为 None，只作信号</text>
+<path d="M484 146 L516 146" fill="none" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar-amber)"/>
+<rect x="520" y="108" width="120" height="76" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="580" y="130" font-size="10" font-weight="500" fill="#04342C" text-anchor="middle">Plan</text>
+<text x="580" y="150" font-size="9" fill="#0F6E56" text-anchor="middle">扫 triggers</text>
+<text x="580" y="166" font-size="9" fill="#0F6E56" text-anchor="middle">生成 task</text>
+<rect x="40" y="330" width="240" height="44" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="348" font-size="10" fill="#04342C">Send</text>
+<text x="56" y="364" font-size="9" fill="#0F6E56">携带独立输入，不是信号</text>
+<path d="M284 352 L316 352" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="320" y="322" width="160" height="60" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="400" y="344" font-size="10" font-weight="500" fill="#0C447C" text-anchor="middle">__pregel_tasks</text>
+<text x="400" y="362" font-size="9" fill="#185FA5" text-anchor="middle">TASKS 通道</text>
+<path d="M484 352 L516 352" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="520" y="322" width="120" height="60" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="580" y="344" font-size="10" font-weight="500" fill="#04342C" text-anchor="middle">Plan</text>
+<text x="580" y="362" font-size="9" fill="#0F6E56" text-anchor="middle">读 Send 包生成 task</text>
+<rect x="40" y="404" width="600" height="46" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="422" font-size="9" fill="#2C2C2A">区别：branch:to 只回答「下一步是谁」，值没有信息量；Send 还要回答「带什么输入进去」</text>
+<text x="56" y="440" font-size="9" fill="#5F5E5A">所以 map-reduce 那种「同一节点跑 N 份不同输入」只能用 Send，不能靠 branch:to 写 N 次</text>
+</svg>

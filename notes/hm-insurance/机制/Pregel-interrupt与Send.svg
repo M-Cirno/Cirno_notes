@@ -1,0 +1,73 @@
+<svg viewBox="0 0 680 470" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>interrupt 与 Send 的调度路径</title>
+<desc>interrupt 抛异常经 __interrupt__ 挂起，恢复时节点从头重放并按序号取 resume 值；Send 写 TASKS 包，Plan 按 idx 为每个包生成一个 PUSH task。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="470" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">两条特殊路径：异常挂起重放，与 TASKS 包分发</text>
+<rect x="40" y="44" width="600" height="180" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="64" font-size="11" font-weight="500" fill="#26215C">① interrupt：抛出 → 挂起 → 节点重放</text>
+<rect x="56" y="76" width="130" height="44" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="121" y="96" font-size="9" fill="#26215C" text-anchor="middle">节点调用</text>
+<text x="121" y="112" font-size="9" fill="#534AB7" text-anchor="middle">interrupt(value)</text>
+<path d="M190 98 L216 98" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar-purple)"/>
+<rect x="220" y="76" width="120" height="44" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="280" y="96" font-size="9" fill="#501313" text-anchor="middle">抛 GraphInterrupt</text>
+<text x="280" y="112" font-size="9" fill="#A32D2D" text-anchor="middle">第一次调用</text>
+<path d="M344 98 L370 98" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="374" y="76" width="120" height="44" rx="6" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="434" y="96" font-size="9" fill="#412402" text-anchor="middle">__interrupt__</text>
+<text x="434" y="112" font-size="9" fill="#854F0B" text-anchor="middle">写入后图挂起</text>
+<path d="M498 98 L524 98" fill="none" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="528" y="76" width="96" height="44" rx="6" fill="#FFFFFF" stroke="#BA7517" stroke-width="0.5"/>
+<text x="576" y="96" font-size="9" fill="#412402" text-anchor="middle">等待 resume</text>
+<text x="576" y="112" font-size="9" fill="#854F0B" text-anchor="middle">快照已存</text>
+<rect x="56" y="144" width="130" height="44" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="121" y="164" font-size="9" fill="#26215C" text-anchor="middle">Command(resume=…)</text>
+<text x="121" y="180" font-size="9" fill="#534AB7" text-anchor="middle">触发恢复</text>
+<path d="M190 166 L216 166" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar-purple)"/>
+<rect x="220" y="144" width="120" height="44" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="280" y="164" font-size="9" fill="#26215C" text-anchor="middle">__resume__</text>
+<text x="280" y="180" font-size="9" fill="#534AB7" text-anchor="middle">带入 resume 值</text>
+<path d="M344 166 L370 166" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar-purple)"/>
+<rect x="374" y="144" width="120" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="434" y="164" font-size="9" fill="#04342C" text-anchor="middle">节点从头重放</text>
+<text x="434" y="180" font-size="9" fill="#0F6E56" text-anchor="middle">不是停在断点</text>
+<path d="M498 166 L524 166" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="528" y="144" width="96" height="44" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="576" y="164" font-size="9" fill="#04342C" text-anchor="middle">按 idx 取 resume</text>
+<text x="576" y="180" font-size="9" fill="#0F6E56" text-anchor="middle">返回，不再抛</text>
+<rect x="40" y="240" width="600" height="158" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="260" font-size="11" font-weight="500" fill="#042C53">② Send：一个包 = 一个 task，同一节点可并行多份</text>
+<rect x="56" y="274" width="150" height="46" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="131" y="294" font-size="9" fill="#0C447C" text-anchor="middle">节点 return</text>
+<text x="131" y="310" font-size="9" fill="#185FA5" text-anchor="middle">[Send(worker, {i}) …]</text>
+<path d="M210 297 L236 297" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="240" y="274" width="120" height="46" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="300" y="294" font-size="9" fill="#0C447C" text-anchor="middle">__pregel_tasks</text>
+<text x="300" y="310" font-size="9" fill="#185FA5" text-anchor="middle">按 idx 排队</text>
+<path d="M364 297 L390 297" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="394" y="274" width="100" height="46" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="444" y="294" font-size="9" fill="#04342C" text-anchor="middle">Plan</text>
+<text x="444" y="310" font-size="9" fill="#0F6E56" text-anchor="middle">读包生成 task</text>
+<path d="M498 297 L520 297" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="524" y="262" width="100" height="30" rx="5" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="574" y="281" font-size="9" fill="#04342C" text-anchor="middle">task (PUSH,0)</text>
+<rect x="524" y="298" width="100" height="30" rx="5" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="574" y="317" font-size="9" fill="#04342C" text-anchor="middle">task (PUSH,1)</text>
+<rect x="524" y="334" width="100" height="30" rx="5" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="574" y="353" font-size="9" fill="#04342C" text-anchor="middle">task (PUSH,2)</text>
+<text x="56" y="344" font-size="9" fill="#185FA5">每个包带自己的 arg，task.path=(PUSH, idx)</text>
+<text x="56" y="362" font-size="9" fill="#185FA5">触发条件是 PUSH_TRIGGER，不是 branch:to</text>
+<text x="56" y="380" font-size="9" fill="#0C447C">源码注释：这些 task 在 superstep n+1 执行</text>
+<rect x="40" y="414" width="600" height="44" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="432" font-size="9" fill="#2C2C2A">interrupt 依赖 checkpointer：挂起要落快照，恢复要读快照；Send 不依赖，它只在调度内分发</text>
+<text x="56" y="450" font-size="9" fill="#5F5E5A">两者都不写 branch:to——那条通道只回答「下一步是谁」，不携带 resume 值或输入包</text>
+</svg>

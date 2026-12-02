@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" role="img">
+<title>请求从发出到被拦下的过程，以及修复前后对比</title>
+<desc>修复前包到达网卡、命中 DNAT、路由判定需要转发，但 ip_forward 为 0 被内核丢弃；改为 1 后同一路径放行，端口恢复可连。</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<style>
+text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }
+.tt { font-size: 17px; font-weight: 500; }
+.th { font-size: 15px; font-weight: 500; }
+.ts { font-size: 12.5px; font-weight: 400; }
+.tn { font-size: 13px; font-weight: 400; }
+</style>
+</defs>
+<rect x="0" y="0" width="900" height="340" rx="12" fill="#FFFFFF" stroke="#E5E3DC" stroke-width="1"/>
+<text class="tt" x="40" y="34" fill="#2C2C2A">请求走到哪一步被拦下</text>
+<text class="th" x="40" y="68" fill="#A32D2D">修复前 · ip_forward = 0</text>
+<g>
+<rect x="40" y="82" width="170" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="125" y="105" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">① Windows 发包</text>
+<text class="ts" x="125" y="125" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">目标 .101:5432</text>
+</g>
+<path d="M210 112 L240 112" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="240" y="82" width="190" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="335" y="105" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">② PREROUTING</text>
+<text class="ts" x="335" y="125" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">DNAT → 172.18.0.3</text>
+</g>
+<path d="M430 112 L460 112" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="460" y="82" width="190" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="555" y="105" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">③ 路由决策</text>
+<text class="ts" x="555" y="125" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">目标非本机，需转发</text>
+</g>
+<path d="M650 112 L680 112" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="680" y="82" width="180" height="60" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.8"/>
+<text class="th" x="770" y="105" text-anchor="middle" dominant-baseline="central" fill="#501313">④ 被拦下</text>
+<text class="ts" x="770" y="125" text-anchor="middle" dominant-baseline="central" fill="#A32D2D">丢弃 → 连接超时</text>
+</g>
+<text class="th" x="40" y="180" fill="#0F6E56">修复后 · ip_forward = 1</text>
+<g>
+<rect x="40" y="194" width="170" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="125" y="217" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">① Windows 发包</text>
+<text class="ts" x="125" y="237" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">目标 .101:5432</text>
+</g>
+<path d="M210 224 L240 224" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="240" y="194" width="190" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="335" y="217" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">② PREROUTING</text>
+<text class="ts" x="335" y="237" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">DNAT → 172.18.0.3</text>
+</g>
+<path d="M430 224 L460 224" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="460" y="194" width="190" height="60" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.8"/>
+<text class="th" x="555" y="217" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">③ 路由决策</text>
+<text class="ts" x="555" y="237" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">目标非本机，需转发</text>
+</g>
+<path d="M650 224 L680 224" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<g>
+<rect x="680" y="194" width="180" height="60" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text class="th" x="770" y="217" text-anchor="middle" dominant-baseline="central" fill="#04342C">④ 放行</text>
+<text class="ts" x="770" y="237" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">转发 → 容器</text>
+</g>
+<text class="tn" x="40" y="298" fill="#2C2C2A">实测：发起 12 次连接，DNAT 计数正好从 10 涨到 22，包都到了，卡点只在第 ④ 步。</text>
+</svg>

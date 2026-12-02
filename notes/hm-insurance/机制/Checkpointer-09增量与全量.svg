@@ -1,0 +1,63 @@
+<svg viewBox="0 0 680 520" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>checkpoint_blobs 的行结构与版本复用</title>
+<desc>State 每个字段对应一个 channel；checkpoint_blobs 一行由 thread_id、checkpoint_ns、channel、version 四元组确定，存该 channel 在该版本的完整值，只有变化的 channel 才新增行。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="520" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">一行 = 一个 channel 在一个版本上的完整快照</text>
+<text x="40" y="44" font-size="9" fill="#5F5E5A">主键四元组决定粒度：同一 channel 的每个版本各占一行，值没变则复用</text>
+<rect x="40" y="56" width="600" height="98" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="76" font-size="11" font-weight="500" fill="#042C53">① State 的每个字段 = 一个 channel（编译期 _get_channel 降级）</text>
+<rect x="56" y="86" width="130" height="26" rx="5" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="121" y="99" font-size="9" fill="#0C447C" text-anchor="middle" dominant-baseline="central">messages</text>
+<rect x="196" y="86" width="130" height="26" rx="5" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="261" y="99" font-size="9" fill="#0C447C" text-anchor="middle" dominant-baseline="central">active_workflow</text>
+<rect x="336" y="86" width="130" height="26" rx="5" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="401" y="99" font-size="9" fill="#0C447C" text-anchor="middle" dominant-baseline="central">enrollment_stage</text>
+<rect x="476" y="86" width="130" height="26" rx="5" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="541" y="99" font-size="9" fill="#0C447C" text-anchor="middle" dominant-baseline="central">pending_enroll</text>
+<text x="56" y="130" font-size="9" fill="#185FA5">普通字段 → LastValue（只存最新值）；带 reducer → BinaryOperatorAggregate（按 reducer 折叠）</text>
+<text x="56" y="146" font-size="9" fill="#0C447C">State 不是整块读写的大字典，运行时最小单元是每个字段各自的 channel</text>
+<rect x="40" y="168" width="600" height="164" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="188" font-size="11" font-weight="500" fill="#26215C">② checkpoint_blobs：一行由四元组确定</text>
+<rect x="56" y="198" width="568" height="120" rx="4" fill="#FFFFFF" stroke="#888780" stroke-width="0.5"/>
+<line x1="56" y1="222" x2="624" y2="222" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="150" y1="198" x2="150" y2="318" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="264" y1="198" x2="264" y2="318" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="418" y1="198" x2="418" y2="318" stroke="#B4B2A9" stroke-width="0.5"/>
+<line x1="492" y1="198" x2="492" y2="318" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="64" y="212" font-size="9" font-weight="500" fill="#2C2C2A">thread_id</text>
+<text x="158" y="212" font-size="9" font-weight="500" fill="#2C2C2A">checkpoint_ns</text>
+<text x="272" y="212" font-size="9" font-weight="500" fill="#2C2C2A">channel</text>
+<text x="426" y="212" font-size="9" font-weight="500" fill="#2C2C2A">version</text>
+<text x="500" y="212" font-size="9" font-weight="500" fill="#2C2C2A">blob（完整值）</text>
+<text x="64" y="242" font-size="9" fill="#5F5E5A">t-7f2a</text>
+<text x="158" y="242" font-size="9" fill="#5F5E5A">''（父图）</text>
+<text x="272" y="242" font-size="9" fill="#185FA5">messages</text>
+<text x="426" y="242" font-size="9" fill="#5F5E5A">v3</text>
+<text x="500" y="242" font-size="9" fill="#185FA5">1535 B</text>
+<text x="64" y="268" font-size="9" fill="#5F5E5A">t-7f2a</text>
+<text x="158" y="268" font-size="9" fill="#5F5E5A">''（父图）</text>
+<text x="272" y="268" font-size="9" fill="#185FA5">messages</text>
+<text x="426" y="268" font-size="9" fill="#5F5E5A">v4</text>
+<text x="500" y="268" font-size="9" fill="#185FA5">9485 B</text>
+<text x="64" y="294" font-size="9" fill="#5F5E5A">t-7f2a</text>
+<text x="158" y="294" font-size="9" fill="#5F5E5A">''（父图）</text>
+<text x="272" y="294" font-size="9" fill="#534AB7">additional_info</text>
+<text x="426" y="294" font-size="9" fill="#5F5E5A">v2</text>
+<text x="500" y="294" font-size="9" fill="#534AB7">412 B</text>
+<text x="56" y="330" font-size="9" fill="#534AB7">同一 thread、同一 ns 下，同一 channel 的每个不同版本都单独占一行，不是每个 channel 只有一行</text>
+<rect x="40" y="346" width="600" height="118" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="56" y="366" font-size="11" font-weight="500" fill="#412402">③ 只有变化的 channel 才新增行，值没变则两个快照共用同一行</text>
+<rect x="56" y="376" width="268" height="60" rx="5" fill="#FFFFFF" stroke="#BA7517" stroke-width="0.5"/>
+<text x="68" y="394" font-size="9" font-weight="500" fill="#412402">checkpoint A · step 1</text>
+<text x="68" y="412" font-size="9" fill="#633806">messages → v3　　additional_info → v2</text>
+<text x="68" y="428" font-size="9" fill="#854F0B">channel_versions 只存映射，不存值</text>
+<rect x="348" y="376" width="268" height="60" rx="5" fill="#FFFFFF" stroke="#BA7517" stroke-width="0.5"/>
+<text x="360" y="394" font-size="9" font-weight="500" fill="#412402">checkpoint B · step 2</text>
+<text x="360" y="412" font-size="9" fill="#633806">messages → v4（新增一行）</text>
+<text x="360" y="428" font-size="9" fill="#854F0B">additional_info → v2（复用 A 的行，不新增）</text>
+<path d="M320 406 L344 406" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="56" y="456" font-size="9" fill="#412402">每行存完整值而非差量：messages v3=1535B → v4=9485B，随对话增长；追加是为了保全不可变历史</text>
+<text x="40" y="492" font-size="9" fill="#5F5E5A">原始类型（str / int / float / bool / None）内联在 checkpoints.checkpoint 的 channel_values，不占 blobs</text>
+<text x="40" y="510" font-size="9" fill="#5F5E5A">读取时先查 checkpoints 拿 channel_versions，再按四元组到 blobs 取，msgpack 反序列化</text>
+</svg>

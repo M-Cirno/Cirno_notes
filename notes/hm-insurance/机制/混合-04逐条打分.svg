@@ -1,0 +1,42 @@
+<svg viewBox="0 0 680 272" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Reranker 对候选逐条打分并重新排序</title>
+<desc>三条候选分别与问题拼接后送进 cross-encoder，各输出一个相关性分数，再按分数重新排序取前 k 条。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="272" rx="12" fill="#F1EFE8"/>
+
+<rect x="40" y="46" width="150" height="36" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="52" y="69" font-size="10" fill="#2C2C2A">候选 A · 等待期 90 日</text>
+<rect x="40" y="96" width="150" height="36" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="52" y="119" font-size="10" fill="#2C2C2A">候选 B · 宽限期 60 日</text>
+<rect x="40" y="146" width="150" height="36" rx="6" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="52" y="169" font-size="10" fill="#2C2C2A">候选 C · 犹豫期 15 日</text>
+
+<path d="M190 64L230 64" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M190 114L230 114" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M190 164L230 164" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="234" y="70" width="196" height="90" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="332" y="96" font-size="12" font-weight="500" fill="#26215C" text-anchor="middle">cross-encoder</text>
+<text x="332" y="118" font-size="10" fill="#534AB7" text-anchor="middle">「等待期是多久」+ 候选</text>
+<text x="332" y="138" font-size="10" fill="#534AB7" text-anchor="middle">拼成一段 → 逐词交互</text>
+
+<path d="M430 64L470 64" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M430 114L470 114" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M430 164L470 164" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="474" y="46" width="166" height="36" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="557" y="69" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">0.94 → 第 1</text>
+<rect x="474" y="96" width="166" height="36" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="557" y="119" font-size="11" font-weight="500" fill="#501313" text-anchor="middle">0.21 → 淘汰</text>
+<rect x="474" y="146" width="166" height="36" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="557" y="169" font-size="11" font-weight="500" fill="#501313" text-anchor="middle">0.33 → 淘汰</text>
+
+<path d="M40 204L640 204" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="40" y="228" font-size="10" fill="#5F5E5A">三条候选各跑一次推理，不能像向量那样预先算好存起来——这是 reranker 只能用于小候选集的原因</text>
+<text x="40" y="252" font-size="10" font-weight="500" fill="#26215C">同一模型给所有候选打分，分数天然可比，不需要归一化，也不需要拍权重</text>
+</svg>

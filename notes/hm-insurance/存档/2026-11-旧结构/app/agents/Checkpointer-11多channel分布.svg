@@ -1,0 +1,42 @@
+<svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>不同类型节点一次写几个 channel 的实测分布</title>
+<desc>router 节点平均写三个 channel，入口两个，模型 1.43 个，resume 那次四个。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="330" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">一个节点写几个 channel，取决于它 return 了几个字段</text>
+<text x="40" y="44" font-size="9" fill="#5F5E5A">实测会话 14a7c08b：按 task_path 聚合写入笔数 ÷ 执行次数</text>
+
+<text x="40" y="76" font-size="9" fill="#26215C">router</text>
+<rect x="130" y="64" width="180" height="16" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="318" y="76" font-size="9" font-weight="500" fill="#04342C">3.00</text>
+<text x="356" y="76" font-size="9" fill="#5F5E5A">messages + previous_workflow + active_workflow（跳转时再加 branch:to:*）</text>
+
+<text x="40" y="108" font-size="9" fill="#26215C">resume 那次</text>
+<rect x="130" y="96" width="240" height="16" rx="3" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="378" y="108" font-size="9" font-weight="500" fill="#501313">4.00</text>
+<text x="416" y="108" font-size="9" fill="#A32D2D">__resume__ + __interrupt__ + messages + branch:to:model</text>
+
+<text x="40" y="140" font-size="9" fill="#26215C">__start__</text>
+<rect x="130" y="128" width="120" height="16" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="258" y="140" font-size="9" font-weight="500" fill="#0C447C">2.00</text>
+<text x="296" y="140" font-size="9" fill="#5F5E5A">__start__ + messages</text>
+
+<text x="40" y="172" font-size="9" fill="#26215C">model</text>
+<rect x="130" y="160" width="86" height="16" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="224" y="172" font-size="9" font-weight="500" fill="#0C447C">1.43</text>
+<text x="262" y="172" font-size="9" fill="#5F5E5A">多数只有 messages，偶尔带 branch:to:model</text>
+
+<text x="40" y="204" font-size="9" fill="#26215C">子图入口</text>
+<rect x="130" y="192" width="74" height="16" rx="3" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="212" y="204" font-size="9" font-weight="500" fill="#0C447C">1.25</text>
+<text x="250" y="204" font-size="9" fill="#5F5E5A">recommendation_plan 的启动信号</text>
+
+<path d="M40 224L640 224" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="246" font-size="10" font-weight="500" fill="#26215C">router 为什么是 3 个</text>
+<rect x="40" y="256" width="600" height="58" rx="8" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="276" font-size="9" fill="#04342C">return Command(update={"previous_workflow": ..., "active_workflow": ...}, goto=...)</text>
+<text x="56" y="294" font-size="9" fill="#0F6E56">update 里 2 个 key → 2 笔写入；goto 变成 1 个 branch:to:* 信号 → 共 3 笔，同一 task_id、不同 idx</text>
+<text x="56" y="308" font-size="9" fill="#5F5E5A">寒暄分支只有 update 没有 goto → 2 笔，这就是判断跳没跳转的依据</text>
+</svg>

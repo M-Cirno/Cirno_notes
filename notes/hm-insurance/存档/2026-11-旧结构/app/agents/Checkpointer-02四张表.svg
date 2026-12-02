@@ -1,0 +1,43 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Checkpointer 管理的四张表</title>
+<desc>checkpoint_migrations 记录 schema 版本，checkpoints 存快照主表，checkpoint_blobs 存各 channel 的序列化值，checkpoint_writes 存待应用的写入记录。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">setup() 建 4 张表，实测全库行数：migrations 10 / checkpoints 208 / blobs 250 / writes 303</text>
+
+<rect x="40" y="42" width="290" height="86" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#444441">checkpoint_migrations</text>
+<text x="56" y="82" font-size="9" fill="#5F5E5A">v INTEGER PRIMARY KEY</text>
+<text x="56" y="100" font-size="9" fill="#888780">只记 schema 执行到第几个迁移版本</text>
+<text x="56" y="118" font-size="9" fill="#888780">实测 10 行 = 当前版本 v=10</text>
+
+<rect x="350" y="42" width="290" height="86" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="366" y="62" font-size="11" font-weight="500" fill="#0C447C">checkpoints（主表）</text>
+<text x="366" y="82" font-size="9" fill="#185FA5">thread_id + checkpoint_ns + checkpoint_id → PK</text>
+<text x="366" y="100" font-size="9" fill="#185FA5">parent_checkpoint_id · type · checkpoint JSONB · metadata JSONB</text>
+<text x="366" y="118" font-size="9" fill="#5F5E5A">一行 = 一个 super-step 结束时的完整快照</text>
+
+<rect x="40" y="142" width="290" height="110" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="162" font-size="11" font-weight="500" fill="#04342C">checkpoint_blobs</text>
+<text x="56" y="182" font-size="9" fill="#0F6E56">thread_id + checkpoint_ns + channel + version → PK</text>
+<text x="56" y="200" font-size="9" fill="#0F6E56">type TEXT · blob BYTEA</text>
+<text x="56" y="222" font-size="9" fill="#5F5E5A">按 channel 分片存序列化后的值（msgpack）</text>
+<text x="56" y="240" font-size="9" fill="#0F6E56">实测 channel：messages 150 · __start__ 51</text>
+
+<rect x="350" y="142" width="290" height="110" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="366" y="162" font-size="11" font-weight="500" fill="#412402">checkpoint_writes</text>
+<text x="366" y="182" font-size="9" fill="#854F0B">thread_id + ns + checkpoint_id + task_id + idx → PK</text>
+<text x="366" y="200" font-size="9" fill="#854F0B">task_path · channel · type · blob BYTEA</text>
+<text x="366" y="222" font-size="9" fill="#5F5E5A">一个节点产生了哪些「待应用」的写入</text>
+<text x="366" y="240" font-size="9" fill="#854F0B">实测：messages 157 · branch:to:* 71 · __interrupt__ 2</text>
+
+<path d="M40 272L640 272" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="3 3"/>
+
+<text x="40" y="296" font-size="11" font-weight="500" fill="#26215C">checkpoint JSONB 内部结构（实测一个真实快照）</text>
+<rect x="40" y="308" width="600" height="76" rx="8" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="328" font-size="9" fill="#26215C">v=4 · id · ts · versions_seen · channel_values · channel_versions · updated_channels</text>
+<text x="56" y="348" font-size="9" fill="#5F5E5A">channel_values    = 当前各 channel 的值（这个快照里是 active_workflow / previous_workflow）</text>
+<text x="56" y="366" font-size="9" fill="#5F5E5A">channel_versions  = 每个 channel 的版本号，用于增量判断哪些需要重新计算</text>
+<text x="56" y="380" font-size="9" fill="#5F5E5A">updated_channels  = 本步更新了哪些 channel（active_workflow / messages / previous_workflow）</text>
+</svg>

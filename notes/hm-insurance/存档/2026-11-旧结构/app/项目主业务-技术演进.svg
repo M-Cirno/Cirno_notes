@@ -1,0 +1,51 @@
+<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>安心保项目的主业务主线与技术演进</title>
+<desc>主业务是保险咨询顾问：用户对话描述画像，Agent 查询产品、生成方案并保存，用户确认后投保。会话管理解决多轮上下文，Agent 解决自动决策，RAG 与父子块解决条款问答，LangGraph 解决稳定可控的流程编排。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="560" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="15" font-weight="500" fill="#26215C">主业务：安心保 —— AI 保险顾问，帮用户「咨询 → 配方案 → 投保」</text>
+
+<rect x="40" y="42" width="600" height="76" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="64" font-size="13" font-weight="500" fill="#0C447C">用户主流程（前端三个页面就是这个闭环）</text>
+<text x="56" y="86" font-size="12" fill="#185FA5">Home 描述需求 → Advisor 对话咨询 → AI 出方案并保存 → 用户确认/取消 → Apply 投保</text>
+<text x="56" y="106" font-size="11" fill="#185FA5">一切功能都为「一次保险咨询会话」服务，对话是唯一入口</text>
+
+<text x="40" y="150" font-size="13" font-weight="500" fill="#26215C">每个技术都是被这个业务问题「逼」出来的</text>
+
+<rect x="40" y="164" width="600" height="66" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="185" font-size="12" font-weight="500" fill="#26215C">① 会话管理（Day04）　→　多轮对话要记住上下文</text>
+<text x="56" y="205" font-size="11" fill="#534AB7">业务问题：用户不会一句话说清年龄/职业/预算，要聊好几轮</text>
+<text x="56" y="222" font-size="11" fill="#534AB7">落地：chat_threads + checkpoint，thread_id 续接同一份历史</text>
+
+<path d="M340 230L340 246" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="248" width="600" height="66" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="269" font-size="12" font-weight="500" fill="#26215C">② Agent + tools（Day06）　→　AI 要能自己决策、查产品、存方案</text>
+<text x="56" y="289" font-size="11" fill="#534AB7">业务问题：光聊天不够，要根据画像推荐组合并落库成方案</text>
+<text x="56" y="306" font-size="11" fill="#534AB7">落地：query_candidate_products（查）+ save_insurance_plan（存）</text>
+
+<path d="M340 314L340 330" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="332" width="600" height="80" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="353" font-size="12" font-weight="500" fill="#04342C">③ RAG + 父子块 + Milvus（Day07-09）　→　条款问答不能瞎编</text>
+<text x="56" y="373" font-size="11" fill="#0F6E56">业务问题：用户问「得过肝炎能买吗」，模型不知道自家条款会幻觉</text>
+<text x="56" y="391" font-size="11" fill="#0F6E56">落地：官方条款 PDF → 父子块切分 → 子块进向量库按 product_id 召回</text>
+<text x="56" y="407" font-size="11" fill="#0F6E56">父块进 PG 保语义完整 → 封装成 query_product_clause 工具给 Agent 自主调用</text>
+
+<path d="M340 412L340 428" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="430" width="600" height="66" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="451" font-size="12" font-weight="500" fill="#0C447C">④ LangGraph（Day10-11）　→　上面这些能力要串成可控流程</text>
+<text x="56" y="471" font-size="11" fill="#185FA5">业务问题：工具多了以后，调用顺序/循环/中断确认不能靠模型随性发挥</text>
+<text x="56" y="488" font-size="11" fill="#185FA5">落地：图式编排 + interrupt 人工确认（前端那个「确认方案」弹窗）</text>
+
+<rect x="40" y="512" width="600" height="36" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="528" font-size="12" font-weight="500" fill="#3C3489">判断标准：砍掉这个技术，业务闭环还成立吗？—— 都不成立，所以它们是同一条主线的不同环节。</text>
+<text x="56" y="543" font-size="11" fill="#5F5E5A">通用聊天项目的对话本身就是目的；这里对话是手段，目的是促成一次保险咨询与投保。</text>
+</svg>

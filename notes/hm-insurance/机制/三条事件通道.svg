@@ -1,0 +1,57 @@
+<svg viewBox="0 0 680 430" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>三条事件通道把执行过程送进事件流</title>
+<desc>messages、custom、values 三条并行通道分别承载节点消息、工具写入与状态快照附带的中断载荷，汇入同一个根事件流。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="430" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">三条并行通道：执行过程中发出的数据，不是从 State 读取</text>
+<rect x="40" y="42" width="600" height="110" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#042C53">① messages — 节点产出消息时框架自动发出</text>
+<rect x="56" y="74" width="116" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="114" y="88" font-size="10" fill="#0C447C" text-anchor="middle" dominant-baseline="central">父图 / 子图节点</text>
+<path d="M176 88 L196 88" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar-blue)"/>
+<rect x="200" y="74" width="88" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="244" y="88" font-size="10" fill="#0C447C" text-anchor="middle" dominant-baseline="central">AIMessage</text>
+<rect x="298" y="74" width="88" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="342" y="88" font-size="10" fill="#0C447C" text-anchor="middle" dominant-baseline="central">增量 dict</text>
+<rect x="396" y="74" width="96" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="444" y="88" font-size="10" fill="#0C447C" text-anchor="middle" dominant-baseline="central">ToolMessage</text>
+<text x="512" y="88" font-size="9" fill="#185FA5" dominant-baseline="central">namespace 标记来源</text>
+<text x="56" y="122" font-size="10" fill="#0C447C">parse_event：AIMessage → TextDelta；message-start → MessageStarted（拿消息 id）</text>
+<text x="56" y="140" font-size="10" fill="#185FA5">ToolMessage 形态未识别 → 返回空列表，不转 SSE；子图事件汇入同一个根流</text>
+<rect x="40" y="162" width="600" height="110" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="182" font-size="11" font-weight="500" fill="#26215C">② custom — 工具主动写入</text>
+<rect x="56" y="194" width="150" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="131" y="208" font-size="10" fill="#26215C" text-anchor="middle" dominant-baseline="central">query_product_clause</text>
+<path d="M210 208 L230 208" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar-purple)"/>
+<rect x="234" y="194" width="150" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="309" y="208" font-size="10" fill="#26215C" text-anchor="middle" dominant-baseline="central">get_stream_writer()</text>
+<path d="M388 208 L408 208" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar-purple)"/>
+<rect x="412" y="194" width="130" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="477" y="208" font-size="10" fill="#26215C" text-anchor="middle" dominant-baseline="central">method="custom"</text>
+<text x="56" y="242" font-size="10" fill="#26215C">CustomTransformer 从 custom 通道捞出，装进 run.custom 投影</text>
+<text x="56" y="260" font-size="10" fill="#534AB7">additional_info 引用来源走这条旁路，不经过 State 合并</text>
+<rect x="40" y="282" width="600" height="110" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="56" y="302" font-size="11" font-weight="500" fill="#412402">③ values — 状态快照附带中断</text>
+<rect x="56" y="314" width="150" height="28" rx="6" fill="#FFFFFF" stroke="#BA7517" stroke-width="0.5"/>
+<text x="131" y="328" font-size="10" fill="#633806" text-anchor="middle" dominant-baseline="central">节点调用 interrupt()</text>
+<path d="M210 328 L230 328" fill="none" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar-amber)"/>
+<rect x="234" y="314" width="110" height="28" rx="6" fill="#FFFFFF" stroke="#BA7517" stroke-width="0.5"/>
+<text x="289" y="328" font-size="10" fill="#633806" text-anchor="middle" dominant-baseline="central">values 事件</text>
+<path d="M348 328 L368 328" fill="none" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar-amber)"/>
+<rect x="372" y="314" width="140" height="28" rx="6" fill="#FFFFFF" stroke="#BA7517" stroke-width="0.5"/>
+<text x="442" y="328" font-size="10" fill="#633806" text-anchor="middle" dominant-baseline="central">params.interrupts</text>
+<text x="56" y="362" font-size="10" fill="#633806">_observe_event 监听到后存入 _interrupts 列表，供 stream.interrupts() 返回</text>
+<text x="56" y="380" font-size="10" fill="#854F0B">中断载荷不进 State，走事件通道；图在此处挂起等待恢复</text>
+<text x="40" y="412" font-size="11" font-weight="500" fill="#26215C">三类数据都是执行过程发出的事件副本，读取 State 需另走 aget_state / aupdate_state</text>
+</svg>

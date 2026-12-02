@@ -1,0 +1,34 @@
+<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>检索准确率的四层优化与项目现状</title>
+<desc>准确率优化分 Query、检索、排序、数据四层，绿色为已实现，灰色为尚未实现。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="320" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="15" font-weight="500" fill="#26215C">提高子块检索准确率：四层手段与当前进度</text>
+
+<rect x="40" y="40" width="10" height="10" rx="2" fill="#0F6E56"/>
+<text x="56" y="49" font-size="10" fill="#5F5E5A">已实现</text>
+<rect x="120" y="40" width="10" height="10" rx="2" fill="#B4B2A9"/>
+<text x="136" y="49" font-size="10" fill="#5F5E5A">未实现 / 可优化</text>
+
+<rect x="40" y="60" width="600" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="82" font-size="12" font-weight="500" fill="#04342C">① Query 层</text>
+<text x="56" y="102" font-size="10" fill="#0F6E56">✅ 模型重写为专业 query（实测：能保吗 → 承保范围 免责）</text>
+<text x="436" y="102" font-size="10" fill="#888780">✗ 查询扩展 / HyDE</text>
+
+<rect x="40" y="126" width="600" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="148" font-size="12" font-weight="500" fill="#04342C">② 检索层</text>
+<text x="56" y="168" font-size="10" fill="#0F6E56">✅ 向量 + BM25 双路　✅ product_id 过滤</text>
+<text x="400" y="168" font-size="10" fill="#0F6E56">⚠ fetch_k 固定 10</text>
+
+<rect x="40" y="192" width="600" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="214" font-size="12" font-weight="500" fill="#04342C">③ 排序层</text>
+<text x="56" y="234" font-size="10" fill="#0F6E56">✅ gte-rerank-v2 统一打分　✅ 去重保序</text>
+<text x="400" y="234" font-size="10" fill="#888780">✗ 分数阈值截断</text>
+
+<rect x="40" y="258" width="600" height="46" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="278" font-size="12" font-weight="500" fill="#04342C">④ 数据层</text>
+<text x="56" y="294" font-size="10" fill="#0F6E56">✅ 结构感知切分　✅ 子块拼路径　✅ 幂等重跑</text>
+
+<text x="40" y="316" font-size="10" fill="#854F0B">性价比最高：fetch_k 随 k 放大 → 加分数阈值 → 建评测集量化</text>
+</svg>

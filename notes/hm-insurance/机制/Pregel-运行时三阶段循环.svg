@@ -1,0 +1,35 @@
+<svg viewBox="0 0 680 380" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>运行时三阶段循环</title>
+<desc>Plan 找出可执行节点，Execution 并行执行且本步写入互相不可见，Update 统一合并进 Channel；随后回到 Plan，找不到下一个 superstep 时跳出。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="380" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">每一轮 super-step 都是 Plan · Execution · Update</text>
+<rect x="40" y="48" width="180" height="60" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="130" y="72" font-size="11" font-weight="500" fill="#042C53" text-anchor="middle">Plan</text>
+<text x="130" y="92" font-size="9" fill="#185FA5" text-anchor="middle">扫描 trigger 通道，生成 task</text>
+<path d="M224 78 L252 78" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="256" y="48" width="180" height="60" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="346" y="72" font-size="11" font-weight="500" fill="#412402" text-anchor="middle">Execution</text>
+<text x="346" y="92" font-size="9" fill="#854F0B" text-anchor="middle">并行跑，写入互相不可见</text>
+<path d="M440 78 L468 78" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="472" y="48" width="168" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="556" y="72" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">Update</text>
+<text x="556" y="92" font-size="9" fill="#534AB7" text-anchor="middle">apply_writes 合并进 channel</text>
+<path d="M556 108 L556 136 L130 136 L130 112" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+<text x="343" y="130" font-size="9" fill="#534AB7" text-anchor="middle">本步结束后回到 Plan，判断有没有下一批 task</text>
+<rect x="40" y="152" width="600" height="92" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="172" font-size="10" font-weight="500" fill="#04342C">Plan 的判定：不是看值，是看「有没有被写 + 版本是否更新」</text>
+<text x="56" y="194" font-size="9" fill="#04342C">① channels[trigger].is_available()　—— branch:to:node 被写过</text>
+<text x="56" y="212" font-size="9" fill="#04342C">② versions[trigger] &gt; seen[trigger]　—— 比该节点上次见到的更新</text>
+<text x="56" y="230" font-size="9" fill="#0F6E56">两条都满足才生成 task；只有第一条会让同一信号反复触发</text>
+<rect x="40" y="256" width="600" height="72" rx="8" fill="#FFFFFF" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="56" y="276" font-size="10" font-weight="500" fill="#2C2C2A">跳出条件与确定性来源</text>
+<text x="56" y="296" font-size="9" fill="#5F5E5A">Plan 找不到下一个要执行的 superstep → 跳出循环，图结束</text>
+<text x="56" y="314" font-size="9" fill="#5F5E5A">本步写入在 Update 之前互不可见 → 并行结果与完成先后无关，这就是 BSP 的确定性</text>
+<text x="40" y="356" font-size="9" fill="#5F5E5A">Update 的持久化副作用：aput_writes 在 task 完成时已写；aput 在 Update 后写快照</text>
+</svg>

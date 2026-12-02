@@ -1,0 +1,51 @@
+<svg viewBox="0 0 680 400" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>ChannelWrite 与 checkpoint 的完整链路</title>
+<desc>Execution 的返回值经 ChannelWrite 转成 writes，task 完成时 aput_writes 落盘，边界 apply_writes 合并后 aput 写快照；三个崩溃位置对应不同恢复结果。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">返回值先经 ChannelWrite 变成 writes，才有东西可落盘</text>
+<rect x="56" y="46" width="140" height="50" rx="7" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="126" y="68" font-size="10" font-weight="500" fill="#042C53" text-anchor="middle">Plan</text>
+<text x="126" y="86" font-size="9" fill="#185FA5" text-anchor="middle">挑出 task</text>
+<path d="M200 71 L222 71" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="226" y="46" width="170" height="50" rx="7" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="311" y="68" font-size="10" font-weight="500" fill="#412402" text-anchor="middle">Execution</text>
+<text x="311" y="86" font-size="9" fill="#854F0B" text-anchor="middle">节点返回 dict / Command</text>
+<path d="M400 71 L422 71" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="426" y="46" width="170" height="50" rx="7" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="511" y="68" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">Update</text>
+<text x="511" y="86" font-size="9" fill="#534AB7" text-anchor="middle">apply_writes 合并</text>
+<path d="M311 96 L311 112" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="216" y="116" width="190" height="32" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="311" y="136" font-size="9" fill="#04342C" text-anchor="middle">ChannelWrite：返回值 → writes</text>
+<path d="M311 148 L311 164" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="216" y="168" width="190" height="32" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="311" y="188" font-size="9" fill="#04342C" text-anchor="middle">aput_writes：task 完成落盘</text>
+<path d="M511 96 L511 164" fill="none" stroke="#BA7517" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="456" y="168" width="110" height="32" rx="6" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="511" y="188" font-size="9" fill="#412402" text-anchor="middle">aput：边界快照</text>
+<line x1="40" y1="216" x2="640" y2="216" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="4 3"/>
+<text x="40" y="236" font-size="10" font-weight="500" fill="#26215C">三个崩溃位置，恢复结果不同</text>
+<rect x="40" y="246" width="190" height="86" rx="7" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="266" font-size="10" font-weight="500" fill="#501313">① 崩在 task 执行中</text>
+<text x="56" y="286" font-size="9" fill="#A32D2D">该 task 无写入</text>
+<text x="56" y="304" font-size="9" fill="#A32D2D">快照停在上一轮</text>
+<text x="56" y="322" font-size="9" fill="#A32D2D">恢复：它重跑，其余重放</text>
+<rect x="245" y="246" width="190" height="86" rx="7" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="261" y="266" font-size="10" font-weight="500" fill="#412402">② 崩在 writes 之后</text>
+<text x="261" y="286" font-size="9" fill="#633806">成功写入已在库</text>
+<text x="261" y="304" font-size="9" fill="#633806">快照仍停在上一轮</text>
+<text x="261" y="322" font-size="9" fill="#633806">恢复：重放，已做的功不丢</text>
+<rect x="450" y="246" width="190" height="86" rx="7" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="466" y="266" font-size="10" font-weight="500" fill="#04342C">③ 崩在 aput 之后</text>
+<text x="466" y="286" font-size="9" fill="#0F6E56">新快照已提交</text>
+<text x="466" y="304" font-size="9" fill="#0F6E56">写入已合并进快照</text>
+<text x="466" y="322" font-size="9" fill="#0F6E56">恢复：从新快照继续</text>
+<text x="40" y="368" font-size="9" fill="#5F5E5A">窗口期 = ChannelWrite 之后到边界。durability="sync" 最窄，"exit" 最宽</text>
+<text x="40" y="386" font-size="9" fill="#5F5E5A">恢复不是回滚，是「以旧快照为底 + 重放未提交的写入」</text>
+</svg>

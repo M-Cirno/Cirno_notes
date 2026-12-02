@@ -1,0 +1,40 @@
+<svg viewBox="0 0 680 420" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>super-step 的并发与合并</title>
+<desc>同一 super-step 内多个 task 并行执行，写入互相不可见；写入按 task_path 排序后逐 channel 合并，下一步才可见。单个 task 失败不影响其他 task 的写入。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">一步之内并行且隔离，一步之后才合并可见</text>
+<rect x="56" y="48" width="170" height="50" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="141" y="70" font-size="10" font-weight="500" fill="#042C53" text-anchor="middle">task A</text>
+<text x="141" y="88" font-size="9" fill="#185FA5" text-anchor="middle">写入 {x: 1, y: 2}</text>
+<rect x="255" y="48" width="170" height="50" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="340" y="70" font-size="10" font-weight="500" fill="#042C53" text-anchor="middle">task B</text>
+<text x="340" y="88" font-size="9" fill="#185FA5" text-anchor="middle">写入 {x: 3}</text>
+<rect x="454" y="48" width="170" height="50" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="539" y="70" font-size="10" font-weight="500" fill="#042C53" text-anchor="middle">task C</text>
+<text x="539" y="88" font-size="9" fill="#185FA5" text-anchor="middle">写入 {z: 4}</text>
+<text x="340" y="120" font-size="9" fill="#185FA5" text-anchor="middle">同一 super-step，并行执行；三者互相看不到对方的写入</text>
+<path d="M141 128 L141 144" fill="none" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M340 128 L340 144" fill="none" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#ar)"/>
+<path d="M539 128 L539 144" fill="none" stroke="#5F5E5A" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="40" y="150" width="600" height="66" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="56" y="170" font-size="10" font-weight="500" fill="#412402">① 收集写入并按 writes_sort_key 排序</text>
+<text x="56" y="192" font-size="9" fill="#633806">key = (task_path, task_id, idx)；顺序敏感 reducer（如 add_messages）依赖它保证重放一致</text>
+<text x="56" y="208" font-size="9" fill="#854F0B">不按完成先后排序——完成顺序随机，排序键必须确定</text>
+<path d="M340 216 L340 232" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="236" width="600" height="76" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="256" font-size="10" font-weight="500" fill="#26215C">② apply_writes：逐 channel 合并</text>
+<text x="56" y="278" font-size="9" fill="#534AB7">同一 channel 的多个值一起交给 update；有 reducer 折叠，无 reducer 且多于一个则报错</text>
+<text x="56" y="296" font-size="9" fill="#534AB7">某个 task 失败不影响其他 task 已产出的写入——逐 channel 独立，不是整体回滚</text>
+<path d="M340 312 L340 328" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="332" width="600" height="66" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="352" font-size="10" font-weight="500" fill="#04342C">③ 下一步才可见 + 版本推进</text>
+<text x="56" y="374" font-size="9" fill="#04342C">channel 新值 + 版本号 +1；versions_seen 记下「哪个节点看过了哪个版本」</text>
+<text x="56" y="390" font-size="9" fill="#0F6E56">下一轮 Plan 据此判断是否重跑：版本没变就跳过</text>
+<text x="40" y="414" font-size="9" fill="#5F5E5A">并发度不由配置决定，由 trigger 命中数决定；想串行就断开边或加条件</text>
+</svg>

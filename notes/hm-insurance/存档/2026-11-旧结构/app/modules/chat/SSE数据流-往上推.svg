@@ -1,0 +1,48 @@
+<svg viewBox="0 0 680 566" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>数据流：token 从网络层向上逐层加工到浏览器</title>
+<desc>同一个字在网络层是字节，在 LangChain 变成 delta，在 LangGraph 进通道，在应用层变成 SSE 包</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+
+<text x="40" y="24" font-family="sans-serif" font-size="12" fill="#0F6E56">数据方向：同一个「字」在每层换一种形态，逐层往上推</text>
+
+<rect x="70" y="38" width="540" height="80" rx="8" fill="#FAEEDA" stroke="#BA7517" stroke-width="0.5"/>
+<text x="88" y="58" font-family="sans-serif" font-size="13" fill="#412402">④ 网络层 · 吐出字节</text>
+<text x="88" y="80" font-family="monospace" font-size="11" fill="#854F0B">data: {"choices":[{"delta":{"content":"你"}}]}</text>
+<text x="88" y="100" font-family="sans-serif" font-size="11" fill="#633806">形态：SSE 文本行。这一层不懂消息、不懂 Graph。</text>
+
+<path d="M340 120 V146" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="356" y="138" font-family="sans-serif" font-size="11" fill="#0F6E56">SDK 收到一行，往上交</text>
+
+<rect x="70" y="150" width="540" height="86" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="88" y="170" font-family="sans-serif" font-size="13" fill="#04342C">③ LangChain core · 清洗包装</text>
+<text x="88" y="192" font-family="sans-serif" font-size="11" fill="#0F6E56">解析 JSON → ChatGenerationChunk → AIMessageChunk</text>
+<text x="88" y="212" font-family="sans-serif" font-size="11" fill="#0F6E56">把 "你" push 进 AsyncTextProjection 的缓冲区</text>
+<text x="88" y="230" font-family="sans-serif" font-size="11" fill="#085041">形态：str 增量（delta）。「推给 .text」就是这层干的。</text>
+
+<path d="M340 238 V264" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="356" y="256" font-family="sans-serif" font-size="11" fill="#0F6E56">同时 emit 一条消息事件</text>
+
+<rect x="70" y="268" width="540" height="86" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="88" y="288" font-family="sans-serif" font-size="13" fill="#0C447C">② LangGraph · 进通道</text>
+<text x="88" y="310" font-family="sans-serif" font-size="11" fill="#185FA5">StreamMessagesHandler 把 chunk 放进 messages 通道</text>
+<text x="88" y="330" font-family="sans-serif" font-size="11" fill="#185FA5">通道是 deque 队列，单消费者，你取一个少一个</text>
+<text x="88" y="348" font-family="sans-serif" font-size="11" fill="#0C447C">形态：一条可迭代的流对象，供你 async for 取用</text>
+
+<path d="M340 356 V382" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="70" y="386" width="540" height="86" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="88" y="406" font-family="sans-serif" font-size="13" fill="#26215C">① 应用层 · 你的代码加工成 SSE</text>
+<text x="88" y="428" font-family="monospace" font-size="11" fill="#534AB7">text = "你" → ServerSentEvent(data="你", event="message")</text>
+<text x="88" y="448" font-family="monospace" font-size="11" fill="#534AB7">service yield → router yield → EventSourceResponse</text>
+<text x="88" y="464" font-family="sans-serif" font-size="11" fill="#3C3489">形态：SSE 包。提取、组装、发送——都是你写的那几行。</text>
+
+<path d="M340 474 V498" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+<rect x="70" y="502" width="540" height="50" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text x="88" y="522" font-family="sans-serif" font-size="11" fill="#2C2C2A">最终到浏览器：event: message / data: 你 → 前端把「你」追加到页面上</text>
+<text x="88" y="540" font-family="sans-serif" font-size="11" fill="#444441">注意：队列有缓冲，但源码说缓冲量由消费者节奏自然限制，不会无限堆积</text>
+</svg>
