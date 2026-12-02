@@ -1,5 +1,5 @@
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -31,3 +31,5 @@ coverage
 /**/.vitepress/cache/*
 
 notes-src/
+
+# 本地开发服务器日志统一放在 logs/，已在上方忽略
