@@ -143,11 +143,7 @@ echo %OSS_ACCESS_KEY_ID%
 echo %OSS_ACCESS_KEY_SECRET%
 ```
 
-**注意：**如果配置好了AccessKeyId，AccessKeySecret之后，记得将IDEA关闭掉，然后重新打开。
-
-**注意：**如果配置好了AccessKeyId，AccessKeySecret之后，记得将IDEA关闭掉，然后重新打开。
-
-**注意：**如果配置好了AccessKeyId，AccessKeySecret之后，记得将IDEA关闭掉，然后重新打开。
+**注意：**如果配置好了 AccessKeyId、AccessKeySecret，记得将 IDEA 关闭后重新打开，让环境变量生效。
 
 ## 入门
 
@@ -173,21 +169,16 @@ echo %OSS_ACCESS_KEY_SECRET%
     <version>3.17.4</version>
 </dependency>
 
+<!-- JDK 17+ 使用 jakarta，不要再引入 javax 版本 -->
 <dependency>
-    <groupId>javax.xml.bind</groupId>
-    <artifactId>jaxb-api</artifactId>
-    <version>2.3.1</version>
+    <groupId>jakarta.xml.bind</groupId>
+    <artifactId>jakarta.xml.bind-api</artifactId>
+    <version>4.0.2</version>
 </dependency>
-<dependency>
-    <groupId>javax.activation</groupId>
-    <artifactId>activation</artifactId>
-    <version>1.1.1</version>
-</dependency>
-<!-- no more than 2.3.3-->
 <dependency>
     <groupId>org.glassfish.jaxb</groupId>
     <artifactId>jaxb-runtime</artifactId>
-    <version>2.3.3</version>
+    <version>4.0.5</version>
 </dependency>
 ```
 
@@ -211,7 +202,7 @@ import java.nio.file.Paths;
 public class Demo {
 
     public static void main(String[] args) throws Exception {
-         // Endpoint以华东1（杭州）为例，其它Region请按实际情况填写。
+         // Endpoint 以华北2（北京）为例，其它Region请按实际情况填写。
         String endpoint = "https://oss-cn-beijing.aliyuncs.com";
          // 从环境变量中获取访问凭证。运行本代码示例之前，请确保已设置环境变量OSS_ACCESS_KEY_ID和OSS_ACCESS_KEY_SECRET。
         EnvironmentVariableCredentialsProvider credentialsProvider = CredentialsProviderFactory.newEnvironmentVariableCredentialsProvider();
@@ -219,7 +210,7 @@ public class Demo {
         String bucketName = "ai-web-2025";
          // 填写Object完整路径，完整路径中不能包含Bucket名称，例如exampledir/exampleobject.txt。
         String objectName = "001.jpg";
-         // 填写Bucket所在地域。以华东1（杭州）为例，Region填写为cn-hangzhou。
+         // 填写Bucket所在地域。以华北2（北京）为例，Region 填写为 cn-beijing。
         String region = "cn-beijing";
 
          // 创建OSSClient实例。
@@ -235,12 +226,12 @@ public class Demo {
 
         try {
              // 填写Byte数组。
-            byte[] content = Files.readAllBytes(Paths.get("C:\\Users\\Lenovo\\Pictures\\33.jpeg"));
+            byte[] content = Files.readAllBytes(Paths.get("C:////Users////你的用户名////Pictures////33.jpeg") // 改成自己本机任意图片路径;
              // 创建PutObjectRequest对象。
             PutObjectRequest putObjectRequest = new PutObjectRequest(bucketName, objectName, new ByteArrayInputStream(content));
 
              // 创建PutObject请求。
-            PutObjectResult result = ossClient.putObject(putObjectRequest);
+            ossClient.putObject(putObjectRequest);
         } catch (OSSException oe) {
             System.out.println("Caught an OSSException, which means your request made it to OSS, but was rejected with an error response for some reason.");
             System.out.println("Error Message:" + oe.getErrorMessage());
@@ -259,7 +250,7 @@ public class Demo {
 }
 ```
 
-切记，大家需要将上面的 `endpoint` ，`bucketName`，`objectName`，`file` 都需要改成自己的。
+切记，大家需要将上面的 `endpoint`、`bucketName`、`objectName` 以及上面的本地文件路径都需要改成自己的。
 
 在以上代码中，需要替换的内容为：
 

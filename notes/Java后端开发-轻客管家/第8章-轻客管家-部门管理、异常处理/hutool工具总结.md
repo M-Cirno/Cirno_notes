@@ -40,6 +40,8 @@ tags:
 **代码示例**：
 
 ```Java
+import cn.hutool.core.util.StrUtil;
+
 // 1. 安全判空（避免空指针异常）
 boolean isEmpty = StrUtil.isBlank("  ");  // true
 boolean hasContent = StrUtil.isNotBlank("hello"); // true
@@ -72,6 +74,10 @@ String result = StrUtil.format("用户：{}，年龄：{}", "张三", 20);
 - `between()`：计算两个日期的时间差
 
 ```Java
+import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.date.DateUnit;
+import java.util.Date;
+
 // 1. 当前时间格式化（最常用）
 String now = DateUtil.format(DateUtil.date(), "yyyy-MM-dd HH:mm:ss");
 // 输出：2026-08-28 15:30:00
@@ -105,6 +111,10 @@ long days = DateUtil.between(
 - `distinct()`：集合去重
 
 ```Java
+import cn.hutool.core.collection.CollUtil;
+import java.util.Arrays;
+import java.util.List;
+
 List<String> list = Arrays.asList("a", "b", "c", "a");
 
 // 1. 安全判空
@@ -134,6 +144,8 @@ List<String> distinctList = CollUtil.distinct(list); // [a, b, c]
 **代码示例**：
 
 ```Java
+import cn.hutool.core.io.FileUtil;
+
 // 1. 一行读取整个文本文件
 String content = FileUtil.readUtf8String("D:/test.txt");
 
@@ -144,7 +156,7 @@ FileUtil.writeUtf8String("Hello Hutool", "D:/output.txt");
 String suffix = FileUtil.getSuffix("user_avatar.png"); // "png"
 ```
 
-# 正则校验工具：Validator / RegexUtil
+# 正则校验工具：Validator
 
 **核心用途**：接口参数校验，比如手机号、邮箱、身份证是否合法，不用自己写正则。
 
@@ -157,6 +169,8 @@ String suffix = FileUtil.getSuffix("user_avatar.png"); // "png"
 - `isIdCard()`：校验身份证号
 
 ```Java
+import cn.hutool.core.util.Validator;
+
 // 校验手机号
 boolean isMobile = Validator.isMobile("13800138000"); // true
 
@@ -177,6 +191,9 @@ boolean isEmail = Validator.isEmail("test@163.com"); // true
 - `parseArray()`：JSON 数组转 List
 
 ```Java
+import cn.hutool.json.JSONUtil;
+
+// User 为本项目中的用户实体，需自行定义 id/username/age 字段
 User user = new User(1L, "张三", 20);
 
 // 1. 对象转JSON字符串
@@ -196,6 +213,8 @@ User user1 = JSONUtil.toBean(json, User.class);
 **代码示例**：
 
 ```Java
+import cn.hutool.extra.spring.SpringUtil;
+
 // 1. 最常用：按类型获取UserService
 UserService userService = SpringUtil.getBean(UserService.class);
 userService.getUserById(1L);

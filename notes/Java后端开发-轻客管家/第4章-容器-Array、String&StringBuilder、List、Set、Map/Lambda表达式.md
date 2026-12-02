@@ -17,13 +17,13 @@ tags:
 
 ```Java
 List<Movie> movies = new ArrayList<>();
-        movies.add(new Movie("《肖生克的救赎》", 9.7, "罗宾斯"));
+        movies.add(new Movie("《肖申克的救赎》", 9.7, "罗宾斯"));
         movies.add(new Movie("《霸王别姬》", 9.6, "张国荣、张丰毅"));
         movies.add(new Movie("《阿甘正传》", 9.5, "汤姆.汉克斯"));
 
-movies.forEach(new Consumer<String>() {
+movies.forEach(new Consumer<Movie>() {
     @Override
-    public void accept(String s) {
+    public void accept(Movie s) {
         System.out.println(s);
     }
 });
