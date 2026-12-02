@@ -71,6 +71,10 @@ export const teekConfig = defineTeekConfig({
       sidebarResolved: data => {
         if (!Array.isArray(data)) {
           const multi = data as Record<string, any>;
+          const butlerItems = multi["/轻客管家/"];
+          if (Array.isArray(butlerItems)) {
+            multi["/轻客管家/"] = [{ text: "轻客管家", collapsed: false, items: butlerItems }];
+          }
           const hmItems = multi["/hm-insurance/"];
           if (Array.isArray(hmItems)) {
             multi["/hm-insurance/"] = [{ text: "安心保项目", collapsed: false, items: hmItems }];
