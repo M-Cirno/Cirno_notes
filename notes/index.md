@@ -35,16 +35,20 @@ features:
     details: 12 个专题的知识点梳理与题目清单。
     link: /算法/00_总览
     linkText: 进入笔记
+  - title: Agent 与 RAG
+    details: Agent、RAG、LangChain、LangGraph 与保险顾问项目。
+    link: /AI智能应用开发-Agent与RAG/
+    linkText: 进入笔记
   - title: AI 全栈开发基础-Python
     details: Python 基础、AI 应用实战与课程作业。
-    link: /AI全栈开发基础-Python/
+    link: /课程资料/AI全栈开发基础-Python/
     linkText: 进入笔记
   - title: Java 后端开发-轻客管家
     details: 第 1–13 章讲义、接口文档与项目资料。
     link: /Java后端开发-轻客管家/
     linkText: 进入笔记
   - title: 课程资料
-    details: Agent 与 RAG、HTML/CSS/JS、Vibe Coding 课程。
+    details: HTML/CSS/JS、Vibe Coding 与 AI 全栈课程。
     link: /课程资料/
     linkText: 进入笔记
 ---

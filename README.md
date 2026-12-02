@@ -41,9 +41,9 @@ https://m-cirno.github.io/Cirno_notes/
 │  ├─ hm-insurance/                    安心保项目笔记
 │  ├─ 面试与算法/                       面试题与算法专题
 │  ├─ 算法/                            算法知识点与题目清单
-│  ├─ AI全栈开发基础-Python/            Python 基础与 AI 应用实战
+│  ├─ AI智能应用开发-Agent与RAG/        Agent、RAG 与 LangGraph 课程
 │  ├─ Java后端开发-轻客管家/            Java 后端课程讲义与项目资料
-│  ├─ 课程资料/                        课程讲义与资料
+│  ├─ 课程资料/                        课程讲义与资料（含 AI 全栈基础）
 │  └─ package.json                     站点子包的脚本与依赖
 ├─ packages/                           Teek 主题源码，作为 pnpm workspace 包引入
 │  ├─ teek/                            主题入口 vitepress-theme-teek
@@ -64,7 +64,7 @@ https://m-cirno.github.io/Cirno_notes/
 └─ pnpm-lock.yaml                      依赖锁文件
 ```
 
-`notes/` 下目前约有 300 篇 Markdown，一级栏目为首页上展示的六个内容分类。
+`notes/` 下目前约有 300 篇 Markdown，一级栏目为首页上展示的七个内容分类。
 
 ## 快速开始
 

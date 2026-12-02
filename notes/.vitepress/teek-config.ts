@@ -75,6 +75,12 @@ export const teekConfig = defineTeekConfig({
           if (Array.isArray(hmItems)) {
             multi["/hm-insurance/"] = [{ text: "安心保项目", collapsed: false, items: hmItems }];
           }
+          const agentItems = multi["/AI智能应用开发-Agent与RAG/"];
+          if (Array.isArray(agentItems)) {
+            multi["/AI智能应用开发-Agent与RAG/"] = [
+              { text: "Agent 与 RAG", collapsed: false, items: agentItems },
+            ];
+          }
         }
         return data;
       },

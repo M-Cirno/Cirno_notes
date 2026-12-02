@@ -127,7 +127,8 @@ export default defineConfig({
       { text: "安心保项目", link: "/hm-insurance/", activeMatch: "/hm-insurance/" },
       { text: "面试题", link: "/面试与算法/", activeMatch: "/面试与算法/" },
       { text: "算法", link: "/算法/00_总览", activeMatch: "/算法/" },
-      { text: "AI 全栈", link: "/AI全栈开发基础-Python/", activeMatch: "/AI全栈开发基础-Python/" },
+      { text: "Agent 与 RAG", link: "/AI智能应用开发-Agent与RAG/", activeMatch: "/AI智能应用开发-Agent与RAG/" },
+      { text: "AI 全栈", link: "/课程资料/AI全栈开发基础-Python/", activeMatch: "/课程资料/AI全栈开发基础-Python/" },
       { text: "Java 后端", link: "/Java后端开发-轻客管家/", activeMatch: "/Java后端开发-轻客管家/" },
       { text: "课程资料", link: "/课程资料/", activeMatch: "/课程资料/" },
       {
