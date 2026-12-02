@@ -1,0 +1,16 @@
+/* 导航栏 logo：沿用 VitePress 的 --vp-nav-logo-height，仅做圆形裁切。 */
+.VPNavBarTitle .logo {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* 首页 hero 图：约 200px 的圆形，窄屏按视口收缩。 */
+.VPHero .image-container .image-src {
+  width: clamp(140px, 50vw, 240px);
+  height: clamp(140px, 50vw, 240px);
+  max-width: none;
+  max-height: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
