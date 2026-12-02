@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="notes/public/baka.jpg" alt="baka" width="200" height="200" style="border-radius: 50%;" />
+</p>
+
+
 # Cirno 笔记站
 
 基于 VitePress 与 Teek 主题构建的个人笔记站，内容覆盖项目实录、面试题、算法、AI 全栈与 Java 后端课程笔记，构建为静态站点后发布到 GitHub Pages。

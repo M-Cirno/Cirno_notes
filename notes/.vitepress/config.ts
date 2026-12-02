@@ -16,7 +16,11 @@ export default defineConfig({
     "@pages/archivesPage.md": "archives.md",
     "@pages/articleOverviewPage.md": "articleOverview.md",
   },
-  head: [["link", { rel: "icon", type: "image/jpeg", href: "/Cirno_notes/baka.jpg" }]],
+  head: [
+    ["link", { rel: "icon", type: "image/png", sizes: "32x32", href: "/Cirno_notes/baka-32.png" }],
+    ["link", { rel: "icon", type: "image/png", sizes: "180x180", href: "/Cirno_notes/baka-round.png" }],
+    ["link", { rel: "apple-touch-icon", sizes: "180x180", href: "/Cirno_notes/baka-round.png" }],
+  ],
   srcExclude: ["**/存档/**", "**/代码/**", "**/code/**", "**/.workbuddy/**", "**/langgraph-runtime-viz/**"],
   ignoreDeadLinks: [
     /代码|%E4%BB%A3%E7%A0%81/,

@@ -3,6 +3,7 @@ import { defineAsyncComponent, h } from "vue";
 import "./styles/home-order.css";
 import "./styles/sidebar.css";
 import "./styles/prose.css";
+import "./styles/brand.css";
 
 const STAR_CLASS = "tk-featured-star";
 const FEATURED_CHANGE_EVENT = "tk-featured-change";
