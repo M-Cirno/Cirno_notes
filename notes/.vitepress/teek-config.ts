@@ -21,6 +21,10 @@ export const teekConfig = defineTeekConfig({
   articleShare: {
     enabled: true,
   },
+  codeBlock: {
+    // Teek 默认在代码块高度超过 700px 时自动折叠，这里关闭自动折叠，让所有代码块默认完整展开
+    collapseHeight: false,
+  },
   docAnalysis: {
     createTime: "2026-12-01",
     wordCount: true,
