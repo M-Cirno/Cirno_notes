@@ -8,6 +8,7 @@ tags:
   - "部署"
   - "RAG"
   - "Agent"
+outline: [2, 4]
 ---
 
 # Day03. 环境准备与项目搭建

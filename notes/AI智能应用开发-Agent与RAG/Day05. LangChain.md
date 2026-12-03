@@ -8,6 +8,7 @@ tags:
   - "LangChain"
   - "RAG"
   - "Agent"
+outline: [2, 4]
 ---
 
 # Day05. LangChain

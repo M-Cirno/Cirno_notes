@@ -8,6 +8,7 @@ tags:
   - "Python"
   - "基础语法"
   - "面向对象"
+outline: [2, 4]
 ---
 
 # day01. Python-数据存储与运算

@@ -6,6 +6,7 @@ tags:
   - "Python"
   - "RAG"
   - "Agent"
+aside: false
 ---
 
 # 课程资料

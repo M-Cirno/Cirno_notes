@@ -9,6 +9,7 @@ tags:
   - "RAG"
   - "Agent"
   - "图论"
+outline: [2, 4]
 ---
 
 # Day10. LangGraph

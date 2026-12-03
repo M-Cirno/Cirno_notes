@@ -8,6 +8,7 @@ tags:
   - "Java"
   - "面向对象"
   - "数据库"
+outline: [2, 4]
 ---
 
 # Git\-版本管理工具
@@ -360,9 +361,9 @@ target/
 
 ![image.png](图片/Git-版本管理工具/image%2033.png)
 
-# git ssh步骤
+## git ssh步骤
 
-## 步骤1：生成本地秘钥对
+### 步骤1：生成本地秘钥对
 
 ```Bash
 ssh-keygen -t rsa -b 4096 -C "1147656534@qq.com"
@@ -382,7 +383,7 @@ ssh-keygen -t rsa -b 4096 -C "1147656534@qq.com"
 
 ![image.png](图片/Git-版本管理工具/image%2031.png)
 
-## 步骤2：在码云添加公钥
+### 步骤2：在码云添加公钥
 
 ![image.png](图片/Git-版本管理工具/image%2035.png)
 

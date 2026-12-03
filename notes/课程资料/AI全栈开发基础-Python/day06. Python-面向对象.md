@@ -8,6 +8,7 @@ tags:
   - "Python"
   - "面向对象"
   - "集合"
+outline: [2, 4]
 ---
 
 # day06. Python-面向对象

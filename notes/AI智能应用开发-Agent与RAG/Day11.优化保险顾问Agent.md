@@ -8,6 +8,7 @@ tags:
   - "RAG"
   - "Agent"
   - "Python"
+outline: [2, 4]
 ---
 
 # Day11.优化保险顾问Agent

@@ -6,6 +6,7 @@ tags:
   - "Python"
   - "面向对象"
   - "集合"
+aside: false
 ---
 
 # AI全栈开发基础-Python

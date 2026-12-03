@@ -8,6 +8,7 @@ tags:
   - "RAG"
   - "Agent"
   - "Python"
+outline: [2, 4]
 ---
 
 # Day06. 保险顾问Agent

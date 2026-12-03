@@ -8,6 +8,7 @@ tags:
   - "Python"
   - "函数式编程"
   - "面向对象"
+outline: [2, 4]
 ---
 
 # day05 Python-函数

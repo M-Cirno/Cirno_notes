@@ -9,6 +9,7 @@ tags:
   - "FastAPI"
   - "Agent"
   - "RAG"
+outline: [2, 4]
 ---
 
 # day12. Python-AI应用实战(SQLAlchemy)

@@ -8,6 +8,7 @@ tags:
   - "Milvus"
   - "RAG"
   - "Agent"
+outline: [2, 4]
 ---
 
 # Day08.Milvus

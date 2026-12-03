@@ -8,6 +8,7 @@ tags:
   - "部署"
   - "RAG"
   - "Agent"
+outline: [2, 4]
 ---
 
 # Day02. 项目环境-Docker

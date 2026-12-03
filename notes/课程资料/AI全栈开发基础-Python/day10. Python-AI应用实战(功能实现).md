@@ -9,6 +9,7 @@ tags:
   - "FastAPI"
   - "Agent"
   - "RAG"
+outline: [2, 4]
 ---
 
 # day10. Python-AI应用实战(功能实现)

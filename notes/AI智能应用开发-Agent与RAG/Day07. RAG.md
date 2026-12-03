@@ -9,6 +9,7 @@ tags:
   - "Python"
   - "LangChain"
   - "混合检索"
+outline: [2, 4]
 ---
 
 # Day07. RAG

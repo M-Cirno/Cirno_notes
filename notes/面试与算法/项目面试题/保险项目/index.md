@@ -7,7 +7,7 @@ tags:
   - "Agent"
 ---
 
-# 重中之重!!!核心面试题：父子图架构与保险推荐RAG
+## 重中之重!!!核心面试题：父子图架构与保险推荐RAG
 
 本文按面试来自 Day09《保险顾问RAG》与 Day11《优化保险顾问Agent》两份课堂文档。标注【可补充】的内容是文档未覆盖、面试时可按通用工程思路补充的话术，不代表项目已经实现；文档原文有的内容均按原文口径表述。
 
@@ -23,7 +23,7 @@ tags:
 
 ---
 
-# 开场：项目与业务背景
+## 开场：项目与业务背景
 
 项目是保险商城"安心保"的智能客服，后端服务叫 `agent-service`，技术栈是 Python + FastAPI。用户在某款产品页面上聊天，可能问保障责任、等待期、免责条款这类条款问题，也可能要保险推荐，或者走投保、理赔流程。
 
@@ -33,7 +33,7 @@ tags:
 
 ---
 
-# 业务设计：为什么拆成父子图
+## 业务设计：为什么拆成父子图
 
 先盘业务能力：闲聊、产品咨询、保险组合推荐、产品投保、理赔咨询、人工兜底。每个流程都很复杂，理论上都该由独立智能体完成。为降低复杂度，职责简化成五类意图：`chitchat`（闲聊）、`recommendation_plan`（保险方案咨询和推荐）、`claim`（理赔咨询）、`human_handoff`（转人工）、`fallback`（意图无法识别）。
 
@@ -45,7 +45,7 @@ tags:
 
 ---
 
-# 技术选型
+## 技术选型
 
 - **LangGraph**：父图编排、`Command` 条件跳转、子图挂载、checkpointer 会话快照。
 
@@ -63,9 +63,9 @@ tags:
 
 ---
 
-# 技术实现（摘要）
+## 技术实现（摘要）
 
-## 父图意图识别
+### 父图意图识别
 
 路由模型用 `with_structured_output(RouteResult)` 强制结构化返回，`RouteResult` 有 `intent`（五值 Literal）和 `reason` 两个字段。识别分两层：先用正则识别寒暄（greeting / thanks / goodbye），命中直接返回固定短句、不进 LLM；非寒暄才走模型分类。模型异常时降级到 fallback。
 
@@ -73,13 +73,13 @@ tags:
 
 命中寒暄时，route 节点把固定回复写回 `messages`、把 `active_workflow` 记为 `chitchat`，不带 `goto`，直接到 END；正常分支返回 `Command(update={previous_workflow, active_workflow}, goto=intent)`，同时写回 State 并跳转。
 
-## 闲聊子图
+### 闲聊子图
 
 闲聊子图是 `ChitChatAgent`，注册名 `chitchat`。系统提示词约束：只处理与保险无关的普通聊天，回复友好自然、最多两句话；不假装有个人经历、情感、实时信息或外部能力；不回答医疗、法律、投资等高风险专业建议；每次回复自然引导回保险产品、投保或理赔；超出能力范围如实说明。
 
 轮次保护：`MAX_CHITCHAT_COUNT = 3`。从 State 取 `chitchat_count`；上一轮不是闲聊就清零；达到 3 轮不再调模型，返回固定收尾话术；否则把系统提示词加全量历史消息交给模型，回复后计数 +1 写回 State。
 
-## 保险顾问子图
+### 保险顾问子图
 
 保险顾问子 Agent 就是原来的 `insurance_advisor`，本身是 `create_agent()` 生成的 Graph，可以直接挂成父图节点，编译时声明 `checkpointer=True` 继承父图检查点。课堂文档挂三个工具：`query_candidate_products`、`query_product_clause`、`save_insurance_plan`。
 
@@ -89,7 +89,7 @@ tags:
 
 方案保存前用 `interrupt` 暂停，把方案交用户确认；确认后再 `Command(resume=decision)` 继续执行。
 
-## RAG 链路
+### RAG 链路
 
 离线 `ingest` 四步：`_parse_and_optimize`（MinerU 解析 + 大模型优化 Markdown）→ `_chunk`（切父子块）→ `_save_child_chunks`（子块入 Milvus）→ `_save_parent_chunks`（父块入 PostgreSQL）。子块负责检索，父块负责补完整上下文，靠 `parent_id` 关联。
 
@@ -101,7 +101,7 @@ tags:
 
 引用与流式：召回片段从 `ref-001` 起编号，工具内 `get_stream_writer()` 写 custom 事件 `additional_info`；`astream_events` v3 事件按 namespace 冒泡到父图；流结束后把 `additional_info` 按最终 AI 消息 id 回写 State。
 
-## 状态与会话持久化
+### 状态与会话持久化
 
 State 字段：`messages`（跨工作流共享）、`previous_workflow`、`active_workflow`、`chitchat_count`（NotRequired）、`additional_info`（带 reducer，按 AI 消息 id 合并引用字典）。
 
@@ -109,7 +109,7 @@ State 字段：`messages`（跨工作流共享）、`previous_workflow`、`activ
 
 ---
 
-# 踩过的坑与解决方案
+## 踩过的坑与解决方案
 
 - **条款 PDF 解析丢标题**：超大表格跨数十页、标题藏在表格第二列，MinerU 解析后标题结构丢失；再用大模型优化 Markdown，提示词只允许修标题层级、编号、段落结构，明确"不要修改保险条款"。
 
@@ -135,7 +135,7 @@ State 字段：`messages`（跨工作流共享）、`previous_workflow`、`activ
 
 ---
 
-# 扩充说明
+## 扩充说明
 
 本次补充围绕八个方向：架构设计、知识组织、检索召回、推荐逻辑、效果评估、性能优化、异常排查、真实业务追问。共 30 道题，每道题配一张与题意对应的示意图。
 

@@ -12,17 +12,17 @@ tags:
 
 # Bug分享
 
-# java安装识别不到命令
+## java安装识别不到命令
 
 由于目录层级配置错误
 
 ![image.png](图片/Bug分享/image%204.png)
 
-# idea的快捷键失效
+## idea的快捷键失效
 
 比如 快速格式化，跟QQ的冲突了，注意把其他软件的快捷键关了再重试
 
-# 不知道具体需求要如何入手
+## 不知道具体需求要如何入手
 
 ![image.png](图片/Bug分享/image%2019.png)
 
@@ -37,7 +37,7 @@ tags:
 
 - 还是就是需求不明确应该对接谁？业务逻辑不齐全应该对接谁？
 
-# 数组越界异常
+## 数组越界异常
 
 ArrayIndexOutOfBoundsException 数组越界异常
 
@@ -55,7 +55,7 @@ ArrayIndexOutOfBoundsException 数组越界异常
 
 - 下标访问的时候，需要保证下标不要超过数组的长度
 
-# 空指针异常
+## 空指针异常
 
 NullPointerException 空指针异常
 
@@ -76,19 +76,19 @@ Exception in thread "main" java.lang.NullPointerException: Cannot invoke "com.it
 
 - 使用对象的成员变量或者方法，需要先判空
 
-# 数据格式异常
+## 数据格式异常
 
 NumberFormatException 比如 String 转 int ，输入了非法的字符，会报错
 
 ![image.png](图片/Bug分享/image%209.png)
 
-# Stream只能用一次
+## Stream只能用一次
 
 如果多次使用，会报错，IllegalStateException
 
 ![image.png](图片/Bug分享/image%2010.png)
 
-# 不可变的List添加元素
+## 不可变的List添加元素
 
 UnsupportedOperationException
 
@@ -100,7 +100,7 @@ _如果直接调用 toList\(\) 方法，得到的结果是不可以修改的，�
 
 ![image.png](图片/Bug分享/image%2023.png)
 
-# 不支持克隆异常
+## 不支持克隆异常
 
 CloneNotSupportedException
 
@@ -124,7 +124,7 @@ CloneNotSupportedException
 
 ![image.png](图片/Bug分享/image%2022.png)
 
-# 递归调用导致栈溢出
+## 递归调用导致栈溢出
 
 StackOverflowError
 
@@ -150,7 +150,7 @@ StackOverflowError
 
 避免无终止的自我调用：递归操作必须具备向基准情形收敛的终止条件，且 `return` 必须返回有效数据（如 `super.clone()`），绝不可直接返回自身调用（`return clone();`），否则将导致无限递归与栈内存溢出。
 
-# 项目模块不正常（不是深黑色）
+## 项目模块不正常（不是深黑色）
 
 ![image.png](图片/Bug分享/image%2017.png)
 
@@ -160,7 +160,7 @@ StackOverflowError
 
 ![image.png](图片/Bug分享/image%2016.png)
 
-# xml无法执行
+## xml无法执行
 
 报BindingException
 
@@ -174,7 +174,7 @@ StackOverflowError
 
 ![26259eb4-2e41-41da-8928-b9b648e2da5b.png](图片/Bug分享/26259eb4-2e41-41da-8928-b9b648e2da5b.png)
 
-# 重复键问题
+## 重复键问题
 
 ![image.png](图片/Bug分享/image%2020.png)
 

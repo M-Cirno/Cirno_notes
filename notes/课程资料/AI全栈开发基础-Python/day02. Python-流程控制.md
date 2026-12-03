@@ -8,6 +8,7 @@ tags:
   - "Python"
   - "基础语法"
   - "面向对象"
+outline: [2, 4]
 ---
 
 # day02. Python-流程控制

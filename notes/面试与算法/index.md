@@ -6,6 +6,7 @@ tags:
   - "Python"
   - "面向对象"
   - "集合"
+aside: false
 ---
 
 # 面试题

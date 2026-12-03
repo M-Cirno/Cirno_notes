@@ -6,4 +6,5 @@ tags:
   - "Python"
   - "面向对象"
   - "函数式编程"
+aside: false
 ---
