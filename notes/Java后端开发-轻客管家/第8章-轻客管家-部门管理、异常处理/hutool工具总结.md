@@ -11,7 +11,7 @@ tags:
   - "SpringBoot"
 ---
 
-# hutool工具总结
+## 引入依赖
 
 首先在pom\.xml引入
 
@@ -23,7 +23,9 @@ tags:
 </dependency>
 ```
 
-## 字符串工具：StrUtil
+## 字符串与日期时间处理
+
+### 字符串工具：StrUtil
 
 **核心用途**：安全处理字符串，告别空指针、索引越界等新手高频坑，是开发中用得最多的工具类。
 
@@ -57,7 +59,7 @@ String result = StrUtil.format("用户：{}，年龄：{}", "张三", 20);
 // 输出：用户：张三，年龄：20
 ```
 
-## 日期时间工具：DateUtil
+### 日期时间工具：DateUtil
 
 **核心用途**：替代原生笨重的 `Date`/`Calendar`，日期格式化、转换、计算一行代码搞定，SpringBoot 中做时间查询、数据展示高频使用。
 
@@ -96,7 +98,9 @@ long days = DateUtil.between(
 ); // 27
 ```
 
-## 集合工具：CollUtil
+## 集合与文件 IO 工具
+
+### 集合工具：CollUtil
 
 **核心用途**：集合判空、分页、过滤、合并，SpringBoot 中查询数据库返回 List 后几乎必用。
 
@@ -127,7 +131,7 @@ List<String> pageList = CollUtil.page(1, 2, list);
 List<String> distinctList = CollUtil.distinct(list); // [a, b, c]
 ```
 
-## 文件 IO 工具：FileUtil / IoUtil
+### 文件 IO 工具：FileUtil / IoUtil
 
 **核心用途**：文件读写、复制、删除、上传下载，自动关闭流，避免资源泄露，比原生 IO 简单 10 倍。
 
@@ -156,7 +160,9 @@ FileUtil.writeUtf8String("Hello Hutool", "D:/output.txt");
 String suffix = FileUtil.getSuffix("user_avatar.png"); // "png"
 ```
 
-## 正则校验工具：Validator
+## 校验与 JSON 工具
+
+### 正则校验工具：Validator
 
 **核心用途**：接口参数校验，比如手机号、邮箱、身份证是否合法，不用自己写正则。
 
@@ -178,7 +184,7 @@ boolean isMobile = Validator.isMobile("13800138000"); // true
 boolean isEmail = Validator.isEmail("test@163.com"); // true
 ```
 
-## JSON 工具：JSONUtil
+### JSON 工具：JSONUtil
 
 **核心用途**：JSON 和 Java 对象互转，比 SpringBoot 默认的 Jackson 上手更简单，调试、接口传参常用。
 

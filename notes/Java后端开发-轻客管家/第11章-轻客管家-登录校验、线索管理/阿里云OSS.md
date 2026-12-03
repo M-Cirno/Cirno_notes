@@ -10,7 +10,7 @@ tags:
   - "SpringBoot"
 ---
 
-# 阿里云OSS
+## 阿里云 OSS 概述
 
 阿里云是阿里巴巴集团旗下全球领先的云计算公司，也是国内最大的云服务提供商 。
 
@@ -38,7 +38,7 @@ tags:
 
 简单说，sdk中包含了我们使用第三方云服务时所需要的依赖，以及一些示例代码。我们可以参照sdk所提供的示例代码就可以完成入门程序。
 
-## 准备
+## 准备工作
 
 第三方服务使用的通用思路，我们做一个简单介绍之后，接下来我们就来介绍一下我们当前要使用的阿里云oss对象存储服务具体的使用步骤。
 
@@ -60,7 +60,7 @@ https://account\.aliyun\.com/login/login\.htm?oauth_callback=https%3A%2F%2Fwww\.
 
 ![image.png](图片/ch11-阿里云OSS/image%2019.png)
 
-### 开通OSS云服务
+### 开通OSS与创建Bucket
 
 **1\)\. 通过控制台找到对象存储OSS服务**
 
@@ -145,7 +145,7 @@ echo %OSS_ACCESS_KEY_SECRET%
 
 **注意：**如果配置好了 AccessKeyId、AccessKeySecret，记得将 IDEA 关闭后重新打开，让环境变量生效。
 
-## 入门
+## 编写入门程序
 
 阿里云oss 对象存储服务的准备工作我们已经完成了，接下来我们就来完成第二步操作：参照官方所提供的sdk示例来编写入门程序。
 
@@ -156,6 +156,8 @@ echo %OSS_ACCESS_KEY_SECRET%
 ![image.png](图片/ch11-阿里云OSS/image.png)
 
 如果是在实际开发当中，我们是需要从前往后仔细的去阅读这一份文档的，但是由于现在是教学，我们就只挑重点的去看。有兴趣的同学大家下来也可以自己去看一下这份官方文档。
+
+### 引入依赖
 
 参照文档，引入依赖：
 
@@ -181,6 +183,8 @@ echo %OSS_ACCESS_KEY_SECRET%
     <version>4.0.5</version>
 </dependency>
 ```
+
+### 上传示例程序
 
 参照文档，编写入门程序：
 
@@ -251,6 +255,8 @@ public class Demo {
 ```
 
 切记，大家需要将上面的 `endpoint`、`bucketName`、`objectName` 以及上面的本地文件路径都需要改成自己的。
+
+### 需要替换的参数
 
 在以上代码中，需要替换的内容为：
 
