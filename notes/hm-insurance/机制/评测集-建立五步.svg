@@ -1,0 +1,36 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>评测集建立五步</title>
+<desc>从定边界到跑基线的评测集建立流程。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">建立评测集：五步，先定边界再攒题</text>
+<rect x="40" y="46" width="600" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="68" font-size="11" font-weight="500" fill="#042C53">① 定层级与边界</text>
+<text x="200" y="68" font-size="9" fill="#042C53">先说清测单元 / 组件 / 子图 / 端到端，写清输入边界与判定边界</text>
+<text x="200" y="88" font-size="9" fill="#185FA5">边界不清，后面所有样本都会混在一起</text>
+<path d="M340 104L340 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="118" width="600" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="140" font-size="11" font-weight="500" fill="#04342C">② 攒种子样本</text>
+<text x="200" y="140" font-size="9" fill="#04342C">真实 badcase 优先 → 边界 case → 从需求反推；20–30 条起步</text>
+<text x="200" y="160" font-size="9" fill="#0F6E56">日志、用户投诉、孤儿 tool_call 最有价值</text>
+<path d="M340 176L340 188" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="190" width="600" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="212" font-size="11" font-weight="500" fill="#26215C">③ 打标签 + 写期望</text>
+<text x="200" y="212" font-size="9" fill="#26215C">场景 / 意图 / 难度 / 风险 / 应调工具；先写行为期望再写结果要点</text>
+<text x="200" y="232" font-size="9" fill="#534AB7">不写逐字全文，文字会变，行为不能错</text>
+<path d="M340 248L340 260" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="262" width="600" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="284" font-size="11" font-weight="500" fill="#412402">④ 定判定器</text>
+<text x="200" y="284" font-size="9" fill="#412402">硬规则全量过：工具名 / 参数 / ref 格式 / 状态码</text>
+<text x="200" y="304" font-size="9" fill="#854F0B">软质量用 LLM 裁判按 rubric 打分，人工抽检校准</text>
+<path d="M340 320L340 332" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="334" width="600" height="56" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="356" font-size="11" font-weight="500" fill="#501313">⑤ 跑基线 + 闭环</text>
+<text x="200" y="356" font-size="9" fill="#501313">存基线；每次改动跑全量；新 bug 先入集再修</text>
+<text x="200" y="376" font-size="9" fill="#A32D2D">业务变了就清理过时样本，别让集子长成垃圾桶</text>
+</svg>

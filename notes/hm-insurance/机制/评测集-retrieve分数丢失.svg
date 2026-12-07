@@ -1,0 +1,30 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>retrieve 不是黑盒，分数被丢在哪一层</title>
+<desc>展示从 Milvus 到 retriever.retrieve 的分数丢失位置与三种采集办法。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">retrieve 不是黑盒：分数在包装层被丢弃</text>
+<rect x="40" y="42" width="600" height="62" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="64" font-size="11" font-weight="500" fill="#501313">你看到的：retriever.retrieve()</text>
+<text x="56" y="86" font-size="9" fill="#501313">只返回 list[ParentChunk]：没有 distance、没有路径、没有耗时。看起来像黑盒。</text>
+<rect x="40" y="116" width="600" height="62" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="138" font-size="11" font-weight="500" fill="#412402">第一次丢弃：asimilarity_search()</text>
+<text x="56" y="160" font-size="9" fill="#412402">langchain_milvus 里写的是 return [doc for doc, _ in res]，把 score 扔了。</text>
+<rect x="40" y="190" width="600" height="62" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="212" font-size="11" font-weight="500" fill="#042C53">分数还在：asimilarity_search_with_score()</text>
+<text x="56" y="234" font-size="9" fill="#042C53">返回 (Document, distance)；distance 来自 result["distance"]，重排后分就在这里。</text>
+<rect x="40" y="264" width="600" height="62" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="286" font-size="11" font-weight="500" fill="#26215C">更底层：hybrid_search(reranker=gte-rerank-v2)</text>
+<text x="56" y="308" font-size="9" fill="#26215C">每 hit 带 distance + entity；两路原始分不单独暴露，要另发 search 或拦截内部函数。</text>
+<path d="M340 106L340 114" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M340 180L340 188" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M340 254L340 262" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="40" y="352" font-size="11" font-weight="500" fill="#26215C">三种采集办法</text>
+<text x="40" y="374" font-size="9" fill="#2C2C2A">① 评测侧复刻：直接调带分接口 + 按 parent_id 回查 PG；不改生产代码，起步用这个。</text>
+<text x="40" y="394" font-size="9" fill="#5F5E5A">② runner 里 patch 拦截；③ 给 retriever 加 retrieve_with_trace（改生产需先授权）。</text>
+</svg>

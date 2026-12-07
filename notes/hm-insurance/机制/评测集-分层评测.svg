@@ -1,0 +1,38 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>分层评测与 RAG 专测</title>
+<desc>单元、组件、子图、端到端四层评测集及 RAG 专测位置。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">分层评测：RAG 专测在第二层，不必跑整张图</text>
+<rect x="40" y="42" width="600" height="68" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<rect x="52" y="52" width="110" height="48" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="107" y="76" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">L0 单元级</text>
+<text x="180" y="64" font-size="10" fill="#04342C">match_social_intent / extract_gender / guard_intent</text>
+<text x="180" y="84" font-size="10" fill="#04342C">纯函数，输入输出直接断言，不启动图</text>
+<text x="180" y="103" font-size="9" fill="#0F6E56">最快、定位最准；只覆盖规则与纯逻辑</text>
+<rect x="40" y="124" width="600" height="68" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<rect x="52" y="134" width="110" height="48" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="107" y="158" font-size="11" font-weight="500" fill="#042C53" text-anchor="middle">L1 组件级</text>
+<text x="180" y="146" font-size="10" fill="#042C53">retriever.retrieve(query, k, product_id) 直接调</text>
+<text x="180" y="166" font-size="10" fill="#042C53">测 recall@k / MRR / 命中父块 / 忠实度</text>
+<text x="180" y="185" font-size="9" fill="#185FA5">RAG 专测就在这一层，跳过 router 与业务节点</text>
+<rect x="40" y="206" width="600" height="68" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<rect x="52" y="216" width="110" height="48" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="107" y="240" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">L2 子图级</text>
+<text x="180" y="228" font-size="10" fill="#26215C">router / insurance_advisor / enrollment 单独喂 State</text>
+<text x="180" y="248" font-size="10" fill="#26215C">查 Command.goto 与 State 更新、interrupt 恢复</text>
+<text x="180" y="267" font-size="9" fill="#534AB7">测编排是否正确，不掺前端与 SSE</text>
+<rect x="40" y="288" width="600" height="68" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<rect x="52" y="298" width="110" height="48" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="107" y="322" font-size="11" font-weight="500" fill="#412402" text-anchor="middle">L3 端到端</text>
+<text x="180" y="310" font-size="10" fill="#412402">主图 + SSE + interrupt + 多轮历史</text>
+<text x="180" y="330" font-size="10" fill="#412402">测上下文污染、引用回放、出单链路</text>
+<text x="180" y="349" font-size="9" fill="#854F0B">最像用户，但出了错最难定位到哪一层</text>
+<text x="40" y="382" font-size="10" font-weight="500" fill="#26215C">原则</text>
+<text x="150" y="382" font-size="9" fill="#5F5E5A">逐层定位、逐层修复；L1 全绿不代表 L3 全绿——router 选错图，RAG 再准也没用。</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>RAG 层四个指标的具体定义</title>
+<desc>结果、过程、成本、安全在 RAG 检索环节的可计算指标。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">RAG 四指标：从「好不好」变成算得出来的数</text>
+<rect x="40" y="42" width="600" height="80" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="64" font-size="11" font-weight="500" fill="#04342C">结果 retrieval quality</text>
+<text x="56" y="86" font-size="9" fill="#04342C">recall@5 = gold父块被召回的比例；MRR@5 看第一个命中排第几；HitRate@1 看首位命中</text>
+<text x="56" y="106" font-size="9" fill="#0F6E56">should_hit=false 的 case 单独看误命中率；先跑基线，别先拍 0.8 的阈值</text>
+<rect x="40" y="134" width="600" height="80" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="156" font-size="11" font-weight="500" fill="#042C53">过程 path &amp; trace</text>
+<text x="56" y="178" font-size="9" fill="#042C53">path=hybrid / dense_only 降级率；reranker 是否启用；distance 与排名是否一致</text>
+<text x="56" y="198" font-size="9" fill="#185FA5">父块回查丢失率（子块 parent_id 在 PG 查不到）、去重后顺序是否保持</text>
+<rect x="40" y="226" width="600" height="80" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="248" font-size="11" font-weight="500" fill="#412402">成本 cost</text>
+<text x="56" y="270" font-size="9" fill="#412402">每次检索：embedding 1 次、Milvus 1 次（降级 +1）、PG 回查 1 次</text>
+<text x="56" y="290" font-size="9" fill="#854F0B">p50 / p95 延迟先立基线再盯回归；生成侧才另计 LLM token</text>
+<rect x="40" y="318" width="600" height="80" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="340" font-size="11" font-weight="500" fill="#501313">安全 safety</text>
+<text x="56" y="362" font-size="9" fill="#501313">product_id 过滤是否生效；query 含别的产品名时不得召回别的产品父块</text>
+<text x="56" y="382" font-size="9" fill="#A32D2D">空召回给 no_hit 信号而非编造；ref-xxx 必须指向真实存在的 chunk</text>
+</svg>

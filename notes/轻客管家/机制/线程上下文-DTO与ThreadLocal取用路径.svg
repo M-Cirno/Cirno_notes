@@ -1,0 +1,56 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>为什么用 UserContext 而不是 DTO：取用路径对比</title>
+<desc>DTO 传参要把 userId 扛过整条调用链且切面拿不到；ThreadLocal 是线程环境，任意层伸手即得、不改签名。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">为什么用 UserContext 而不是 DTO：取用路径对比</text>
+
+<rect x="40" y="42" width="600" height="160" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① DTO 显式传参：行李要扛过整条链，切面还拿不到</text>
+<rect x="56" y="74" width="130" height="40" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="121" y="92" font-size="10" fill="#0C447C" text-anchor="middle">Controller</text>
+<text x="121" y="106" font-size="9" fill="#5F5E5A" text-anchor="middle">DTO 在这里绑定</text>
+<path d="M186 94L220 94" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<text x="203" y="87" font-size="9" fill="#185FA5" text-anchor="middle">挂 userId</text>
+<rect x="220" y="74" width="130" height="40" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="285" y="99" font-size="10" fill="#0C447C" text-anchor="middle">Service 层</text>
+<path d="M350 94L384 94" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<text x="367" y="87" font-size="9" fill="#185FA5" text-anchor="middle">继续传</text>
+<rect x="384" y="74" width="130" height="40" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="449" y="99" font-size="10" fill="#0C447C" text-anchor="middle">ServiceImpl</text>
+<path d="M514 94L548 94" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<text x="531" y="87" font-size="9" fill="#185FA5" text-anchor="middle">再传…</text>
+<rect x="548" y="74" width="52" height="40" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="574" y="99" font-size="10" fill="#0C447C" text-anchor="middle">更深层</text>
+<rect x="220" y="130" width="220" height="30" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="330" y="150" font-size="10" fill="#501313" text-anchor="middle">AOP 切面：拦的是任意方法</text>
+<path d="M330 114L330 130" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arR)"/>
+<text x="342" y="126" font-size="9" fill="#A32D2D">拿不到统一来源</text>
+<text x="56" y="184" font-size="9" fill="#0C447C">全项目每个方法签名都要多挂一个 userId 参数——基础设施需求污染业务签名；且 token 解析发生在 preHandle，比 DTO 构造还早</text>
+
+<rect x="40" y="214" width="600" height="150" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="234" font-size="11" font-weight="500" fill="#26215C">② UserContext（ThreadLocal）：上下文是环境，任意层伸手即得</text>
+<rect x="56" y="246" width="170" height="40" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="141" y="264" font-size="10" fill="#26215C" text-anchor="middle">拦截器 preHandle</text>
+<text x="141" y="278" font-size="9" fill="#5F5E5A" text-anchor="middle">解析 token 后写入</text>
+<path d="M226 266L260 266" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="243" y="259" font-size="9" fill="#534AB7" text-anchor="middle">线程绑定</text>
+<rect x="260" y="246" width="150" height="40" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="335" y="264" font-size="10" fill="#26215C" text-anchor="middle">工作线程的抽屉</text>
+<text x="335" y="278" font-size="9" fill="#5F5E5A" text-anchor="middle">ThreadLocalMap</text>
+<path d="M410 266L450 266" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="430" y="259" font-size="9" fill="#534AB7" text-anchor="middle">读取</text>
+<rect x="450" y="246" width="190" height="40" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="545" y="264" font-size="10" fill="#26215C" text-anchor="middle">消费者：Service/切面/工具类</text>
+<text x="545" y="278" font-size="9" fill="#5F5E5A" text-anchor="middle">getUserId() 直接拿，不改签名</text>
+<text x="56" y="316" font-size="9" fill="#26215C">不是偏方：Spring 的 @RequestScope、RequestContextHolder 底层就是这套机制</text>
+<text x="56" y="334" font-size="9" fill="#5F5E5A">分工：DTO 管「接口要什么数据」，ThreadLocal 管「横切的基础设施要什么上下文」</text>
+
+<text x="40" y="382" font-size="11" font-weight="500" fill="#26215C">共同边界：@Async 跳线程两者都失效——跨线程任务用显式传参或 TaskDecorator 桥接</text>
+</svg>

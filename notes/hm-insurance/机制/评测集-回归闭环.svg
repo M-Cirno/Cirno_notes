@@ -1,0 +1,44 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>评测集把凭感觉变成可回归</title>
+<desc>对比有无评测集的改动流程，展示评测集的回归闭环。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">评测集把「凭感觉」变成「可回归」</text>
+<rect x="40" y="48" width="135" height="64" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="107" y="70" font-size="11" font-weight="500" fill="#412402" text-anchor="middle">① 改动</text>
+<text x="52" y="94" font-size="9" fill="#412402">prompt / 工具 / 模型</text>
+<rect x="195" y="48" width="135" height="64" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="262" y="70" font-size="11" font-weight="500" fill="#042C53" text-anchor="middle">② 跑全量</text>
+<text x="207" y="94" font-size="9" fill="#042C53">同一组样本</text>
+<rect x="350" y="48" width="135" height="64" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="417" y="70" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">③ 看切片</text>
+<text x="362" y="94" font-size="9" fill="#26215C">意图 / 工具 / 引用</text>
+<rect x="505" y="48" width="135" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="572" y="70" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">④ 修 + 补样本</text>
+<text x="517" y="94" font-size="9" fill="#04342C">新 bug 先变样本</text>
+<path d="M177 80L193 80" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M332 80L348 80" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M487 80L503 80" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M572 114L572 132L107 132L107 114" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="40" y="160" width="290" height="170" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="184" font-size="11" font-weight="500" fill="#501313">没有评测集</text>
+<text x="56" y="210" font-size="9" fill="#501313">改完聊两句，感觉好了就上线</text>
+<text x="56" y="234" font-size="9" fill="#501313">漏调工具、编造条款没人发现</text>
+<text x="56" y="258" font-size="9" fill="#501313">老问题修好，新问题冒出来不知道</text>
+<text x="56" y="282" font-size="9" fill="#501313">出错只能靠用户反馈，滞后</text>
+<text x="56" y="314" font-size="9" fill="#A32D2D">分数未知，等于没测</text>
+<rect x="350" y="160" width="290" height="170" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="366" y="184" font-size="11" font-weight="500" fill="#04342C">有评测集</text>
+<text x="366" y="210" font-size="9" fill="#04342C">每次改动都跑同一把尺子</text>
+<text x="366" y="234" font-size="9" fill="#04342C">按维度切片，定位哪类退步</text>
+<text x="366" y="258" font-size="9" fill="#04342C">新 bug 先写成样本，再修代码</text>
+<text x="366" y="282" font-size="9" fill="#04342C">上线前有底线，出问题可复现</text>
+<text x="366" y="314" font-size="9" fill="#0F6E56">分数可追，改动可回滚</text>
+<text x="40" y="360" font-size="10" font-weight="500" fill="#26215C">一句话</text>
+<text x="40" y="382" font-size="9" fill="#5F5E5A">评测集不保证不出错，但保证错误能被发现、能复现、能被挡在上线前。</text>
+</svg>
