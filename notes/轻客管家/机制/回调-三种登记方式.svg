@@ -1,0 +1,42 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Spring Boot 三种交逻辑方式：登记不同，执行相同</title>
+<desc>接口重写、lambda、注解登记三种方式把逻辑交给框架，框架在容器就绪、请求进来、事件发布等时机反调。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">Spring Boot 三种「交逻辑」方式：登记不同，执行相同</text>
+
+<rect x="40" y="42" width="600" height="92" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 接口实现 / 重写：实现接口，框架在固定时机调你</text>
+<rect x="56" y="72" width="370" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="241" y="92" font-size="10" fill="#0C447C" text-anchor="middle">CommandLineRunner · Interceptor · MetaObjectHandler</text>
+<path d="M426 87L466 87" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="466" y="72" width="158" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="545" y="92" font-size="10" fill="#0C447C" text-anchor="middle">重写的方法体</text>
+<text x="56" y="120" font-size="9" fill="#5F5E5A">时机：容器就绪后 / 请求进来 / 插入更新记录时——项目里两个现成例子</text>
+
+<rect x="40" y="146" width="600" height="92" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="166" font-size="11" font-weight="500" fill="#26215C">② lambda / 函数式接口：传一个单方法对象</text>
+<rect x="56" y="176" width="370" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="241" y="196" font-size="10" fill="#26215C" text-anchor="middle">TransactionTemplate.execute(rs -&gt; …) · RowMapper</text>
+<path d="M426 191L466 191" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="466" y="176" width="158" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="545" y="196" font-size="10" fill="#26215C" text-anchor="middle">那段 lambda</text>
+<text x="56" y="224" font-size="9" fill="#5F5E5A">时机：事务模板内 / 结果集映射时——模板管资源，你只写业务那一小段</text>
+
+<rect x="40" y="250" width="600" height="92" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="270" font-size="11" font-weight="500" fill="#04342C">③ 注解登记：框架扫描后存起来，时机到了反射调用</text>
+<rect x="56" y="280" width="370" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="241" y="300" font-size="10" fill="#04342C" text-anchor="middle">@RequestMapping · @PostConstruct · @EventListener · @Scheduled</text>
+<path d="M426 295L466 295" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="466" y="280" width="158" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="545" y="300" font-size="10" fill="#04342C" text-anchor="middle">被标注的方法</text>
+<text x="56" y="328" font-size="9" fill="#04342C">时机：请求到达 / bean 初始化后 / 事件发布 / 到点</text>
+
+<text x="40" y="380" font-size="11" font-weight="500" fill="#26215C">lambda 是单方法接口的简写；注解只是登记方式——三者本质都是「把逻辑交出去，等框架反调」</text>
+</svg>

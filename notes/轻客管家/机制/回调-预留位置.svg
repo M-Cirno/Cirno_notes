@@ -1,0 +1,44 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>回调的准确图像：框架流程里预留一个位置，你的逻辑被填进去</title>
+<desc>框架执行流程中间有预留位置；登记时把你的逻辑填进去；运行时流程走到该位置就转去执行你的逻辑，再回到主线。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">回调的准确图像：框架流程里预留一个位置，你的逻辑被填进去</text>
+
+<rect x="40" y="42" width="600" height="170" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 一条框架流程，中间留了空位；登记时把你的逻辑填进去</text>
+<rect x="56" y="80" width="140" height="38" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="126" y="104" font-size="10" fill="#0C447C" text-anchor="middle">框架流程：步骤 1</text>
+<path d="M196 99L232 99" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="214" y="92" font-size="9" fill="#185FA5" text-anchor="middle">执行到</text>
+<rect x="236" y="80" width="180" height="38" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="326" y="104" font-size="10" fill="#26215C" text-anchor="middle">预留位置（回调点）</text>
+<path d="M416 99L452 99" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="434" y="92" font-size="9" fill="#185FA5" text-anchor="middle">继续</text>
+<rect x="456" y="80" width="168" height="38" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="540" y="104" font-size="10" fill="#0C447C" text-anchor="middle">框架流程：步骤 3</text>
+<rect x="236" y="158" width="180" height="36" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="326" y="181" font-size="10" fill="#26215C" text-anchor="middle">你的逻辑（重写/lambda/注解）</text>
+<path d="M326 158L326 120" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="336" y="142" font-size="9" fill="#534AB7">登记时填入</text>
+<text x="56" y="206" font-size="9" fill="#5F5E5A">空位由框架定义：什么时候到这里、传什么参数、前后做什么，全由框架写好</text>
+
+<rect x="40" y="224" width="600" height="116" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="244" font-size="11" font-weight="500" fill="#26215C">② 运行时：流程走到空位，就转去执行你填的逻辑</text>
+<rect x="56" y="254" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="136" y="276" font-size="10" fill="#26215C" text-anchor="middle">流程走到空位</text>
+<path d="M216 271L276 271" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="276" y="254" width="160" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="356" y="276" font-size="10" fill="#26215C" text-anchor="middle">执行你填的逻辑</text>
+<path d="M436 271L490 271" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="490" y="254" width="134" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="557" y="276" font-size="10" fill="#26215C" text-anchor="middle">回到主线继续</text>
+<text x="56" y="308" font-size="9" fill="#26215C">决定「什么时候执行」的是框架（空位的位置）；决定「做什么」的是你（填入的逻辑）</text>
+<text x="56" y="326" font-size="9" fill="#5F5E5A">项目里的三个空位：Interceptor.preHandle / MetaObjectHandler.insertFill / @RequestMapping handler</text>
+
+<text x="40" y="378" font-size="11" font-weight="500" fill="#26215C">回调 = 框架流程预留空位 + 你把逻辑填进去 + 执行到此处时反调——上一张图缺的就是这个空位</text>
+</svg>

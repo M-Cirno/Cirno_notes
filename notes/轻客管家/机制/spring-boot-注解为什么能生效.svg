@@ -1,0 +1,50 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>注解是标签，功能来自读标签的处理器</title>
+<desc>注解本身不执行代码；javac、启动扫描器、BeanPostProcessor 三类处理器读它，才产生检查、bean 定义与代理拦截。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">注解是标签，功能来自读标签的处理器</text>
+
+<rect x="40" y="42" width="600" height="90" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 注解本体：贴在元素上的元数据，自己不执行</text>
+<rect x="56" y="72" width="160" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="136" y="92" font-size="10" fill="#0C447C" text-anchor="middle">类 / 方法 / 字段</text>
+<path d="M216 87L250 87" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<text x="233" y="80" font-size="9" fill="#185FA5" text-anchor="middle">贴上</text>
+<rect x="250" y="72" width="240" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="370" y="92" font-size="10" fill="#0C447C" text-anchor="middle">@Component / @Transactional</text>
+<text x="56" y="120" font-size="9" fill="#5F5E5A">不是继承：不进类型体系、不能被重写；写进 class 文件的是键值对，不是可执行代码</text>
+
+<rect x="40" y="144" width="600" height="146" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="164" font-size="11" font-weight="500" fill="#26215C">② 三类处理器：谁读它，谁干活</text>
+<rect x="56" y="174" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="144" y="194" font-size="10" fill="#26215C" text-anchor="middle">javac / 注解处理器</text>
+<path d="M232 189L266 189" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="249" y="182" font-size="9" fill="#534AB7" text-anchor="middle">读</text>
+<rect x="266" y="174" width="358" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="445" y="194" font-size="10" fill="#26215C" text-anchor="middle">编译期检查：@Override 签名对不对（SOURCE，用完即弃）</text>
+<rect x="56" y="210" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="144" y="230" font-size="10" fill="#26215C" text-anchor="middle">启动扫描器</text>
+<path d="M232 225L266 225" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="249" y="218" font-size="9" fill="#534AB7" text-anchor="middle">读</text>
+<rect x="266" y="210" width="358" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="445" y="230" font-size="10" fill="#26215C" text-anchor="middle">ASM 读元数据 → 注册 BeanDefinition（@Component / @Service）</text>
+<rect x="56" y="246" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="144" y="266" font-size="10" fill="#26215C" text-anchor="middle">BeanPostProcessor</text>
+<path d="M232 261L266 261" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="249" y="254" font-size="9" fill="#534AB7" text-anchor="middle">读</text>
+<rect x="266" y="246" width="358" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="445" y="266" font-size="10" fill="#26215C" text-anchor="middle">生成代理、拦截调用（@Transactional / @Cacheable）</text>
+
+<rect x="40" y="302" width="600" height="58" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="322" font-size="11" font-weight="500" fill="#04342C">③ 反射只在最后一步：命中之后才实例化对象、调方法</text>
+<text x="56" y="342" font-size="9" fill="#04342C">注解的存在本身不产生任何对象；是处理器读到它，才去反射 new 或生成代理</text>
+
+<text x="40" y="382" font-size="11" font-weight="500" fill="#26215C">一句话：没有处理器，注解等价于注释——功能的实现早被框架写好，注解只是开关与参数</text>
+</svg>

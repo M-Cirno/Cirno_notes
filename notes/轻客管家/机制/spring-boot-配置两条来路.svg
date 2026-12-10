@@ -1,0 +1,52 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>配置的两个来路与自动配置的三层兜底</title>
+<desc>yml 只提供参数值，配置类提供 bean 定义；自动配置靠 starter 决定候选、类内默认值兜底、用户配置覆盖。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">配置的两个来路：yml 给值，配置类给 bean</text>
+
+<rect x="40" y="42" width="600" height="92" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 来路一：配置文件 application.yml —— 只提供「值」</text>
+<rect x="56" y="72" width="170" height="34" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="141" y="93" font-size="10" fill="#0C447C" text-anchor="middle">application.yml</text>
+<path d="M226 89L260 89" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<text x="243" y="82" font-size="9" fill="#185FA5" text-anchor="middle">键值对</text>
+<rect x="260" y="72" width="330" height="34" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="425" y="93" font-size="10" fill="#0C447C" text-anchor="middle">datasource.url / multipart 5MB / qk.oss.*</text>
+<text x="56" y="122" font-size="9" fill="#5F5E5A">它改不了 bean 的数量与结构：不写 url，自动配置造不出数据源，启动直接失败</text>
+
+<rect x="40" y="146" width="600" height="112" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="166" font-size="11" font-weight="500" fill="#26215C">② 来路二：配置类 —— 提供「bean 的定义与装配」</text>
+<rect x="56" y="176" width="190" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="151" y="197" font-size="10" fill="#26215C" text-anchor="middle">QkApplication（空配置类）</text>
+<path d="M246 193L286 193" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="266" y="186" font-size="9" fill="#534AB7" text-anchor="middle">承载</text>
+<rect x="286" y="176" width="300" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="436" y="197" font-size="10" fill="#26215C" text-anchor="middle">@ComponentScan / @EnableAutoConfiguration</text>
+<rect x="56" y="214" width="190" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="151" y="235" font-size="10" fill="#26215C" text-anchor="middle">OssProperties（真配置类）</text>
+<path d="M246 231L286 231" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="266" y="224" font-size="9" fill="#534AB7" text-anchor="middle">绑定</text>
+<rect x="286" y="214" width="300" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="436" y="235" font-size="10" fill="#26215C" text-anchor="middle">@ConfigurationProperties 读 qk.oss.* 造 bean</text>
+
+<rect x="40" y="270" width="600" height="98" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="290" font-size="11" font-weight="500" fill="#04342C">③ 自动配置的三层兜底：候选 → 默认值 → 覆盖</text>
+<rect x="56" y="300" width="170" height="34" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="141" y="321" font-size="10" fill="#04342C" text-anchor="middle">starter 决定候选</text>
+<path d="M226 317L256 317" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="256" y="300" width="170" height="34" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="341" y="321" font-size="10" fill="#04342C" text-anchor="middle">类内写默认值</text>
+<path d="M426 317L456 317" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="456" y="300" width="164" height="34" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="538" y="321" font-size="10" fill="#04342C" text-anchor="middle">yml 改参数 / 自定义 bean</text>
+<text x="56" y="352" font-size="9" fill="#04342C">ConditionalOnMissingBean：你先写了 @Bean，默认实现主动让位——所以「写了就生效」</text>
+
+<text x="40" y="392" font-size="11" font-weight="500" fill="#26215C">一句话：约定优于配置不是「不用写配置」，是「不写有兜底，写了优先」</text>
+</svg>

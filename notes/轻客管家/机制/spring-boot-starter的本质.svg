@@ -1,0 +1,46 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>starter = 依赖聚合 + 自动配置清单</title>
+<desc>引入一个 starter 坐标，同时带来一组依赖 jar 和一张自动配置类清单；Boot 读清单过条件后装配 bean；没有 starter 的库需自己写配置类。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">starter = 依赖聚合 + 自动配置清单，引一个坐标两件事一起发生</text>
+
+<rect x="40" y="42" width="600" height="86" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 你只引一个坐标</text>
+<rect x="56" y="72" width="250" height="34" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="181" y="94" font-size="10" fill="#0C447C" text-anchor="middle">spring-boot-starter-web</text>
+<path d="M306 89L356 89" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<text x="331" y="82" font-size="9" fill="#185FA5" text-anchor="middle">引一个</text>
+<rect x="356" y="72" width="268" height="34" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="490" y="94" font-size="10" fill="#0C447C" text-anchor="middle">starter 本体几乎是空 jar</text>
+<text x="56" y="120" font-size="9" fill="#5F5E5A">官方 spring-boot-starter-* / 第三方 mybatis-plus-spring-boot3-starter</text>
+
+<rect x="40" y="140" width="290" height="128" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="160" font-size="11" font-weight="500" fill="#26215C">② 带来一组依赖 jar</text>
+<text x="56" y="184" font-size="9" fill="#26215C">spring-webmvc、Jackson、Tomcat…</text>
+<text x="56" y="202" font-size="9" fill="#26215C">版本由 starter 的 pom 对齐</text>
+<text x="56" y="224" font-size="9" fill="#5F5E5A">你不必知道该引哪几个、</text>
+<text x="56" y="240" font-size="9" fill="#5F5E5A">版本怎么匹配</text>
+<text x="56" y="258" font-size="9" fill="#5F5E5A">→ 条件注解据此判断「类在不在」</text>
+
+<rect x="350" y="140" width="290" height="128" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="366" y="160" font-size="11" font-weight="500" fill="#04342C">③ 带来一张自动配置清单</text>
+<text x="366" y="184" font-size="9" fill="#04342C">META-INF/spring/</text>
+<text x="366" y="200" font-size="9" fill="#04342C">…AutoConfiguration.imports</text>
+<text x="366" y="222" font-size="9" fill="#04342C">列着 WebMvcAutoConfiguration 等</text>
+<text x="366" y="244" font-size="9" fill="#5F5E5A">Boot 启动时读清单 → 过条件 → 装配</text>
+<text x="366" y="260" font-size="9" fill="#5F5E5A">→ 所以「引依赖即生效」</text>
+
+<rect x="40" y="280" width="600" height="76" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="300" font-size="11" font-weight="500" fill="#412402">④ 没有 starter 的库：自己写配置类</text>
+<text x="56" y="322" font-size="9" fill="#412402">阿里云 OSS SDK 没有 Boot starter → 没有自动配置帮你造 OssTemplate</text>
+<text x="56" y="340" font-size="9" fill="#5F5E5A">只能自己写 OssProperties（@ConfigurationProperties 读 qk.oss.*）+ OssTemplate 两个 bean</text>
+
+<text x="40" y="386" font-size="11" font-weight="500" fill="#26215C">收束：依赖聚合解决「引哪些、什么版本」，自动配置清单解决「怎么装配」——两者合起来才是 starter</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>自动配置的加载规则：清单给候选、条件定生效、用户定义优先</title>
+<desc>清单给候选类名，排序后逐个过条件才注册定义；冲突靠 ConditionalOnMissingBean 让位或显式排除；配置不全自动默认值兜底，必需项缺失启动失败。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="0" y="0" width="680" height="420" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">自动配置：清单给候选、条件定生效、用户定义优先</text>
+
+<rect x="40" y="42" width="600" height="104" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 加载规则：清单只是候选名单，条件通过才注册定义</text>
+<rect x="56" y="72" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="116" y="94" font-size="10" fill="#0C447C" text-anchor="middle">读 imports 清单</text>
+<path d="M176 89L196 89" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="196" y="72" width="110" height="34" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="251" y="94" font-size="10" fill="#0C447C" text-anchor="middle">排序</text>
+<path d="M306 89L326 89" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="326" y="72" width="120" height="34" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="386" y="94" font-size="10" fill="#0C447C" text-anchor="middle">过 @Conditional</text>
+<path d="M446 89L466 89" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="466" y="72" width="158" height="34" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="545" y="94" font-size="10" fill="#0C447C" text-anchor="middle">注册 BeanDefinition</text>
+<text x="56" y="126" font-size="9" fill="#5F5E5A">清单是类名列表，不是配置值；条件判断在注册阶段做，依据是已有的 BeanDefinition</text>
+
+<rect x="40" y="158" width="600" height="126" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="178" font-size="11" font-weight="500" fill="#26215C">② 冲突：优先级明确，硬碰硬的少数情况直接报错</text>
+<rect x="56" y="188" width="180" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="146" y="207" font-size="10" fill="#26215C" text-anchor="middle">用户定义了同类型 bean</text>
+<path d="M236 202L266 202" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="266" y="207" font-size="9" fill="#26215C">@ConditionalOnMissingBean 让位（默认按类型判断）</text>
+<rect x="56" y="220" width="180" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="146" y="239" font-size="10" fill="#26215C" text-anchor="middle">显式排除</text>
+<path d="M236 234L266 234" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="266" y="239" font-size="9" fill="#26215C">exclude / excludeName，连加载都不加载</text>
+<rect x="56" y="252" width="180" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="146" y="271" font-size="10" fill="#26215C" text-anchor="middle">同名 bean / 多实现注入</text>
+<path d="M236 266L266 266" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<text x="266" y="271" font-size="9" fill="#26215C">同名默认禁止覆盖直接报错；注入多实现用 @Primary / @Qualifier</text>
+
+<rect x="40" y="296" width="600" height="66" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="316" font-size="11" font-weight="500" fill="#04342C">③ 配置不全：默认值兜底，必需项缺失直接启动失败</text>
+<text x="56" y="336" font-size="9" fill="#04342C">默认值写在自动配置类里：端口 8080、multipart 1MB、Hikari 池参数；yml 写的值覆盖默认值</text>
+<text x="56" y="352" font-size="9" fill="#5F5E5A">DataSource url 这类必需项没给、也没有内嵌库 → 启动报 Failed to configure a DataSource</text>
+
+<text x="40" y="390" font-size="11" font-weight="500" fill="#26215C">收束：清单决定「谁有资格」，条件决定「谁真正生效」，用户定义永远优先于自动配置</text>
+</svg>

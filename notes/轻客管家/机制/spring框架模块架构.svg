@@ -1,0 +1,110 @@
+<svg viewBox="0 0 680 660" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Spring Framework 模块架构：自下而上，核心容器是底座</title>
+<desc>六层自下而上：核心容器、AOP 与设备支持、数据访问与集成、Web 与远程调用、测试与消息、框架之上的生态；上层依赖下层，核心容器不依赖上层。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="660" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">Spring Framework 模块架构：自下而上，核心容器是底座</text>
+
+<rect x="40" y="42" width="600" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">⑥ 框架之上（非 Framework 模块）：生态与落地</text>
+<rect x="56" y="70" width="170" height="22" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="141" y="85" font-size="10" fill="#0C447C" text-anchor="middle">Spring Boot</text>
+<rect x="234" y="70" width="170" height="22" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="319" y="85" font-size="10" fill="#0C447C" text-anchor="middle">Spring Cloud</text>
+<rect x="412" y="70" width="170" height="22" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="497" y="85" font-size="10" fill="#0C447C" text-anchor="middle">业务应用</text>
+<text x="141" y="106" font-size="9" fill="#5F5E5A" text-anchor="middle">starter 与自动配置</text>
+<text x="319" y="106" font-size="9" fill="#5F5E5A" text-anchor="middle">微服务治理</text>
+<text x="497" y="106" font-size="9" fill="#5F5E5A" text-anchor="middle">三层架构</text>
+
+<line x1="340" y1="129" x2="340" y2="119" stroke="#534AB7" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+<rect x="40" y="130" width="600" height="76" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="150" font-size="11" font-weight="500" fill="#26215C">⑤ 测试与消息：可测性与异步通信</text>
+<rect x="56" y="158" width="240" height="22" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="176" y="173" font-size="10" fill="#26215C" text-anchor="middle">spring-test</text>
+<rect x="356" y="158" width="240" height="22" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="476" y="173" font-size="10" fill="#26215C" text-anchor="middle">spring-messaging</text>
+<text x="176" y="194" font-size="9" fill="#5F5E5A" text-anchor="middle">TestContext 与 MockMvc</text>
+<text x="476" y="194" font-size="9" fill="#5F5E5A" text-anchor="middle">消息抽象与协议</text>
+
+<line x1="340" y1="217" x2="340" y2="207" stroke="#534AB7" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+<rect x="40" y="218" width="600" height="76" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="238" font-size="11" font-weight="500" fill="#04342C">④ Web 与远程调用：请求入口与分发</text>
+<rect x="56" y="246" width="130" height="22" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="121" y="261" font-size="10" fill="#04342C" text-anchor="middle">spring-web</text>
+<rect x="194" y="246" width="130" height="22" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="259" y="261" font-size="10" fill="#04342C" text-anchor="middle">spring-webmvc</text>
+<rect x="332" y="246" width="130" height="22" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="397" y="261" font-size="10" fill="#04342C" text-anchor="middle">spring-webflux</text>
+<rect x="470" y="246" width="130" height="22" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="535" y="261" font-size="10" fill="#04342C" text-anchor="middle">spring-websocket</text>
+<text x="121" y="282" font-size="9" fill="#5F5E5A" text-anchor="middle">HTTP 基础</text>
+<text x="259" y="282" font-size="9" fill="#5F5E5A" text-anchor="middle">Servlet MVC</text>
+<text x="397" y="282" font-size="9" fill="#5F5E5A" text-anchor="middle">响应式 Web</text>
+<text x="535" y="282" font-size="9" fill="#5F5E5A" text-anchor="middle">长连接</text>
+
+<line x1="340" y1="305" x2="340" y2="295" stroke="#534AB7" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+<rect x="40" y="306" width="600" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="326" font-size="11" font-weight="500" fill="#0C447C">③ 数据访问与集成：统一异常、事务与持久化</text>
+<rect x="56" y="334" width="104" height="22" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="108" y="349" font-size="10" fill="#0C447C" text-anchor="middle">spring-jdbc</text>
+<rect x="170" y="334" width="104" height="22" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="222" y="349" font-size="10" fill="#0C447C" text-anchor="middle">spring-tx</text>
+<rect x="284" y="334" width="104" height="22" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="336" y="349" font-size="10" fill="#0C447C" text-anchor="middle">spring-orm</text>
+<rect x="398" y="334" width="104" height="22" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="450" y="349" font-size="10" fill="#0C447C" text-anchor="middle">spring-oxm</text>
+<rect x="512" y="334" width="104" height="22" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="564" y="349" font-size="10" fill="#0C447C" text-anchor="middle">spring-jms</text>
+<text x="108" y="370" font-size="9" fill="#5F5E5A" text-anchor="middle">JdbcTemplate</text>
+<text x="222" y="370" font-size="9" fill="#5F5E5A" text-anchor="middle">事务抽象</text>
+<text x="336" y="370" font-size="9" fill="#5F5E5A" text-anchor="middle">ORM 集成</text>
+<text x="450" y="370" font-size="9" fill="#5F5E5A" text-anchor="middle">对象 XML</text>
+<text x="564" y="370" font-size="9" fill="#5F5E5A" text-anchor="middle">JMS 消息</text>
+
+<line x1="340" y1="393" x2="340" y2="383" stroke="#534AB7" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+<rect x="40" y="394" width="600" height="76" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="414" font-size="11" font-weight="500" fill="#26215C">② AOP 与设备支持：代理、切面与织入</text>
+<rect x="56" y="422" width="170" height="22" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="141" y="437" font-size="10" fill="#26215C" text-anchor="middle">spring-aop</text>
+<rect x="234" y="422" width="170" height="22" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="319" y="437" font-size="10" fill="#26215C" text-anchor="middle">spring-aspects</text>
+<rect x="412" y="422" width="170" height="22" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="497" y="437" font-size="10" fill="#26215C" text-anchor="middle">spring-instrument</text>
+<text x="141" y="458" font-size="9" fill="#5F5E5A" text-anchor="middle">代理与通知链</text>
+<text x="319" y="458" font-size="9" fill="#5F5E5A" text-anchor="middle">AspectJ 集成</text>
+<text x="497" y="458" font-size="9" fill="#5F5E5A" text-anchor="middle">加载期增强</text>
+
+<line x1="340" y1="481" x2="340" y2="471" stroke="#534AB7" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+
+<rect x="40" y="482" width="600" height="88" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="502" font-size="11" font-weight="500" fill="#04342C">① 核心容器 Core Container：所有模块的底座，不依赖上层</text>
+<rect x="56" y="512" width="104" height="24" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="108" y="528" font-size="10" fill="#04342C" text-anchor="middle">spring-core</text>
+<rect x="170" y="512" width="104" height="24" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="222" y="528" font-size="10" fill="#04342C" text-anchor="middle">spring-beans</text>
+<rect x="284" y="512" width="104" height="24" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="336" y="528" font-size="10" fill="#04342C" text-anchor="middle">spring-context</text>
+<rect x="398" y="512" width="104" height="24" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="450" y="528" font-size="10" fill="#04342C" text-anchor="middle">context-support</text>
+<rect x="512" y="512" width="104" height="24" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="564" y="528" font-size="10" fill="#04342C" text-anchor="middle">spring-expression</text>
+<text x="108" y="550" font-size="9" fill="#5F5E5A" text-anchor="middle">资源·ASM·工具</text>
+<text x="222" y="550" font-size="9" fill="#5F5E5A" text-anchor="middle">BeanFactory·Bean</text>
+<text x="336" y="550" font-size="9" fill="#5F5E5A" text-anchor="middle">ApplicationContext</text>
+<text x="450" y="550" font-size="9" fill="#5F5E5A" text-anchor="middle">缓存·邮件·调度</text>
+<text x="564" y="550" font-size="9" fill="#5F5E5A" text-anchor="middle">SpEL 表达式</text>
+
+<text x="40" y="592" font-size="11" font-weight="500" fill="#26215C">依赖方向：上层依赖下层，核心容器不依赖任何上层模块；Boot 只是把这套模块开箱即用</text>
+<text x="40" y="612" font-size="9" fill="#5F5E5A">Spring 6 仍保持这套分层；WebFlux 与 WebMVC 并列，不是替代关系</text>
+</svg>
