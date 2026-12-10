@@ -1,0 +1,77 @@
+<svg viewBox="0 0 680 450" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>@Bean 与 @Component 殊途同归：两条注册入口，同一套生命周期</title>
+<desc>@Component 靠扫描发现，@Bean 靠容器调用方法，两者都生成 BeanDefinition，经过实例化、属性填充、初始化后进入同一个单例池。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="450" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">@Bean 与 @Component 殊途同归：两条注册入口，同一套生命周期</text>
+
+<rect x="40" y="42" width="600" height="120" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 两条入口：都是往容器登记 BeanDefinition</text>
+<rect x="56" y="72" width="180" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="146" y="90" font-size="10" fill="#0C447C" text-anchor="middle">@Component 类</text>
+<path d="M236 86L248 86" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="248" y="72" width="160" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="328" y="90" font-size="10" fill="#0C447C" text-anchor="middle">ComponentScan</text>
+<path d="M408 86L420 86" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="420" y="72" width="200" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="520" y="90" font-size="10" fill="#0C447C" text-anchor="middle">BeanDefinition</text>
+<rect x="56" y="110" width="180" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="146" y="128" font-size="10" fill="#0C447C" text-anchor="middle">@Bean 方法</text>
+<path d="M236 124L248 124" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="248" y="110" width="160" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="328" y="128" font-size="10" fill="#0C447C" text-anchor="middle">容器调用方法</text>
+<path d="M408 124L420 124" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="420" y="110" width="200" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="520" y="128" font-size="10" fill="#0C447C" text-anchor="middle">BeanDefinition（同源）</text>
+<text x="56" y="152" font-size="9" fill="#5F5E5A">@Bean 走 factory-method 路径：对象由你的方法 new，容器接管方法调用之后的一切</text>
+
+<path d="M340 162L340 168" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+
+<rect x="40" y="170" width="600" height="120" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="190" font-size="11" font-weight="500" fill="#26215C">② 汇合后走完全相同的四阶段</text>
+<rect x="56" y="200" width="104" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="108" y="222" font-size="9" fill="#26215C" text-anchor="middle">BeanDefinition</text>
+<path d="M160 217L170 217" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="170" y="200" width="104" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="222" y="215" font-size="9" fill="#26215C" text-anchor="middle">实例化</text>
+<text x="222" y="228" font-size="8" fill="#5F5E5A" text-anchor="middle">调 @Bean 方法</text>
+<path d="M274 217L284 217" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="284" y="200" width="104" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="336" y="215" font-size="9" fill="#26215C" text-anchor="middle">属性填充</text>
+<text x="336" y="228" font-size="8" fill="#5F5E5A" text-anchor="middle">注入方法参数</text>
+<path d="M388 217L398 217" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="398" y="200" width="104" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="450" y="215" font-size="9" fill="#26215C" text-anchor="middle">初始化</text>
+<text x="450" y="228" font-size="8" fill="#5F5E5A" text-anchor="middle">initMethod</text>
+<path d="M502 217L512 217" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="512" y="200" width="104" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="564" y="215" font-size="9" fill="#26215C" text-anchor="middle">单例池</text>
+<text x="564" y="228" font-size="8" fill="#5F5E5A" text-anchor="middle">singletonObjects</text>
+<text x="56" y="252" font-size="9" fill="#26215C">所以「是否进入单例池」——是，返回的对象和 @Component 类走同一条路，默认 singleton</text>
+<text x="56" y="270" font-size="9" fill="#5F5E5A">「交给容器管理」指生命周期、依赖注入、缓存、销毁都归容器；但默认启动时就创建，不是用时才造</text>
+
+<path d="M340 290L340 296" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+
+<rect x="40" y="298" width="600" height="90" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="318" font-size="11" font-weight="500" fill="#04342C">③ 取用方式：按类型为主，也可以按名称</text>
+<rect x="56" y="328" width="260" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="186" y="347" font-size="10" fill="#04342C" text-anchor="middle">byType：@Autowired、getBean(Class)</text>
+<rect x="356" y="328" width="260" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="486" y="347" font-size="10" fill="#04342C" text-anchor="middle">byName：@Resource、getBean(名)</text>
+<text x="56" y="374" font-size="9" fill="#5F5E5A">bean 名默认 = 方法名 paymentClient；多候选仍需 @Primary / @Qualifier 收敛</text>
+
+<text x="40" y="414" font-size="11" font-weight="500" fill="#26215C">@Bean 能管理第三方类，是因为方法里能写任意构造逻辑；不是「只能拿到对象」，是「不能改源码加注解」</text>
+<text x="40" y="434" font-size="9" fill="#5F5E5A">自己的类用 @Component 更省事；需要复杂构造、多实例、返回接口、控制生命周期时用 @Bean</text>
+</svg>

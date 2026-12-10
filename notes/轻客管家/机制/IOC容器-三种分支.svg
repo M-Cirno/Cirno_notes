@@ -1,0 +1,73 @@
+<svg viewBox="0 0 680 550" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>常规、循环依赖AOP、循环依赖Async 三种路径下代理生成时机与最终入池对象</title>
+<desc>常规 bean 在阶段三生成代理；循环依赖 AOP 在阶段二提前生成代理，阶段三跳过重复并由 doCreateBean 末尾替换 exposedObject；循环依赖 Async 因无提前代理能力导致检查失败。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="550" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">代理在哪一步生成：看有没有人来提前取引用</text>
+
+<rect x="40" y="42" width="600" height="124" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 常规 bean（绝大多数）：阶段二放了工厂，但没人来取</text>
+<rect x="56" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="144" y="91" font-size="10" fill="#0C447C" text-anchor="middle">阶段二：工厂入三级缓存</text>
+<path d="M232 87L248 87" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="248" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="336" y="91" font-size="10" fill="#0C447C" text-anchor="middle">无人取 → 工厂未触发</text>
+<path d="M424 87L440 87" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="440" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="528" y="91" font-size="10" fill="#0C447C" text-anchor="middle">阶段三：BPP 后置生成代理</text>
+<text x="56" y="120" font-size="9" fill="#0C447C">earlySingletonReference 为 null，doCreateBean 末尾不替换；最终入池的就是阶段三生成的代理</text>
+<text x="56" y="138" font-size="9" fill="#5F5E5A">这是最常见路径：没有循环依赖，阶段二只是「准备了一下」，真正干活在阶段三</text>
+
+<rect x="40" y="174" width="600" height="156" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="194" font-size="11" font-weight="500" fill="#04342C">② 循环依赖 + AOP：代理在阶段二生成，阶段三只做「不重复」和「认领」</text>
+<rect x="56" y="204" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="144" y="223" font-size="10" fill="#04342C" text-anchor="middle">阶段二：B 来取 A</text>
+<path d="M232 219L248 219" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="248" y="204" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="336" y="223" font-size="10" fill="#04342C" text-anchor="middle">getEarlyBeanReference 产代理 P</text>
+<path d="M424 219L440 219" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="440" y="204" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="528" y="223" font-size="10" fill="#04342C" text-anchor="middle">B 拿到 P（已是代理）</text>
+<rect x="56" y="244" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="144" y="263" font-size="10" fill="#04342C" text-anchor="middle">阶段三：后置收到原对象</text>
+<path d="M232 259L248 259" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="248" y="244" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="336" y="263" font-size="10" fill="#04342C" text-anchor="middle">查 earlyProxyReferences → 跳过</text>
+<path d="M424 259L440 259" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="440" y="244" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="528" y="263" font-size="10" fill="#04342C" text-anchor="middle">exposedObject 仍是原对象</text>
+<text x="56" y="292" font-size="9" fill="#04342C">doCreateBean 末尾：exposedObject == bean → exposedObject = earlySingletonReference（代理 P）</text>
+<text x="56" y="310" font-size="9" fill="#5F5E5A">入池的是 P，B 手里也是 P——同一个对象，没有「再生成一个代理塞给 B」</text>
+
+<rect x="40" y="338" width="600" height="124" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="358" font-size="11" font-weight="500" fill="#501313">③ 循环依赖 + @Async：阶段二没有提前代理能力</text>
+<rect x="56" y="368" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="144" y="387" font-size="10" fill="#501313" text-anchor="middle">阶段二：AsyncBPP 不参与</text>
+<path d="M232 383L248 383" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+<rect x="248" y="368" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="336" y="387" font-size="10" fill="#501313" text-anchor="middle">B 拿到裸对象</text>
+<path d="M424 383L440 383" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+<rect x="440" y="368" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="528" y="387" font-size="10" fill="#501313" text-anchor="middle">阶段三：才包异步代理</text>
+<text x="56" y="416" font-size="9" fill="#501313">doCreateBean 末尾：exposedObject（代理）≠ bean，且 B 依赖 A → 一致性检查抛异常</text>
+<text x="56" y="434" font-size="9" fill="#5F5E5A">B 手里的裸对象永远变不成代理——字段是反射写进去的，Spring 不会再改 B 的字段</text>
+
+<text x="40" y="490" font-size="11" font-weight="500" fill="#26215C">你的理解对：不是造新代理给 B，而是把 B 手里那个「已是代理」的早期引用认定为最终 bean</text>
+<text x="40" y="512" font-size="9" fill="#5F5E5A">精确说法：早期引用在 AOP 场景本身就是代理；阶段三/四只是让它成为容器最终的那一个</text>
+<text x="40" y="532" font-size="9" fill="#5F5E5A">阶段三对 A 只做两件事：查「提前代理过没」→ 不重复；末尾替换 exposedObject → 同一引用</text>
+</svg>

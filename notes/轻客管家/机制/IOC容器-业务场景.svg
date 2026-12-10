@@ -1,0 +1,65 @@
+<svg viewBox="0 0 680 500" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>订单服务经过 BPP 前置、初始化、BPP 后置三个环节的时序与产物</title>
+<desc>同一个 OrderService：前置阶段预热路由表并校验配置，初始化阶段让第三方支付客户端建立连接，后置阶段生成事务与日志代理；调用时代理先执行增强再进原对象方法。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="500" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">订单服务的三个环节：准备内部状态 → 接入外部资源 → 套上横切能力</text>
+
+<rect x="40" y="42" width="600" height="104" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#26215C">① BPP 前置：@PostConstruct 准备内部状态</text>
+<rect x="56" y="70" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="146" y="90" font-size="10" fill="#26215C" text-anchor="middle">预热支付方式路由表</text>
+<rect x="248" y="70" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="338" y="90" font-size="10" fill="#26215C" text-anchor="middle">校验 pay.secret 非空</text>
+<rect x="440" y="70" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="530" y="90" font-size="10" fill="#26215C" text-anchor="middle">产物：可用的原对象</text>
+<text x="56" y="120" font-size="9" fill="#26215C">需求：下单前本地路由表必须有数据、配置必须正确，否则第一次请求才炸就晚了</text>
+<text x="56" y="134" font-size="9" fill="#5F5E5A">时机：依赖已注入、代理未生成；此时调用本类 @Transactional 方法不生效</text>
+
+<path d="M340 146L340 152" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+
+<rect x="40" y="154" width="600" height="104" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="174" font-size="11" font-weight="500" fill="#04342C">② 初始化：initMethod 接入外部资源</text>
+<rect x="56" y="182" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="146" y="202" font-size="10" fill="#04342C" text-anchor="middle">PaymentClient 建连</text>
+<rect x="248" y="182" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="338" y="202" font-size="10" fill="#04342C" text-anchor="middle">注册支付回调</text>
+<rect x="440" y="182" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="530" y="202" font-size="10" fill="#04342C" text-anchor="middle">产物：外部依赖就绪</text>
+<text x="56" y="232" font-size="9" fill="#04342C">需求：第三方 SDK 客户端不能改源码，用 @Bean(initMethod = "connect") 把生命周期交给容器</text>
+<text x="56" y="246" font-size="9" fill="#5F5E5A">时机：@PostConstruct 之后；失败则整个容器启动失败，而不是等到第一次下单</text>
+
+<path d="M340 258L340 264" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+
+<rect x="40" y="266" width="600" height="104" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="286" font-size="11" font-weight="500" fill="#412402">③ BPP 后置：生成事务与日志代理</text>
+<rect x="56" y="294" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="146" y="314" font-size="10" fill="#412402" text-anchor="middle">@Transactional 事务</text>
+<rect x="248" y="294" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="338" y="314" font-size="10" fill="#412402" text-anchor="middle">@OperateLog 操作日志</text>
+<rect x="440" y="294" width="180" height="32" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="530" y="314" font-size="10" fill="#412402" text-anchor="middle">产物：代理对象入池</text>
+<text x="56" y="344" font-size="9" fill="#412402">需求：不改业务方法，就让它具备事务和审计；业务类自己完全不知道代理存在</text>
+<text x="56" y="358" font-size="9" fill="#5F5E5A">时机：最后一步；BPP 可返回另一个对象替换原对象，容器交付的是代理</text>
+
+<path d="M340 370L340 376" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arA)"/>
+
+<rect x="40" y="378" width="600" height="72" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="398" font-size="11" font-weight="500" fill="#0C447C">运行时调用 createOrder()：代理先记日志、开事务 → 再进原对象方法 → 提交/回滚</text>
+<text x="56" y="420" font-size="9" fill="#0C447C">排查口诀：启动时 NPE 找前置；第三方没连上找初始化；事务/日志不生效找后置代理</text>
+<text x="56" y="438" font-size="9" fill="#5F5E5A">@PostConstruct 里的自调用绕过代理——这是三个环节最容易踩的时机坑</text>
+
+<text x="40" y="478" font-size="11" font-weight="500" fill="#26215C">三个环节解决三类需求：内部状态、外部资源、横切能力；各自有各自的注解入口</text>
+</svg>

@@ -1,0 +1,88 @@
+<svg viewBox="0 0 680 610" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>实例化阶段 createBeanInstance 内部：创建路径、构造器推断、实例化策略与产出</title>
+<desc>先按 Supplier、工厂方法、构造器三条路径决定创建方式，再推断构造器并解析参数，再由反射或 CGLIB 真正创建实例，最后包装成 BeanWrapper。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="610" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">阶段① 实例化：createBeanInstance 内部究竟做了什么</text>
+
+<rect x="40" y="42" width="600" height="118" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 按配方选创建路径：Supplier → 工厂方法 → 构造器</text>
+<rect x="56" y="72" width="130" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="121" y="91" font-size="10" fill="#0C447C" text-anchor="middle">BeanDefinition</text>
+<path d="M186 87L194 87" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar1)"/>
+<rect x="198" y="72" width="130" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="263" y="91" font-size="10" fill="#0C447C" text-anchor="middle">Supplier ?</text>
+<path d="M328 87L336 87" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar1)"/>
+<rect x="340" y="72" width="130" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="405" y="91" font-size="10" fill="#0C447C" text-anchor="middle">工厂方法 ?</text>
+<path d="M470 87L478 87" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar1)"/>
+<rect x="482" y="72" width="130" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="547" y="91" font-size="10" fill="#0C447C" text-anchor="middle">构造器路径</text>
+<text x="56" y="120" font-size="9" fill="#0C447C">有 Supplier 就调它拿对象，有 factory-method 就调工厂方法，两者都没有才走构造器推断</text>
+<text x="56" y="140" font-size="9" fill="#5F5E5A">@Bean 注册的对象走 Supplier / 工厂分支，不经过构造器推断</text>
+
+<path d="M340 160L340 168" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arG)"/>
+
+<rect x="40" y="170" width="600" height="140" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="190" font-size="11" font-weight="500" fill="#26215C">② 构造器推断：选哪一个、参数从哪来</text>
+<rect x="56" y="200" width="104" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="108" y="219" font-size="10" fill="#26215C" text-anchor="middle">BPP 找候选</text>
+<path d="M160 215L166 215" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect x="170" y="200" width="104" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="222" y="219" font-size="10" fill="#26215C" text-anchor="middle">选择规则</text>
+<path d="M274 215L280 215" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect x="284" y="200" width="104" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="336" y="219" font-size="10" fill="#26215C" text-anchor="middle">定构造器</text>
+<path d="M388 215L394 215" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect x="398" y="200" width="104" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="450" y="219" font-size="10" fill="#26215C" text-anchor="middle">参数解析</text>
+<path d="M502 215L508 215" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar2)"/>
+<rect x="512" y="200" width="104" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="564" y="219" font-size="10" fill="#26215C" text-anchor="middle">递归 getBean</text>
+<text x="56" y="248" font-size="9" fill="#26215C">AutowiredAnnotationBPP.determineCandidateConstructors 找 @Autowired —— BPP 在实例化阶段第一次介入</text>
+<text x="56" y="266" font-size="9" fill="#5F5E5A">规则：@Autowired(required=true) 优先 → 单构造器直接用 → 多构造器找无参，否则报错</text>
+<text x="56" y="284" font-size="9" fill="#5F5E5A">参数按类型/名称解析并递归 getBean：构造器注入发生在这里，构造器循环依赖因此无解</text>
+
+<path d="M340 310L340 318" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arG)"/>
+
+<rect x="40" y="320" width="600" height="110" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="340" font-size="11" font-weight="500" fill="#04342C">③ 真正创建：两种实例化策略</text>
+<rect x="56" y="350" width="250" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="181" y="369" font-size="10" fill="#04342C" text-anchor="middle">SimpleInstantiationStrategy 反射</text>
+<rect x="356" y="350" width="250" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="481" y="369" font-size="10" fill="#04342C" text-anchor="middle">CGLIB 生成子类</text>
+<text x="56" y="396" font-size="9" fill="#04342C">makeAccessible + ctor.newInstance，普通 bean 全走这条路</text>
+<text x="56" y="414" font-size="9" fill="#5F5E5A">@Configuration(proxyBeanMethods=true) 走子类，保证 @Bean 互调拿到同一单例</text>
+
+<path d="M340 430L340 438" fill="none" stroke="#5F5E5A" stroke-width="1.5" marker-end="url(#arG)"/>
+
+<rect x="40" y="440" width="600" height="90" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="460" font-size="11" font-weight="500" fill="#412402">④ 产出：BeanWrapper 包住裸对象</text>
+<rect x="56" y="470" width="170" height="28" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="141" y="489" font-size="10" fill="#412402" text-anchor="middle">裸对象</text>
+<path d="M226 484L250 484" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#ar4)"/>
+<rect x="254" y="470" width="170" height="28" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="339" y="489" font-size="10" fill="#412402" text-anchor="middle">BeanWrapper</text>
+<path d="M424 484L448 484" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#ar4)"/>
+<rect x="452" y="470" width="154" height="28" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="529" y="489" font-size="10" fill="#412402" text-anchor="middle">字段默认值</text>
+<text x="56" y="518" font-size="9" fill="#5F5E5A">只是壳：属性未填、Aware 未回调、初始化未跑、代理未生成</text>
+
+<text x="40" y="552" font-size="11" font-weight="500" fill="#26215C">实例化只回答「对象怎么造出来」；构造器参数解析在这一步递归 getBean，构造器循环依赖因此无解</text>
+<text x="40" y="574" font-size="9" fill="#5F5E5A">lazy-init 的 bean 不在启动时实例化，推迟到首次 getBean；单例默认在 refresh 阶段预实例化</text>
+</svg>

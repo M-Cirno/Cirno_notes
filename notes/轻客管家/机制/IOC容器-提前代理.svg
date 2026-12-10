@@ -1,0 +1,77 @@
+<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>避免早期引用不是最终代理：第二阶段提前生成，第三阶段避免重复，第四阶段只检查</title>
+<desc>二级阶段三级缓存放的是能提前产出代理的工厂，getEarlyBeanReference 让 AbstractAutoProxyCreator 提前生成 AOP 代理；第三阶段 postProcessAfterInitialization 靠 earlyProxyReferences 避免重复代理；第四阶段只做一致性检查兜底。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="560" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">「避免不一致」靠第二、三阶段提前布局，第四阶段只负责兜底检查</text>
+
+<rect x="40" y="42" width="600" height="106" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#26215C">① 第二阶段：三级缓存放的不是裸对象，而是「能产代理的工厂」</text>
+<rect x="56" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="144" y="91" font-size="10" fill="#26215C" text-anchor="middle">A 实例化完成</text>
+<path d="M232 87L248 87" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="248" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="336" y="91" font-size="10" fill="#26215C" text-anchor="middle">addSingletonFactory</text>
+<path d="M424 87L440 87" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="440" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="528" y="91" font-size="10" fill="#26215C" text-anchor="middle">工厂内含 getEarlyBeanReference</text>
+<text x="56" y="120" font-size="9" fill="#26215C">B 来取 A 时调工厂的 getObject() → 实际执行 getEarlyBeanReference，而不是直接拿裸对象</text>
+<text x="56" y="136" font-size="9" fill="#5F5E5A">这一步是「提前」的入口：在 A 还没走完初始化时，就给了扩展点一个产代理的机会</text>
+
+<path d="M340 148L340 154" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+
+<rect x="40" y="156" width="600" height="118" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="176" font-size="11" font-weight="500" fill="#04342C">② 第二阶段：getEarlyBeanReference 提前生成 AOP 代理</text>
+<rect x="56" y="186" width="180" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="146" y="205" font-size="10" fill="#04342C" text-anchor="middle">遍历 SmartInstantiationAwareBPP</text>
+<path d="M236 201L248 201" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="248" y="186" width="180" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="338" y="205" font-size="10" fill="#04342C" text-anchor="middle">AbstractAutoProxyCreator</text>
+<path d="M428 201L440 201" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="440" y="186" width="180" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="530" y="205" font-size="10" fill="#04342C" text-anchor="middle">wrapIfNecessary 生成代理</text>
+<text x="56" y="234" font-size="9" fill="#04342C">同时把 A 记入 earlyProxyReferences，告诉后面的后置处理器「这个 bean 已经提前代理过了」</text>
+<text x="56" y="250" font-size="9" fill="#5F5E5A">所以 B 在循环依赖里拿到的就是代理，不是裸对象——事务注解从这一刻就生效</text>
+<text x="56" y="264" font-size="9" fill="#5F5E5A">这一步只有实现了 SmartInstantiationAwareBPP 的处理器才参与</text>
+
+<path d="M340 274L340 280" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+
+<rect x="40" y="282" width="600" height="106" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="302" font-size="11" font-weight="500" fill="#412402">③ 第三阶段收尾：把 exposedObject 替换成早期引用，避免重复代理</text>
+<rect x="56" y="312" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="144" y="331" font-size="10" fill="#412402" text-anchor="middle">BPP 后置处理完成</text>
+<path d="M232 327L248 327" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arA)"/>
+<rect x="248" y="312" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="336" y="331" font-size="10" fill="#412402" text-anchor="middle">查 earlyProxyReferences</text>
+<path d="M424 327L440 327" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arA)"/>
+<rect x="440" y="312" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="528" y="331" font-size="10" fill="#412402" text-anchor="middle">已代理 → 不再重复包装</text>
+<text x="56" y="360" font-size="9" fill="#412402">doCreateBean 末尾还有一步：若 exposedObject 仍是原对象，就用早期引用替换它</text>
+<text x="56" y="376" font-size="9" fill="#5F5E5A">于是最终入池的就是 B 手上那个代理——同一个对象，第四阶段检查自然通过</text>
+
+<path d="M340 388L340 394" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arP)"/>
+
+<rect x="40" y="396" width="600" height="94" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="416" font-size="11" font-weight="500" fill="#501313">④ 反例：@Async 为什么不参与「提前」</text>
+<text x="56" y="438" font-size="9" fill="#501313">AsyncAnnotationBeanPostProcessor 只实现普通 BeanPostProcessor，没有 getEarlyBeanReference</text>
+<text x="56" y="454" font-size="9" fill="#501313">所以早期引用是裸对象、最终却被它包装成异步代理 → 第四阶段一致性检查失败 → 启动报错</text>
+<text x="56" y="474" font-size="9" fill="#5F5E5A">结论：「提前生成代理」不是所有 BPP 都有的能力，是 AOP 那一个特殊实现才有的</text>
+
+<text x="40" y="518" font-size="11" font-weight="500" fill="#26215C">阶段归属：② 提前产代理在第二阶段，③ 避免重复代理在第三阶段，第四阶段只做一致性检查</text>
+<text x="40" y="540" font-size="9" fill="#5F5E5A">一句话：早期引用能不能当最终对象用，取决于产它的那个 BPP 有没有「提前代理」能力</text>
+</svg>

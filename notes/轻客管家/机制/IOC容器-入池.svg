@@ -1,0 +1,72 @@
+<svg viewBox="0 0 680 540" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>进入单例池：登记成品、清理临时缓存、登记销毁回调、后续 getBean 复用</title>
+<desc>addSingleton 在加锁状态下把成品放进 singletonObjects，清空二级和三级缓存，记录注册顺序并登记销毁回调；后续 getBean 命中一级缓存直接返回同一引用。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="540" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">阶段四：完全就绪才入池，入池后所有取用都命中同一引用</text>
+
+<rect x="40" y="42" width="600" height="128" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#04342C">① addSingleton：一个加锁的原子动作，做五件事</text>
+<rect x="56" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="144" y="91" font-size="10" fill="#04342C" text-anchor="middle">成品放入 singletonObjects</text>
+<rect x="244" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="332" y="91" font-size="10" fill="#04342C" text-anchor="middle">清 earlySingletonObjects</text>
+<rect x="432" y="72" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="520" y="91" font-size="10" fill="#04342C" text-anchor="middle">清 singletonFactories</text>
+<rect x="56" y="112" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="144" y="131" font-size="10" fill="#04342C" text-anchor="middle">registeredSingletons 记名</text>
+<rect x="244" y="112" width="364" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="426" y="131" font-size="10" fill="#04342C" text-anchor="middle">登记销毁回调 → DisposableBeanAdapter（@PreDestroy / destroyMethod）</text>
+<text x="56" y="158" font-size="9" fill="#5F5E5A">整个过程 synchronized(singletonObjects)：并发下同一 bean 不会被创建两次</text>
+
+<path d="M340 170L340 176" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+
+<rect x="40" y="178" width="600" height="104" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="198" font-size="11" font-weight="500" fill="#26215C">② 后续取用：doGetBean 先查缓存，命中即返回</text>
+<rect x="56" y="206" width="150" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="131" y="225" font-size="10" fill="#26215C" text-anchor="middle">getBean(name)</text>
+<path d="M206 221L220 221" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="220" y="206" width="170" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="305" y="225" font-size="10" fill="#26215C" text-anchor="middle">查 singletonObjects</text>
+<path d="M390 221L404 221" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<rect x="404" y="206" width="204" height="30" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="506" y="225" font-size="10" fill="#26215C" text-anchor="middle">命中 → 直接返回同一引用</text>
+<text x="56" y="254" font-size="9" fill="#26215C">未命中且不在创建中 → 走完整四阶段创建；创建中 → 查二、三级缓存拿早期引用</text>
+<text x="56" y="270" font-size="9" fill="#5F5E5A">这就是「单例只造一次」的实现：一级缓存命中率高，后面三个阶段都不再走</text>
+
+<path d="M340 282L340 288" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arA)"/>
+
+<rect x="40" y="290" width="600" height="130" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="310" font-size="11" font-weight="500" fill="#412402">③ 边界：不是所有对象都进池</text>
+<rect x="56" y="318" width="180" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="146" y="337" font-size="10" fill="#412402" text-anchor="middle">prototype 不进池</text>
+<rect x="248" y="318" width="180" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="338" y="337" font-size="10" fill="#412402" text-anchor="middle">@Lazy 推迟到首次取</text>
+<rect x="440" y="318" width="180" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="530" y="337" font-size="10" fill="#412402" text-anchor="middle">request/session 作用域</text>
+<text x="146" y="364" font-size="9" fill="#5F5E5A" text-anchor="middle">每次 getBean 新建</text>
+<text x="338" y="364" font-size="9" fill="#5F5E5A" text-anchor="middle">不在 refresh 预实例化</text>
+<text x="530" y="364" font-size="9" fill="#5F5E5A" text-anchor="middle">按请求隔离，不进全局池</text>
+<text x="56" y="388" font-size="9" fill="#412402">只有 singleton 享有「一次创建、全程复用、容器管销毁」；prototype 创建后容器不再跟踪</text>
+<text x="56" y="406" font-size="9" fill="#5F5E5A">销毁顺序与注册顺序相反：registeredSingletons 倒序 destroySingletons，保证依赖先被销毁的后清理</text>
+
+<rect x="40" y="432" width="600" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="452" font-size="11" font-weight="500" fill="#0C447C">④ 和手写对比：手写单例要自己处理并发、缓存、销毁顺序</text>
+<text x="56" y="474" font-size="9" fill="#0C447C">Spring 把它们收进 DefaultSingletonBeanRegistry：三张缓存 + 锁 + 注册顺序表 + 销毁适配器</text>
+<text x="56" y="492" font-size="9" fill="#5F5E5A">四阶段到此闭环：配方 → 裸对象 → 依赖就位 → 可交付 → 入池复用；容器关闭时按逆序销毁</text>
+</svg>

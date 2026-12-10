@@ -1,0 +1,58 @@
+<svg viewBox="0 0 680 470" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>广义初始化阶段包含四步，@PostConstruct 在 BPP 前置，InitializingBean 在狭义初始化方法</title>
+<desc>initializeBean 整体是广义初始化阶段，含 Aware 回调、BPP 前置、初始化方法、BPP 后置四步；@PostConstruct 由 BPP 前置调用，InitializingBean 和 initMethod 属于第三步狭义初始化方法。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="470" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">别绕：广义「初始化阶段」四步走，@PostConstruct 在第②步，InitializingBean 在第③步</text>
+
+<rect x="40" y="42" width="600" height="250" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="64" font-size="11" font-weight="500" fill="#26215C">initializeBean() —— 广义的「初始化阶段」＝第三阶段的全部</text>
+
+<rect x="56" y="80" width="136" height="136" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="124" y="100" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">① Aware 回调</text>
+<text x="124" y="122" font-size="9" fill="#5F5E5A" text-anchor="middle">BeanNameAware</text>
+<text x="124" y="138" font-size="9" fill="#5F5E5A" text-anchor="middle">BeanFactoryAware</text>
+<text x="124" y="154" font-size="9" fill="#5F5E5A" text-anchor="middle">ApplicationContextAware</text>
+<text x="124" y="178" font-size="9" fill="#534AB7" text-anchor="middle">回灌容器信息</text>
+
+<rect x="204" y="80" width="136" height="136" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="272" y="100" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">② BPP 前置</text>
+<text x="272" y="122" font-size="9" fill="#5F5E5A" text-anchor="middle">postProcess</text>
+<text x="272" y="138" font-size="9" fill="#5F5E5A" text-anchor="middle">BeforeInitialization</text>
+<text x="272" y="158" font-size="9" fill="#534AB7" text-anchor="middle">@PostConstruct ← 这里</text>
+<text x="272" y="178" font-size="9" fill="#5F5E5A" text-anchor="middle">CommonAnnotationBPP 调</text>
+
+<rect x="352" y="80" width="136" height="136" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="420" y="100" font-size="10" font-weight="500" fill="#04342C" text-anchor="middle">③ 初始化方法</text>
+<text x="420" y="122" font-size="9" fill="#5F5E5A" text-anchor="middle">InitializingBean</text>
+<text x="420" y="138" font-size="9" fill="#5F5E5A" text-anchor="middle">afterPropertiesSet()</text>
+<text x="420" y="158" font-size="9" fill="#5F5E5A" text-anchor="middle">initMethod</text>
+<text x="420" y="178" font-size="9" fill="#0F6E56" text-anchor="middle">狭义「初始化」＝仅此步</text>
+
+<rect x="500" y="80" width="136" height="136" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="568" y="100" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">④ BPP 后置</text>
+<text x="568" y="122" font-size="9" fill="#5F5E5A" text-anchor="middle">postProcess</text>
+<text x="568" y="138" font-size="9" fill="#5F5E5A" text-anchor="middle">AfterInitialization</text>
+<text x="568" y="158" font-size="9" fill="#534AB7" text-anchor="middle">AOP 代理生成</text>
+<text x="568" y="178" font-size="9" fill="#5F5E5A" text-anchor="middle">@Transactional 生效</text>
+
+<text x="56" y="242" font-size="9" fill="#26215C">③ 才是狭义的「初始化方法」；①②④ 是扩展点，但它们全都发生在广义的初始化阶段里</text>
+<text x="56" y="264" font-size="9" fill="#5F5E5A">所以「BPP 前置算不算初始化」——算广义阶段的第②步，但不是狭义的初始化方法</text>
+
+<rect x="40" y="304" width="600" height="98" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="324" font-size="11" font-weight="500" fill="#0C447C">你写的注解分别落在哪一步（这才是要记的）</text>
+<rect x="56" y="334" width="280" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="196" y="353" font-size="9" fill="#0C447C" text-anchor="middle">@PostConstruct → 第②步，BPP 前置</text>
+<rect x="356" y="334" width="260" height="30" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="486" y="353" font-size="9" fill="#0C447C" text-anchor="middle">afterPropertiesSet / initMethod → 第③步</text>
+<text x="56" y="382" font-size="9" fill="#5F5E5A">执行顺序固定：Aware → @PostConstruct → afterPropertiesSet → initMethod → AOP 代理</text>
+
+<text x="40" y="430" font-size="11" font-weight="500" fill="#26215C">一句话：两个都叫「初始化」，但 @PostConstruct 是前置扩展点里调的，InitializingBean 是狭义初始化方法本身</text>
+<text x="40" y="452" font-size="9" fill="#5F5E5A">我前面把「阶段」和「方法」混用了，才让你觉得 @PostConstruct 既在前置又在初始化——其实就是两个层级</text>
+</svg>

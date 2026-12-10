@@ -1,11 +1,12 @@
 ﻿#requires -Version 5.1
 <#
-  启动 notes 本地开发服务器
+  启动 / 重启 notes 本地开发服务器
   用法：
     .\start-notes-dev.ps1
     .\start-notes-dev.ps1 -Open
   说明：
-    - 已经在运行时不会重复启动，直接打印地址后退出；
+    - 幂等重启：无论当前是否在运行，都先停止再启动；重复执行的结果始终是一个新启动的 dev server；
+    - 停止逻辑复用 stop-notes-dev.ps1，不在本脚本复制停止代码，避免两份逻辑漂移；
     - 端口从 notes/package.json 的 dev 脚本读取（当前为 5175），并自动拼出访问地址；
     - 后台启动 cmd -> pnpm -> vitepress，不占用当前终端，也不继承输出；
     - PID 写入 logs/dev.pid，日志写入 logs/dev.log / logs/dev.err.log；
@@ -29,6 +30,8 @@ $logsDir = Join-Path $PSScriptRoot 'logs'
 $pidFile = Join-Path $logsDir 'dev.pid'
 $outLog  = Join-Path $logsDir 'dev.log'
 $errLog  = Join-Path $logsDir 'dev.err.log'
+$stopScript = Join-Path $PSScriptRoot 'stop-notes-dev.ps1'
+$legacyPidFile = Join-Path $PSScriptRoot '.dev-server.pid'
 $basePath = '/Cirno_notes/'
 
 function Get-DevPort {
@@ -80,19 +83,6 @@ function Test-Port([int]$portNumber) {
   return $false
 }
 
-function Get-ProcessCommandLine([int]$processId) {
-  $process = Get-CimInstance Win32_Process -Filter "ProcessId=$processId" -ErrorAction SilentlyContinue
-  if ($null -eq $process) { return $null }
-  return [string]$process.CommandLine
-}
-
-function Read-Pid([string]$path) {
-  if (-not (Test-Path -LiteralPath $path)) { return $null }
-  $raw = (Get-Content -LiteralPath $path -ErrorAction SilentlyContinue | Select-Object -First 1)
-  if ($raw -match '^\d+$') { return [int]$raw }
-  return $null
-}
-
 function Show-Logs {
   foreach ($file in @($outLog, $errLog)) {
     if (Test-Path -LiteralPath $file) {
@@ -119,84 +109,23 @@ if (-not (Test-Path -LiteralPath $logsDir)) {
   New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
 }
 
-# ---------- 迁移/清理旧位置的 PID 和日志 ----------
-$legacyPidFile = Join-Path $PSScriptRoot '.dev-server.pid'
-$legacyOutLog  = Join-Path $PSScriptRoot '.dev-server.log'
-$legacyErrLog  = Join-Path $PSScriptRoot '.dev-server.err.log'
-if (Test-Path -LiteralPath $legacyPidFile) {
-  $legacyPid = Read-Pid $legacyPidFile
-  $legacyAlive = $false
-  if ($null -ne $legacyPid) {
-    $legacyAlive = $null -ne (Get-Process -Id $legacyPid -ErrorAction SilentlyContinue)
+# ---------- 幂等重启：先停后起 ----------
+# 只要 PID 文件（含旧位置）或端口存在，就调用 stop 脚本做完整清理。
+# 停止逻辑只在 stop-notes-dev.ps1 里维护一份，本脚本不复制。
+$needsStop = (Test-Path -LiteralPath $pidFile) -or
+             (Test-Path -LiteralPath $legacyPidFile) -or
+             (Test-Port $port)
+
+if ($needsStop) {
+  Info "先停止现有开发服务器（如果有）..."
+  & powershell.exe -NoProfile -ExecutionPolicy Bypass -File $stopScript
+  $stopExit = $LASTEXITCODE
+  if ($stopExit -ne 0) {
+    Die "停止现有服务失败（退出码 $stopExit）。`n端口 $port 可能被其他程序占用，请手动确认：`n  Get-NetTCPConnection -LocalPort $port -State Listen"
   }
-  if ($legacyAlive -and -not (Test-Path -LiteralPath $pidFile)) {
-    Set-Content -LiteralPath $pidFile -Value $legacyPid -Encoding ASCII
-    if ((Test-Path -LiteralPath $legacyOutLog) -and -not (Test-Path -LiteralPath $outLog)) {
-      Move-Item -LiteralPath $legacyOutLog -Destination $outLog -Force
-    }
-    if ((Test-Path -LiteralPath $legacyErrLog) -and -not (Test-Path -LiteralPath $errLog)) {
-      Move-Item -LiteralPath $legacyErrLog -Destination $errLog -Force
-    }
-  }
+  # stop 脚本正常情况下已删除 PID 文件；这里兜底清理，防止残留导致误判
+  Remove-Item -LiteralPath $pidFile -Force -ErrorAction SilentlyContinue
   Remove-Item -LiteralPath $legacyPidFile -Force -ErrorAction SilentlyContinue
-  Remove-Item -LiteralPath $legacyOutLog -Force -ErrorAction SilentlyContinue
-  Remove-Item -LiteralPath $legacyErrLog -Force -ErrorAction SilentlyContinue
-}
-
-# ---------- 已经在运行？ ----------
-$existingPid = Read-Pid $pidFile
-if ($null -ne $existingPid) {
-  $process = Get-Process -Id $existingPid -ErrorAction SilentlyContinue
-  if ($null -ne $process) {
-    $commandLine = Get-ProcessCommandLine $existingPid
-    if ($commandLine -match 'notes:dev|vitepress|pnpm') {
-      if (Test-Port $port) {
-        Info "开发服务器已经在运行（PID $existingPid）。"
-        Info "日志：$outLog"
-        Info "访问地址：$url"
-        if ($Open) { Start-Process $url }
-        exit 0
-      }
-
-      Warn "PID $existingPid 的进程还在，但端口 $port 尚未就绪，等待它启动..."
-      $ready = $false
-      $deadline = (Get-Date).AddSeconds(60)
-      while ((Get-Date) -lt $deadline) {
-        if (Test-Port $port) { $ready = $true; break }
-        if ($process.HasExited) { break }
-        Start-Sleep -Milliseconds 500
-      }
-
-      if ($ready) {
-        Info "开发服务器已经在运行（PID $existingPid）。"
-        Info "日志：$outLog"
-        Info "访问地址：$url"
-        if ($Open) { Start-Process $url }
-        exit 0
-      }
-
-      Show-Logs
-      if ($process.HasExited) {
-        Remove-Item -LiteralPath $pidFile -Force -ErrorAction SilentlyContinue
-      }
-      Die "已有 dev server 进程（PID $existingPid）但 60 秒内端口 $port 仍未就绪。`n请先运行 .\stop-notes-dev.ps1，或查看上面的日志排查后再重试。"
-    }
-
-    Warn "PID 文件里的进程不是 dev server（PID 可能被复用），将忽略它并重新启动。"
-    Remove-Item -LiteralPath $pidFile -Force -ErrorAction SilentlyContinue
-  }
-  else {
-    Warn "PID 文件已过期（进程不存在），清理后重新启动。"
-    Remove-Item -LiteralPath $pidFile -Force -ErrorAction SilentlyContinue
-  }
-}
-
-# 端口已被占用但没有有效的 PID 文件
-if (Test-Port $port) {
-  Warn "端口 $port 已经在监听，可能是你手动启动的 dev server。"
-  Warn "访问地址：$url"
-  Warn "本脚本没有对应的 PID 文件，无法自动停止；如需停止请手动结束占用该端口的进程。"
-  exit 0
 }
 
 # ---------- 启动 ----------
