@@ -1,0 +1,92 @@
+<svg viewBox="0 0 680 700" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>五种通知加 Spring 事务 Around 的完整执行链（事务后半与观察层分离）</title>
+<desc>目标方法之后先经过事务 Around 后半（正常 commit、异常 rollback 两个独立分支），再各自指向独立的 AfterReturning 与 AfterThrowing 观察框，最后汇合到 After 清理与最外层锁释放。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="700" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">五种通知 + Spring 事务 Around：链上两个 Around，一外一内各管一件事</text>
+
+<rect x="40" y="42" width="600" height="62" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#412402">① 你的 @Around 前半 · tryLock —— 最外层</text>
+<rect x="56" y="70" width="568" height="24" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="340" y="87" font-size="10" fill="#412402" text-anchor="middle">分布式锁：同一用户并发下单加锁；proceed() 推进整条内层链</text>
+
+<path d="M340 104L340 110" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arA)"/>
+
+<rect x="40" y="112" width="600" height="50" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="132" font-size="11" font-weight="500" fill="#0C447C">② @Before · 权限校验</text>
+<text x="56" y="150" font-size="9" fill="#0C447C">执行前看入参，失败抛异常——后面的事务和业务都不执行</text>
+
+<path d="M340 162L340 168" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+
+<rect x="40" y="170" width="600" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="190" font-size="11" font-weight="500" fill="#04342C">③ Spring TransactionInterceptor 前半 · 开启事务（显式 Around，内层）</text>
+<rect x="56" y="198" width="568" height="24" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="215" font-size="10" fill="#04342C" text-anchor="middle">事务 @Around：开启事务 → proceed() 推进到目标方法</text>
+
+<path d="M340 234L340 240" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+
+<rect x="40" y="242" width="600" height="48" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="262" font-size="11" font-weight="500" fill="#26215C">④ 目标方法 createOrder()：校验库存 → 扣款 → 生成订单</text>
+<text x="56" y="280" font-size="9" fill="#5F5E5A">异常从这里诞生，或正常返回订单号</text>
+
+<path d="M200 290L200 302" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<text x="170" y="299" font-size="8" fill="#04342C">正常</text>
+<path d="M480 290L480 302" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+<text x="492" y="299" font-size="8" fill="#501313">异常</text>
+
+<rect x="40" y="304" width="600" height="70" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="324" font-size="11" font-weight="500" fill="#04342C">⑤ 事务 @Around 后半（与 ③ 配对，只管事务收尾）</text>
+<rect x="56" y="332" width="272" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="192" y="352" font-size="10" fill="#04342C" text-anchor="middle">正常 → commit 提交事务</text>
+<rect x="344" y="332" width="272" height="30" rx="6" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="480" y="352" font-size="10" fill="#501313" text-anchor="middle">异常 → rollback 回滚，然后重抛</text>
+
+<path d="M192 374L192 396" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<path d="M480 374L480 396" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+
+<rect x="40" y="398" width="600" height="78" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="418" font-size="11" font-weight="500" fill="#26215C">⑥ 观察层：两个后置通知各自独立，由 ⑤ 的对应分支触发</text>
+<rect x="56" y="426" width="272" height="34" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="192" y="440" font-size="10" fill="#26215C" text-anchor="middle">@AfterReturning · 审计记订单号</text>
+<text x="192" y="454" font-size="9" fill="#5F5E5A" text-anchor="middle">只在成功分支执行</text>
+<rect x="344" y="426" width="272" height="34" rx="6" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="480" y="440" font-size="10" fill="#501313" text-anchor="middle">@AfterThrowing · 告警带异常</text>
+<text x="480" y="454" font-size="9" fill="#5F5E5A" text-anchor="middle">只在异常分支执行</text>
+
+<path d="M192 476L192 496" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<path d="M480 476L480 496" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+
+<rect x="40" y="498" width="600" height="52" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="518" font-size="11" font-weight="500" fill="#0C447C">⑦ @After · 清理 ThreadLocal 租户上下文（两个分支都汇到这里）</text>
+<text x="56" y="536" font-size="9" fill="#5F5E5A">finally 语义：成功失败都清理，防线程池复用时串租户数据</text>
+
+<path d="M340 550L340 556" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+
+<rect x="40" y="558" width="600" height="50" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="578" font-size="11" font-weight="500" fill="#412402">⑧ 你的 @Around 后半 · finally unlock —— 最外层最后退出</text>
+<text x="56" y="596" font-size="9" fill="#5F5E5A">锁的释放包住整条链，包括事务和观察层；异常必须原样外抛给调用方</text>
+
+<rect x="40" y="618" width="600" height="46" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="638" font-size="10" font-weight="500" fill="#0C447C">完整顺序（进 → 出）</text>
+<text x="56" y="655" font-size="9" fill="#0C447C">锁前 → Before → 事务前 → 目标方法 → 事务后 → AfterReturning / AfterThrowing → After → 锁后</text>
+
+<text x="40" y="686" font-size="9" fill="#5F5E5A">试问自己：④ 之后先看谁？先看 ⑤ 事务收尾（commit/rollback），再看 ⑥ 观察层，最后 ⑦⑧ 收尾——顺序错一层，异常归属就错</text>
+</svg>

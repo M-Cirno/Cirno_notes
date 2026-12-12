@@ -1,0 +1,57 @@
+<svg viewBox="0 0 680 470" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>AfterThrowing 只观察不改流：框架自动重抛，与 Around 的 catch 对比</title>
+<desc>AfterThrowing 拿到异常对象做告警日志后，框架自动重抛，无法吞异常；Around 的 catch 可以吞、可以改流程，适合重试降级。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="470" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">AfterThrowing 是"观察位"：拿异常看一眼，抛不抛由框架定，不归你管</text>
+
+<rect x="40" y="42" width="292" height="206" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#26215C">@AfterThrowing：纯观察</text>
+<rect x="56" y="72" width="260" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="186" y="91" font-size="9" fill="#26215C" text-anchor="middle">框架 catch 到异常 ex</text>
+<path d="M186 100L186 108" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="56" y="110" width="260" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="186" y="129" font-size="9" fill="#26215C" text-anchor="middle">调你的 alertOnFailure(ex)</text>
+<path d="M186 138L186 146" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="56" y="148" width="260" height="28" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="186" y="167" font-size="9" fill="#26215C" text-anchor="middle">框架自动 throw ex（你看不到）</text>
+<text x="56" y="194" font-size="9" fill="#26215C">你"无法吞异常"——框架替你重抛了</text>
+<text x="56" y="212" font-size="9" fill="#5F5E5A">适合：告警、日志、审计——只看不改</text>
+<text x="56" y="230" font-size="9" fill="#534AB7">throwing 参数类型决定匹配范围</text>
+
+<rect x="348" y="42" width="292" height="206" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="364" y="62" font-size="11" font-weight="500" fill="#412402">@Around 的 catch：能改流程</text>
+<rect x="364" y="72" width="260" height="28" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="494" y="91" font-size="9" fill="#412402" text-anchor="middle">你的 try { pjp.proceed() } catch</text>
+<path d="M494 100L494 108" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="364" y="110" width="260" height="28" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="494" y="129" font-size="9" fill="#412402" text-anchor="middle">你决定：重试 / 降级 / 包装 / 吞掉</text>
+<path d="M494 138L494 146" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="364" y="148" width="260" height="28" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="494" y="167" font-size="9" fill="#412402" text-anchor="middle">抛不抛、抛什么，全在你</text>
+<text x="364" y="194" font-size="9" fill="#412402">吞掉异常 ⇒ 调用方以为成功</text>
+<text x="364" y="212" font-size="9" fill="#5F5E5A">适合：重试、降级、包装异常</text>
+<text x="364" y="230" font-size="9" fill="#A32D2D">只为观察就用它 = 多一层吞异常风险</text>
+
+<rect x="40" y="260" width="600" height="96" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="280" font-size="11" font-weight="500" fill="#0C447C">throwing 参数类型 = 匹配范围</text>
+<rect x="56" y="290" width="176" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="144" y="309" font-size="9" fill="#0C447C" text-anchor="middle">BizException ex</text>
+<rect x="248" y="290" width="176" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="336" y="309" font-size="9" fill="#0C447C" text-anchor="middle">Exception ex</text>
+<rect x="440" y="290" width="176" height="28" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="528" y="309" font-size="9" fill="#0C447C" text-anchor="middle">Throwable ex</text>
+<text x="144" y="336" font-size="9" fill="#5F5E5A" text-anchor="middle">只告警业务异常</text>
+<text x="336" y="336" font-size="9" fill="#5F5E5A" text-anchor="middle">常规范围</text>
+<text x="528" y="336" font-size="9" fill="#5F5E5A" text-anchor="middle">连 Error 也匹配</text>
+<text x="56" y="350" font-size="9" fill="#185FA5">写具体异常更精准，写太宽会把框架异常也告警一遍</text>
+
+<text x="40" y="388" font-size="11" font-weight="500" fill="#26215C">一句话：AfterThrowing 是"异常观察员"，Around 是"流程决策者"——只看不改用前者，要改才用后者</text>
+<text x="40" y="408" font-size="9" fill="#5F5E5A">这也呼应"不为用而用"：告警这种纯观察需求，用 AfterThrowing 比在 Around 里 catch 更安全</text>
+</svg>

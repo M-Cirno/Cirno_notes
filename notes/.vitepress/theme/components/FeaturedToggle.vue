@@ -14,19 +14,13 @@ const isArticle = computed(() => {
 });
 
 watch(
-  () => page.value.relativePath,
+  () => [page.value.relativePath, frontmatter.value.top] as const,
   () => {
     featured.value = frontmatter.value.top === true;
     error.value = "";
-    notifyFeaturedChange(featured.value);
   },
   { immediate: true, flush: "post" }
 );
-
-function notifyFeaturedChange(active: boolean) {
-  if (typeof window === "undefined") return;
-  window.dispatchEvent(new CustomEvent("tk-featured-change", { detail: { route: page.value.path, featured: active } }));
-}
 
 async function toggle() {
   if (!isArticle.value || busy.value) return;
@@ -35,7 +29,7 @@ async function toggle() {
   const next = !featured.value;
 
   try {
-    const response = await fetch("/__featured", {
+    const response = await fetch(`${import.meta.env.BASE_URL}__featured`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ path: page.value.relativePath, featured: next }),
@@ -44,7 +38,6 @@ async function toggle() {
     if (!response.ok) throw new Error(data.error || `请求失败（${response.status}）`);
 
     featured.value = data.featured === true;
-    notifyFeaturedChange(featured.value);
   } catch (err: any) {
     error.value = err?.message || "保存失败，请查看终端日志";
   } finally {

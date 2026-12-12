@@ -1,0 +1,53 @@
+<svg viewBox="0 0 680 480" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>AfterReturning、AfterThrowing、After 三个后置通知的分支关系与参数能力</title>
+<desc>AfterReturning 只在成功时触发能拿返回值，AfterThrowing 只在异常时触发能拿异常，After 两条路都走但什么都拿不到。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="480" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">三个后置通知：两个走分支、一个走汇合；能拿到什么决定用谁</text>
+
+<rect x="250" y="42" width="180" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="63" font-size="10" fill="#04342C" text-anchor="middle">目标方法执行结果</text>
+
+<path d="M300 76L180 106" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<text x="210" y="88" font-size="9" fill="#04342C">成功</text>
+<path d="M380 76L500 106" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+<text x="470" y="88" font-size="9" fill="#501313">抛异常</text>
+
+<rect x="40" y="108" width="280" height="92" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="128" font-size="11" font-weight="500" fill="#26215C">@AfterReturning</text>
+<text x="56" y="148" font-size="9" fill="#26215C">returning="result" → 拿到返回值</text>
+<text x="56" y="166" font-size="9" fill="#5F5E5A">场景：审计日志记订单号</text>
+<text x="56" y="184" font-size="9" fill="#534AB7">需求要返回值 → 只有它能给</text>
+
+<rect x="360" y="108" width="280" height="92" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="376" y="128" font-size="11" font-weight="500" fill="#501313">@AfterThrowing</text>
+<text x="376" y="148" font-size="9" fill="#501313">throwing="ex" → 拿到异常对象</text>
+<text x="376" y="166" font-size="9" fill="#5F5E5A">场景：告警带异常类型和原因</text>
+<text x="376" y="184" font-size="9" fill="#A32D2D">需求要看异常 → 只有它能给</text>
+
+<path d="M180 200L300 244" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arT)"/>
+<path d="M500 200L380 244" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+
+<rect x="40" y="246" width="600" height="86" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="266" font-size="11" font-weight="500" fill="#0C447C">@After：两条分支都汇到这里（finally 语义）</text>
+<text x="56" y="286" font-size="9" fill="#0C447C">拿不到返回值、拿不到异常——但保证一定执行</text>
+<text x="56" y="306" font-size="9" fill="#5F5E5A">场景：清理 ThreadLocal 租户上下文，防线程池复用时串数据</text>
+<text x="56" y="322" font-size="9" fill="#185FA5">需求是「无论结果都要做」→ 只有 After 直接表达，不用写两遍</text>
+
+<rect x="40" y="344" width="600" height="106" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="364" font-size="11" font-weight="500" fill="#412402">选择口诀</text>
+<text x="56" y="384" font-size="9" fill="#412402">要返回值 → AfterReturning　要异常 → AfterThrowing　都要不到但必须执行 → After</text>
+<text x="56" y="404" font-size="9" fill="#412402">要控制方法是否执行、要成对前后操作 → Around　只要执行前看一眼 → Before</text>
+<text x="56" y="430" font-size="9" fill="#5F5E5A">五种通知不是可互换的写法，是五种不同的能力边界——先明确需求要什么，再选</text>
+
+<text x="40" y="470" font-size="11" font-weight="500" fill="#26215C">刻意不论证：这页只用于扫读选择，机制细节看《AOP：原理、代理方式与通知顺序》</text>
+</svg>

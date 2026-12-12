@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { applyFeaturedStarsToSidebar } from "../featured-sidebar";
 
 const MAX_BODY = 4096;
+const SITE_DATA_ID = "/@siteData";
 
 function send(res: any, status: number, payload: Record<string, unknown>) {
   res.statusCode = status;
@@ -137,12 +139,34 @@ async function collectTopRoutes(root: string) {
   return routes;
 }
 
+/**
+ * 星标只保留「服务端 sidebar 数据」这一条渲染链路：
+ * 写完 top 后就地更新已注册的侧边栏数据，再让客户端站点数据失效以触发重渲染
+ */
+async function refreshFeaturedSidebar(server: any) {
+  const root = path.resolve(server.config.root);
+  applyFeaturedStarsToSidebar(await collectTopRoutes(root));
+
+  const mod = server.moduleGraph?.getModuleById?.(SITE_DATA_ID);
+  if (mod && typeof server.reloadModule === "function") {
+    try {
+      server.moduleGraph.invalidateModule(mod);
+      await server.reloadModule(mod);
+      return;
+    } catch (error: any) {
+      server.config.logger.error(`[featured] 站点数据热更新失败，改为重启：${error?.message || error}`);
+    }
+  }
+  await server.restart();
+}
+
 export function featuredWritePlugin(): any {
   return {
     name: "notes-featured-write",
     apply: "serve",
     configureServer(server: any) {
-      server.middlewares.use("/__featured", async (req: any, res: any, next: any) => {
+      const base = server.config.base || "/";
+      server.middlewares.use(`${base}__featured`, async (req: any, res: any, next: any) => {
         const root = path.resolve(server.config.root);
 
         if (req.method === "GET") {
@@ -202,6 +226,12 @@ export function featuredWritePlugin(): any {
           if (result.changed) await fs.writeFile(target.file, result.raw, "utf8");
 
           send(res, 200, { path: target.rel, featured, changed: result.changed });
+
+          if (result.changed) {
+            refreshFeaturedSidebar(server).catch((error: any) => {
+              server.config.logger.error(`[featured] 侧边栏刷新失败：${error?.message || error}`);
+            });
+          }
         } catch (error: any) {
           const status = error?.status || 500;
           const code = error?.code || (status === 404 ? "ENOENT" : "UNKNOWN");
