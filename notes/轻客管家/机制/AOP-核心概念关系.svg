@@ -1,0 +1,63 @@
+<svg viewBox="0 0 680 500" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>AOP 核心概念：两个问题、五个术语、一次织入</title>
+<desc>切点回答在哪、通知回答做什么，两者组成切面；连接点是可选择的候选，织入把切面应用到目标生成代理。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="500" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">AOP 术语看着多，其实只回答两个问题</text>
+
+<rect x="40" y="42" width="600" height="76" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">连接点 Joinpoint：所有「能被增强的位置」</text>
+<text x="56" y="82" font-size="9" fill="#0C447C">Spring AOP 里就是每个方法的执行——它是候选池，不是你选中的那些</text>
+<text x="56" y="106" font-size="9" fill="#5F5E5A">方法调用、异常抛出、字段读写都能是连接点；但 Spring 只支持方法级别（这是它和 AspectJ 的差别）</text>
+
+<path d="M340 118L340 124" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+
+<rect x="40" y="126" width="600" height="110" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="146" font-size="11" font-weight="500" fill="#26215C">两个问题 → 两个术语</text>
+<rect x="56" y="156" width="272" height="60" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="192" y="176" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">问题一：在哪些方法上？</text>
+<text x="192" y="194" font-size="9" fill="#5F5E5A" text-anchor="middle">切点 Pointcut</text>
+<text x="192" y="208" font-size="9" fill="#534AB7" text-anchor="middle">execution(...) / @annotation(...)</text>
+<rect x="348" y="156" width="272" height="60" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="484" y="176" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">问题二：做什么？</text>
+<text x="484" y="194" font-size="9" fill="#5F5E5A" text-anchor="middle">通知 Advice</text>
+<text x="484" y="208" font-size="9" fill="#534AB7" text-anchor="middle">Before / Around / After ...</text>
+
+<path d="M192 216L330 240" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+<path d="M484 216L350 240" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arP)"/>
+
+<rect x="40" y="244" width="600" height="86" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="264" font-size="11" font-weight="500" fill="#04342C">切面 Aspect = 切点 + 通知，打包成一个类</text>
+<rect x="56" y="274" width="568" height="40" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="292" font-size="10" fill="#04342C" text-anchor="middle">@Aspect 注解的类，里面写 @Pointcut（在哪）+ @Around / @Before（做什么）</text>
+<text x="340" y="307" font-size="9" fill="#5F5E5A" text-anchor="middle">一个类里可以有多个切点和通知，对应多个横切关注点</text>
+
+<path d="M340 330L340 336" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+
+<rect x="40" y="338" width="600" height="96" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="358" font-size="11" font-weight="500" fill="#412402">织入 Weaving：把切面应用到目标，生成代理对象</text>
+<rect x="56" y="368" width="172" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="142" y="387" font-size="10" fill="#412402" text-anchor="middle">目标对象（裸 bean）</text>
+<path d="M228 383L244 383" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="244" y="368" width="172" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="330" y="387" font-size="10" fill="#412402" text-anchor="middle">匹配切点 + 应用通知</text>
+<path d="M416 383L432 383" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arB)"/>
+<rect x="432" y="368" width="192" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="528" y="387" font-size="10" fill="#412402" text-anchor="middle">代理对象（放入单例池）</text>
+<text x="56" y="416" font-size="9" fill="#412402">时机：IOC 第三阶段 BPP 后置——AbstractAutoProxyCreator 遍历所有 bean 做匹配</text>
+
+<text x="40" y="462" font-size="11" font-weight="500" fill="#26215C">记忆口诀：连接点是候选、切点是选中、通知是动作、切面是打包、织入是生成代理</text>
+<text x="40" y="482" font-size="9" fill="#5F5E5A">AOP 的全部机制就是：从候选里选中一些点，在点上插动作，然后造个代理让动作生效</text>
+</svg>

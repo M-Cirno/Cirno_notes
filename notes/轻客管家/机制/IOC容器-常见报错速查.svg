@@ -1,0 +1,44 @@
+<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>IOC 容器四阶段常见报错速查：按现象定位到阶段</title>
+<desc>按实例化、属性填充、初始化、进入单例池四阶段分类常见报错，每条给出现象、根因与排查入口。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="560" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">容器报错速查：先看异常名字，定位到阶段，再查对应笔记</text>
+
+<rect x="40" y="42" width="600" height="112" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 实例化阶段：对象还没造出来</text>
+<text x="56" y="82" font-size="9" fill="#0C447C">BeanInstantiationException: No default constructor found　→ 多构造器都没标 @Autowired 且无无参构造</text>
+<text x="56" y="100" font-size="9" fill="#0C447C">BeanCurrentlyInCreationException（构造器循环）　→ A 构造器要 B、B 构造器要 A，三级缓存还没建立</text>
+<text x="56" y="118" font-size="9" fill="#5F5E5A">构造器里 @Autowired 字段是 null　→ 字段注入属于下一阶段，构造器执行时还没填充</text>
+<text x="56" y="138" font-size="9" fill="#185FA5">排查：看构造器数量与标注、看报错栈是否在 createBeanInstance</text>
+
+<rect x="40" y="162" width="600" height="112" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="182" font-size="11" font-weight="500" fill="#26215C">② 属性填充阶段：依赖找不到或选不出</text>
+<text x="56" y="202" font-size="9" fill="#26215C">NoSuchBeanDefinitionException　→ 按类型找不到候选；required=false 才跳过</text>
+<text x="56" y="220" font-size="9" fill="#26215C">NoUniqueBeanDefinitionException　→ 多候选没收敛，缺 @Primary / @Qualifier</text>
+<text x="56" y="238" font-size="9" fill="#5F5E5A">循环依赖启动失败（Boot 2.6+）　→ 默认 allow-circular-references=false</text>
+<text x="56" y="258" font-size="9" fill="#534AB7">排查：看候选 bean 数量、看 bean 名、看循环依赖开关</text>
+
+<rect x="40" y="282" width="600" height="112" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="302" font-size="11" font-weight="500" fill="#04342C">③ 初始化阶段：你的代码和代理出问题</text>
+<text x="56" y="322" font-size="9" fill="#04342C">@Transactional 不生效　→ 自调用 / 写在 @PostConstruct 里 / 代理没生成</text>
+<text x="56" y="340" font-size="9" fill="#04342C">@PostConstruct 不执行　→ Boot 3 引了 javax.annotation 包（应为 jakarta）</text>
+<text x="56" y="358" font-size="9" fill="#5F5E5A">BeanCreationException 启动中断　→ 初始化方法抛异常，整个容器起不来</text>
+<text x="56" y="378" font-size="9" fill="#0F6E56">排查：看注解包名、看调用是否经过代理、看初始化方法日志</text>
+
+<rect x="40" y="402" width="600" height="96" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="422" font-size="11" font-weight="500" fill="#412402">④ 进入单例池：引用不一致或生命周期误解</text>
+<text x="56" y="442" font-size="9" fill="#412402">"Bean 被注入时是原始对象，最终却被包装了"　→ @Async + 循环依赖，早期引用是裸对象</text>
+<text x="56" y="460" font-size="9" fill="#412402">prototype 的 @PreDestroy 不执行　→ 不进池，容器创建后不再跟踪</text>
+<text x="56" y="478" font-size="9" fill="#5F5E5A">注入的对象不是 new 出来的类　→ 拿到的是 AOP 代理，正常现象</text>
+
+<rect x="40" y="506" width="600" height="40" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="525" font-size="10" font-weight="500" fill="#0C447C">通用第一步：看异常类名 → 定阶段 → 看报错栈第一个项目方法 → 对照上面四条</text>
+<text x="56" y="540" font-size="9" fill="#5F5E5A">不要用 allowRawInjectionDespiteWrapping 绕过一致性检查——拿运行期正确性换启动成功</text>
+</svg>

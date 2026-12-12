@@ -1,0 +1,56 @@
+<svg viewBox="0 0 680 550" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>五种通知类型的执行顺序与 Around 的包裹关系</title>
+<desc>Around 包住全部，Before 在目标方法前，AfterReturning/AfterThrowing 按结果分支，After 总在最后；多个切面用 Order 控制顺序。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#854F0B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="550" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">通知的执行顺序：Around 包住全部，其余按固定位置插入</text>
+
+<rect x="40" y="42" width="600" height="230" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#04342C">正常返回路径</text>
+<rect x="56" y="72" width="568" height="26" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="90" font-size="10" fill="#04342C" text-anchor="middle">@Around 的前半段（proceed() 之前的代码）</text>
+<path d="M340 98L340 106" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="56" y="108" width="568" height="26" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="126" font-size="10" fill="#04342C" text-anchor="middle">@Before 前置通知</text>
+<path d="M340 134L340 142" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="56" y="144" width="568" height="30" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="164" font-size="10" font-weight="500" fill="#04342C" text-anchor="middle">目标方法真正执行（业务本体）</text>
+<path d="M340 174L340 182" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="56" y="184" width="568" height="26" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="202" font-size="10" fill="#04342C" text-anchor="middle">@AfterReturning 正常返回后（能拿到返回值、可改写）</text>
+<path d="M340 210L340 218" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="56" y="220" width="568" height="26" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="238" font-size="10" fill="#04342C" text-anchor="middle">@After 最终通知（finally，一定会执行）+ @Around 后半段</text>
+<text x="56" y="260" font-size="9" fill="#5F5E5A">@Around 是整个链条的外壳：proceed() 调下去，返回后再执行它后面的代码</text>
+
+<rect x="40" y="284" width="600" height="96" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="304" font-size="11" font-weight="500" fill="#501313">异常路径：AfterReturning 换成 AfterThrowing</text>
+<text x="56" y="324" font-size="9" fill="#501313">目标方法抛异常 → @AfterThrowing 拿到异常对象 → @After 照常执行 → @Around 里 proceed() 抛异常</text>
+<text x="56" y="342" font-size="9" fill="#501313">如果 @Around 里 catch 掉异常不重抛，事务拦截器就看不到异常 → 该回滚时不回滚</text>
+<text x="56" y="364" font-size="9" fill="#5F5E5A">这就是「手写 Around 把事务搞坏」的典型原因——吞异常等于告诉事务「一切正常」</text>
+
+<rect x="40" y="392" width="600" height="96" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="412" font-size="11" font-weight="500" fill="#412402">多个切面谁先执行：@Order 数值越小越靠外</text>
+<rect x="56" y="422" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="144" y="441" font-size="10" fill="#412402" text-anchor="middle">@Order(1) 日志切面</text>
+<path d="M232 437L246 437" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arA)"/>
+<rect x="246" y="422" width="176" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="334" y="441" font-size="10" fill="#412402" text-anchor="middle">@Order(2) 事务切面</text>
+<path d="M422 437L436 437" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#arA)"/>
+<rect x="436" y="422" width="188" height="30" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="530" y="441" font-size="10" fill="#412402" text-anchor="middle">目标方法</text>
+<text x="56" y="470" font-size="9" fill="#412402">像洋葱：Order 小的在外层，先进入也最后退出；事务要在日志里面，就给事务更大的 Order</text>
+
+<rect x="40" y="500" width="600" height="40" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="519" font-size="10" font-weight="500" fill="#0C447C">写代码时只用 @Around 就够了：proceed() 前后插逻辑，记得 finally / 重抛异常</text>
+<text x="56" y="534" font-size="9" fill="#5F5E5A">其余四种通知是语法糖，读别人代码时要能认出它们的插入位置</text>
+</svg>

@@ -10,6 +10,7 @@ tags:
   - "SpringBoot"
   - "配置"
 sidebarSort: 1
+top: true
 ---
 
 # Spring IOC 容器：四阶段总览

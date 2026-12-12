@@ -10,6 +10,7 @@ tags:
   - "SpringBoot"
   - "配置"
 sidebarSort: 4
+top: true
 ---
 
 # Spring IOC 容器：初始化

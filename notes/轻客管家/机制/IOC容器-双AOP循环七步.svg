@@ -1,0 +1,66 @@
+<svg viewBox="0 0 680 570" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>A 与 B 都有 AOP 且循环依赖的七步流程：工厂只在被提前取时触发</title>
+<desc>七步走完闭环：工厂登记不等于触发，只有循环依赖中对方来取时才触发工厂产出提前代理；最终入池对象与依赖持有的是同一代理。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="570" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">七步闭环：工厂登记不等于触发，被提前取那一刻才决定暴露什么</text>
+
+<rect x="40" y="42" width="600" height="84" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="10" fill="#0C447C">1 · 实例化 A → A 工厂登记到三级（此刻没有暴露任何对象）</text>
+<text x="56" y="80" font-size="10" fill="#0C447C">2 · 填充 A 需要 B → 一二三级都没有 B → 递归创建 B</text>
+<text x="56" y="98" font-size="10" fill="#0C447C">3 · 实例化 B → B 工厂登记到三级</text>
+<text x="56" y="116" font-size="9" fill="#5F5E5A">前三步只是「登记能力」，工厂都还没被调用</text>
+
+<path d="M340 126L340 132" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arB)"/>
+
+<rect x="40" y="134" width="600" height="106" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="154" font-size="11" font-weight="500" fill="#501313">4 · 填充 B 需要 A → 命中三级 A 工厂 → 这一步才真正触发</text>
+<rect x="56" y="164" width="172" height="30" rx="6" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="142" y="183" font-size="10" fill="#501313" text-anchor="middle">一级 A？无</text>
+<path d="M228 179L242 179" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+<rect x="242" y="164" width="172" height="30" rx="6" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="328" y="183" font-size="10" fill="#501313" text-anchor="middle">二级 A？无</text>
+<path d="M414 179L428 179" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+<rect x="428" y="164" width="188" height="30" rx="6" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="522" y="183" font-size="10" fill="#501313" text-anchor="middle">三级 A 工厂 → 调 getObject</text>
+<text x="56" y="212" font-size="9" fill="#501313">工厂内部：getEarlyBeanReference 遍历处理器 → A 有 AOP → 产 A 的提前代理 → 升二级</text>
+<text x="56" y="230" font-size="9" fill="#5F5E5A">准确说是工厂被调时问一圈处理器，不是工厂自己判断「我被提前引用了」</text>
+
+<path d="M340 240L340 246" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+
+<rect x="40" y="248" width="600" height="106" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="268" font-size="11" font-weight="500" fill="#04342C">5-6 · B 完成 → B 的代理入一级；A 的 DI 从一级拿到 B 的成品代理</text>
+<rect x="56" y="278" width="260" height="34" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="186" y="299" font-size="10" fill="#04342C" text-anchor="middle">B 走完四阶段 → BPP 后置产代理</text>
+<path d="M316 295L332 295" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="332" y="278" width="284" height="34" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="474" y="299" font-size="10" fill="#04342C" text-anchor="middle">B 代理入一级 → A 从一级取到它</text>
+<text x="56" y="330" font-size="9" fill="#04342C">B 拿到的 A 是二级里的提前代理；A 拿到的 B 是一级里的成品代理</text>
+<text x="56" y="346" font-size="9" fill="#5F5E5A">两边拿到的都是各自最终入池的那个对象——AOP 没有丢失</text>
+
+<path d="M340 354L340 360" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+
+<rect x="40" y="362" width="600" height="106" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="382" font-size="11" font-weight="500" fill="#412402">7 · A 完成初始化 → 认领二级里的提前代理 → 入一级</text>
+<text x="56" y="402" font-size="9" fill="#412402">A 的 BPP 后置发现「已经提前代理过」→ 跳过重复代理</text>
+<text x="56" y="420" font-size="9" fill="#412402">doCreateBean 末尾：exposedObject == 原对象 → 替换成二级里的提前代理</text>
+<text x="56" y="440" font-size="9" fill="#5F5E5A">所以 B 手里那个引用，就是最终入池的 A——同一个对象，一致性检查通过</text>
+<text x="56" y="456" font-size="9" fill="#854F0B">关键：第 7 步的「认领」是 B 不丢 AOP 的真正保障，不只是「提前产了代理」</text>
+
+<rect x="40" y="476" width="600" height="76" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="496" font-size="11" font-weight="500" fill="#26215C">循环依赖 + 有 AOP ≠ 一定提前代理</text>
+<text x="56" y="516" font-size="9" fill="#26215C">必须「工厂被别人取」才触发——若 A 的工厂没人取，A 走正常后置产代理，二级始终为空</text>
+<text x="56" y="538" font-size="9" fill="#5F5E5A">推到极端：循环依赖里只有「被取的那个」提前代理，「取别人的那个」正常后置代理</text>
+</svg>

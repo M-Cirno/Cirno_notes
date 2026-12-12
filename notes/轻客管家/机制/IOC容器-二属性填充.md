@@ -10,6 +10,7 @@ tags:
   - "SpringBoot"
   - "配置"
 sidebarSort: 3
+top: true
 ---
 
 # Spring IOC 容器：属性填充
