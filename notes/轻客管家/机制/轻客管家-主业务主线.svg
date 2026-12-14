@@ -1,0 +1,77 @@
+<svg viewBox="0 0 680 600" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>轻客管家主业务：把市场线索转化为成交客户的流水线，所有功能围绕它服务</title>
+<desc>获客、跟进转化、成交、管理支撑四段构成主业务流水线，课程活动是来源配置，用户部门角色是执行主体，日志统计是过程与结果的观测。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="600" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">主业务：把市场拿到的潜在客户，经销售跟进，转化为成交客户</text>
+
+<rect x="40" y="42" width="600" height="52" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#26215C">一句话主线</text>
+<text x="56" y="82" font-size="9" fill="#26215C">市场活动获客 → 线索分配跟进 → 转商机继续跟进 → 转客户成交 → 统计复盘</text>
+<text x="56" y="92" font-size="8" fill="#5F5E5A">所有功能都在这条线上：要么提供输入，要么推动流转，要么观测结果</text>
+
+<rect x="40" y="108" width="142" height="118" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="111" y="128" font-size="11" font-weight="500" fill="#0C447C" text-anchor="middle">① 获客</text>
+<text x="111" y="148" font-size="9" fill="#0C447C" text-anchor="middle">市场带来线索</text>
+<text x="56" y="170" font-size="8" fill="#5F5E5A">活动管理：投放渠道</text>
+<text x="56" y="186" font-size="8" fill="#5F5E5A">课程管理：售卖标的</text>
+<text x="56" y="202" font-size="8" fill="#5F5E5A">线索列表：查看新线索</text>
+<text x="56" y="218" font-size="8" fill="#185FA5">回答"客户从哪来"</text>
+
+<path d="M182 166L198 166" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="198" y="108" width="142" height="118" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="269" y="128" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">② 跟进转化</text>
+<text x="269" y="148" font-size="9" fill="#04342C" text-anchor="middle">顾问推动线索前进</text>
+<text x="214" y="170" font-size="8" fill="#5F5E5A">线索池：回收再分配</text>
+<text x="214" y="186" font-size="8" fill="#5F5E5A">跟进记录：过程留痕</text>
+<text x="214" y="202" font-size="8" fill="#5F5E5A">伪线索：过滤无效客户</text>
+<text x="214" y="218" font-size="8" fill="#0F6E56">回答"怎么提转化效率"</text>
+
+<path d="M340 166L356 166" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="356" y="108" width="142" height="118" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="427" y="128" font-size="11" font-weight="500" fill="#412402" text-anchor="middle">③ 商机推进</text>
+<text x="427" y="148" font-size="9" fill="#412402" text-anchor="middle">意向客户谈成订单</text>
+<text x="372" y="170" font-size="8" fill="#5F5E5A">商机列表：跟进状态</text>
+<text x="372" y="186" font-size="8" fill="#5F5E5A">公海池：谈崩了可回收</text>
+<text x="372" y="202" font-size="8" fill="#5F5E5A">沟通纪要：谈了什么</text>
+<text x="372" y="218" font-size="8" fill="#854F0B">回答"怎么促成成交"</text>
+
+<path d="M498 166L514 166" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="514" y="108" width="126" height="118" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="577" y="128" font-size="11" font-weight="500" fill="#501313" text-anchor="middle">④ 成交</text>
+<text x="577" y="148" font-size="9" fill="#501313" text-anchor="middle">客户信息沉淀</text>
+<text x="530" y="170" font-size="8" fill="#5F5E5A">客户管理：成交归档</text>
+<text x="530" y="186" font-size="8" fill="#5F5E5A">转客户：状态回写</text>
+<text x="530" y="202" font-size="8" fill="#5F5E5A">手工录入：直成交</text>
+<text x="530" y="218" font-size="8" fill="#A32D2D">回答"成交结果是什么"</text>
+
+<rect x="40" y="242" width="600" height="82" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="56" y="262" font-size="11" font-weight="500" fill="#2C2C2A">执行主体：谁在推动这条线</text>
+<text x="56" y="282" font-size="9" fill="#2C2C2A">用户管理：账号与归属　·　部门管理：组织与业绩维度　·　角色管理：权限边界　·　登录鉴权：确认操作人</text>
+<text x="56" y="302" font-size="9" fill="#5F5E5A">这些功能不产生业务价值，但让"谁在跟进、跟到哪、能不能操作"变得可管</text>
+<text x="56" y="316" font-size="8" fill="#5F5E5A">登录 → JWT 令牌 → 拦截器写上下文 → 业务层取操作人，整条链路服务于"归属"这个概念</text>
+
+<rect x="40" y="338" width="600" height="82" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="358" font-size="11" font-weight="500" fill="#0C447C">观测层：让过程可看、可算、可复盘</text>
+<text x="56" y="378" font-size="9" fill="#0C447C">首页概览：线索/商机各状态的统计　·　系统日志：谁在什么时候做了什么　·　报表服务：汇总分析</text>
+<text x="56" y="398" font-size="9" fill="#185FA5">这是原型里明确写的第 3~5 条需求：销售统计、管理依据、业务发展数据支撑</text>
+<text x="56" y="412" font-size="8" fill="#5F5E5A">统计口径来自主线的状态字段——每种状态就是在流水线上的位置</text>
+
+<rect x="40" y="434" width="600" height="150" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="454" font-size="11" font-weight="500" fill="#26215C">技术点怎么挂到主业务上讲</text>
+<text x="56" y="476" font-size="9" fill="#26215C">拦截器 / JWT　→　"谁在跟进"是归属人的前提，没有身份就没有分配、跟进、日志</text>
+<text x="56" y="494" font-size="9" fill="#26215C">操作日志 AOP　→　转化过程要可追溯，日志回答"这条线索谁跟过、什么时候跟的"</text>
+<text x="56" y="512" font-size="9" fill="#26215C">声明式事务　→　转商机/转客户都改两张表，必须原子完成，否则状态和数据对不上</text>
+<text x="56" y="530" font-size="9" fill="#26215C">状态机 + 幂等　→　控制线索在流水线上的合法流转，防止重复转化</text>
+<text x="56" y="548" font-size="9" fill="#26215C">MyBatis-Plus / SQL 优化　→　首页要实时统计几万条线索的各状态数量，一次聚合比五次 count 快</text>
+<text x="56" y="570" font-size="9" fill="#534AB7">面试讲法：先说业务痛点 → 再说这条技术点解决了流水线上的哪个问题 → 最后说实现</text>
+</svg>

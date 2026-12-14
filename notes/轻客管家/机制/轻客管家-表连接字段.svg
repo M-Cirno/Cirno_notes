@@ -1,0 +1,97 @@
+<svg viewBox="0 0 680 620" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>轻客管家各表之间的连接字段与四个列表页的查询规则</title>
+<desc>dept 和 role 用编号连到 user，活动连到线索，课程是商机意向而非来源；线索转商机用 clue_id，商机转客户用 business_id；线索池按 status=4 筛选。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="620" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">每个外键都是一条业务语义：顺着字段名读，就能读出整条转化链</text>
+<text x="100" y="48" font-size="9" fill="#5F5E5A" text-anchor="middle">配置与来源</text>
+<text x="335" y="48" font-size="9" fill="#5F5E5A" text-anchor="middle">转化主线</text>
+<text x="580" y="48" font-size="9" fill="#5F5E5A" text-anchor="middle">过程记录</text>
+
+<rect x="40" y="75" width="120" height="40" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="100" y="92" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">dept 部门</text>
+<text x="100" y="107" font-size="8" fill="#5F5E5A" text-anchor="middle">id</text>
+
+<rect x="40" y="125" width="120" height="40" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="100" y="142" font-size="10" font-weight="500" fill="#26215C" text-anchor="middle">role 角色</text>
+<text x="100" y="157" font-size="8" fill="#5F5E5A" text-anchor="middle">id</text>
+
+<rect x="40" y="210" width="120" height="50" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="100" y="230" font-size="10" font-weight="500" fill="#0C447C" text-anchor="middle">activity 活动</text>
+<text x="100" y="248" font-size="8" fill="#5F5E5A" text-anchor="middle">id · 线索来源</text>
+
+<rect x="40" y="330" width="120" height="50" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="100" y="350" font-size="10" font-weight="500" fill="#0C447C" text-anchor="middle">course 课程</text>
+<text x="100" y="368" font-size="8" fill="#5F5E5A" text-anchor="middle">id · 意向标的</text>
+
+<rect x="260" y="70" width="150" height="90" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="335" y="90" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">user 用户</text>
+<text x="335" y="110" font-size="8" fill="#5F5E5A" text-anchor="middle">id · dept_id · role_id</text>
+<text x="335" y="130" font-size="8" fill="#5F5E5A" text-anchor="middle">既是账号，也是业务操作人</text>
+<text x="335" y="148" font-size="8" fill="#534AB7" text-anchor="middle">归属线索 / 商机 / 跟进 / 日志</text>
+
+<rect x="260" y="210" width="150" height="50" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="335" y="230" font-size="11" font-weight="500" fill="#04342C" text-anchor="middle">clue 线索</text>
+<text x="335" y="248" font-size="8" fill="#5F5E5A" text-anchor="middle">id · activity_id · user_id</text>
+
+<rect x="260" y="330" width="150" height="50" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="335" y="350" font-size="11" font-weight="500" fill="#412402" text-anchor="middle">business 商机</text>
+<text x="335" y="368" font-size="8" fill="#5F5E5A" text-anchor="middle">id · clue_id · course_id</text>
+
+<rect x="260" y="450" width="150" height="50" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="335" y="470" font-size="11" font-weight="500" fill="#501313" text-anchor="middle">customer 客户</text>
+<text x="335" y="488" font-size="8" fill="#5F5E5A" text-anchor="middle">id · business_id</text>
+
+<rect x="520" y="210" width="120" height="50" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="580" y="230" font-size="9" font-weight="500" fill="#04342C" text-anchor="middle">线索跟进记录</text>
+<text x="580" y="248" font-size="8" fill="#5F5E5A" text-anchor="middle">clue_id · user_id</text>
+
+<rect x="520" y="330" width="120" height="50" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="580" y="350" font-size="9" font-weight="500" fill="#412402" text-anchor="middle">商机跟进记录</text>
+<text x="580" y="368" font-size="8" fill="#5F5E5A" text-anchor="middle">business_id · user_id</text>
+
+<rect x="520" y="450" width="120" height="50" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="580" y="470" font-size="9" font-weight="500" fill="#0C447C" text-anchor="middle">operate_log</text>
+<text x="580" y="488" font-size="8" fill="#5F5E5A" text-anchor="middle">operate_user_id</text>
+
+<path d="M160 95L260 95" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="210" y="88" font-size="8" fill="#534AB7" text-anchor="middle">dept_id</text>
+<path d="M160 145L260 145" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="210" y="138" font-size="8" fill="#534AB7" text-anchor="middle">role_id</text>
+<path d="M160 235L260 235" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="210" y="228" font-size="8" fill="#185FA5" text-anchor="middle">activity_id</text>
+<path d="M160 355L260 355" fill="none" stroke="#185FA5" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="210" y="348" font-size="8" fill="#185FA5" text-anchor="middle">course_id</text>
+<path d="M410 235L520 235" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="465" y="228" font-size="8" fill="#0F6E56" text-anchor="middle">clue_id</text>
+<path d="M410 355L520 355" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="465" y="348" font-size="8" fill="#854F0B" text-anchor="middle">business_id</text>
+
+<path d="M335 160L335 210" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="345" y="188" font-size="8" fill="#534AB7">user_id 归属</text>
+<path d="M335 260L335 330" fill="none" stroke="#854F0B" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="345" y="298" font-size="8" fill="#854F0B">clue_id 转商机</text>
+<path d="M335 380L335 450" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="345" y="418" font-size="8" fill="#A32D2D">business_id 转客户</text>
+
+<rect x="40" y="522" width="600" height="82" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="56" y="540" font-size="11" font-weight="500" fill="#2C2C2A">四个列表页查的是同一批表，靠状态字段区分视图</text>
+<rect x="56" y="550" width="134" height="42" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="123" y="566" font-size="9" font-weight="500" fill="#2C2C2A" text-anchor="middle">线索列表</text>
+<text x="123" y="582" font-size="8" fill="#5F5E5A" text-anchor="middle">clue · 全部状态</text>
+<rect x="198" y="550" width="134" height="42" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="265" y="566" font-size="9" font-weight="500" fill="#2C2C2A" text-anchor="middle">线索池</text>
+<text x="265" y="582" font-size="8" fill="#5F5E5A" text-anchor="middle">clue.status = 4</text>
+<rect x="340" y="550" width="134" height="42" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="407" y="566" font-size="9" font-weight="500" fill="#2C2C2A" text-anchor="middle">商机列表</text>
+<text x="407" y="582" font-size="8" fill="#5F5E5A" text-anchor="middle">business · 全部状态</text>
+<rect x="482" y="550" width="134" height="42" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="549" y="566" font-size="9" font-weight="500" fill="#2C2C2A" text-anchor="middle">公海池</text>
+<text x="549" y="582" font-size="8" fill="#5F5E5A" text-anchor="middle">business.status = 4</text>
+</svg>
