@@ -1,0 +1,57 @@
+<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Token 是临时凭证，权威状态由服务器体系管理</title>
+<desc>JWT 把每次请求要查的会话状态变成客户端携带的可验证快照；签发、信任根、撤销和权威权限状态仍由服务器管理。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="560" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">Token 是临时凭证，不是状态本身——这句话是整篇的主线</text>
+
+<rect x="40" y="42" width="600" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#26215C">无状态 JWT 做了什么</text>
+<text x="56" y="82" font-size="9" fill="#26215C">把「每次请求都要查的会话状态」变成「客户端携带、服务器可验证的状态快照」</text>
+
+<rect x="40" y="114" width="290" height="196" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="134" font-size="11" font-weight="500" fill="#04342C">服务器体系：权威状态始终在这</text>
+<text x="56" y="158" font-size="9" fill="#04342C">① 签发　谁有资格签、签多久</text>
+<text x="56" y="182" font-size="9" fill="#04342C">② 信任根　密钥，验签的依据</text>
+<text x="56" y="206" font-size="9" fill="#04342C">③ 撤销　黑名单 / 版本号 / 过期</text>
+<text x="56" y="230" font-size="9" fill="#04342C">④ 权威权限状态　角色、禁用、改密</text>
+<text x="56" y="258" font-size="9" fill="#0F6E56">改权限改的是这四块，不是令牌本身</text>
+<text x="56" y="280" font-size="8" fill="#5F5E5A">无状态指「日常请求不必查」，不是「服务器不管」</text>
+<text x="56" y="298" font-size="8" fill="#5F5E5A">查询成本挪到签发与续期这两个低频时刻</text>
+
+<path d="M330 200L350 200" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="340" y="192" font-size="8" fill="#534AB7" text-anchor="middle">签发</text>
+
+<path d="M350 246L330 246" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<text x="340" y="238" font-size="8" fill="#0F6E56" text-anchor="middle">验签</text>
+
+<rect x="350" y="114" width="290" height="196" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="366" y="134" font-size="11" font-weight="500" fill="#412402">客户端：只带一份状态快照</text>
+<text x="366" y="158" font-size="9" fill="#412402">令牌 = 快照 + 服务器签名背书</text>
+<text x="366" y="182" font-size="9" fill="#5F5E5A">载荷里是签出那一刻的身份数据</text>
+<text x="366" y="206" font-size="9" fill="#5F5E5A">签名证明「服务器签的、没被改」</text>
+<text x="366" y="230" font-size="9" fill="#5F5E5A">签名不证明「还是最新的」</text>
+<text x="366" y="258" font-size="9" fill="#854F0B">所以令牌会陈旧，而签名照样有效</text>
+<text x="366" y="280" font-size="8" fill="#5F5E5A">快照与权威状态不一致，是所有陈旧问题的根</text>
+<text x="366" y="298" font-size="8" fill="#5F5E5A">篡改能挡住，陈旧挡不住</text>
+
+<rect x="40" y="326" width="600" height="98" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="346" font-size="11" font-weight="500" fill="#0C447C">由此推出的三条判断</text>
+<text x="56" y="368" font-size="9" fill="#0C447C">① 快照里只放「泄露也无妨、旧一会儿也能忍」的身份数据</text>
+<text x="56" y="388" font-size="9" fill="#0C447C">② 想让权威状态生效，必须走签名之外的一条路：等过期、拉黑、或让快照失效</text>
+<text x="56" y="408" font-size="9" fill="#0C447C">③ 刷新令牌把「重读权威状态」放到续期这一刻，所以它是服务端管的，不是纯凭证</text>
+
+<rect x="40" y="438" width="600" height="66" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="458" font-size="11" font-weight="500" fill="#04342C">一句话收束</text>
+<text x="56" y="478" font-size="9" fill="#04342C">Token 只是凭证：日常请求不必查状态，但签发、信任根、撤销与权威状态始终在服务器手里</text>
+<text x="56" y="494" font-size="8" fill="#5F5E5A">看懂这条分工，刷新、黑名单、版本号就都不是补丁——而是让权威状态覆盖快照的具体手段</text>
+</svg>

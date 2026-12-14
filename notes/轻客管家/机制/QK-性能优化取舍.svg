@@ -1,0 +1,50 @@
+<svg viewBox="0 0 680 560" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>三处性能取舍：避免 N+1、一次聚合代替多次 count、分页边界防护</title>
+<desc>详情查询用 LEFT JOIN 一次带出关联列表；概览用条件聚合一条 SQL 出五个状态数；分页工具限制页码与每页上限。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="arT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="560" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">三处性能取舍：都发生在 SQL 层，不在 Java 层做循环</text>
+
+<rect x="40" y="42" width="600" height="150" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#501313">常见写法（未采用）：N+1 查询</text>
+<text x="56" y="82" font-size="9" fill="#501313">先查线索 1 次，再对每条线索查跟进记录 N 次 → 总查询 1 + N</text>
+<text x="56" y="100" font-size="9" fill="#5F5E5A">线索列表 20 条就是 21 次往返，网络与解析开销全落在应用层</text>
+<path d="M340 110L340 118" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+<text x="340" y="134" font-size="9" fill="#501313" text-anchor="middle">改为一次关联</text>
+<path d="M340 142L340 150" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="56" y="156" width="568" height="26" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="174" font-size="9" fill="#04342C" text-anchor="middle">LEFT JOIN clue_track_record ON c.id = tr.clue_id，配合 resultMap 的 collection 折叠</text>
+
+<rect x="40" y="204" width="600" height="150" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="224" font-size="11" font-weight="500" fill="#501313">常见写法（未采用）：五个状态查五次</text>
+<text x="56" y="244" font-size="9" fill="#501313">待分配 count、待跟进 count、跟进中 count、伪线索 count、转商机 count → 5 次聚合</text>
+<text x="56" y="262" font-size="9" fill="#5F5E5A">每次都要扫一遍 clue 表，首页打开就多四次全表扫描</text>
+<path d="M340 272L340 280" fill="none" stroke="#A32D2D" stroke-width="1.5" marker-end="url(#arR)"/>
+<text x="340" y="296" font-size="9" fill="#501313" text-anchor="middle">改为条件聚合</text>
+<path d="M340 304L340 312" fill="none" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arT)"/>
+<rect x="56" y="318" width="568" height="26" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="336" font-size="9" fill="#04342C" text-anchor="middle">count(if(status = 1, 1, null)) as clue_wait_allot …… 一条 SQL 出五个数</text>
+
+<rect x="40" y="366" width="600" height="96" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="386" font-size="11" font-weight="500" fill="#0C447C">分页边界防护（PageUtils）</text>
+<text x="56" y="406" font-size="9" fill="#0C447C">page = null → 1；page &lt; 1 → 1；pageSize 上限 100，超出截断</text>
+<text x="56" y="424" font-size="9" fill="#0C447C">价值：挡住负页码导致 OFFSET 异常，也挡住 pageSize=999999 拖垮数据库</text>
+<text x="56" y="444" font-size="9" fill="#5F5E5A">分页 SQL 由 PaginationInnerInterceptor 统一改写，业务代码只传 Page 对象</text>
+
+<rect x="40" y="474" width="600" height="70" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="494" font-size="11" font-weight="500" fill="#412402">还可以做但没做的</text>
+<text x="56" y="514" font-size="9" fill="#412402">操作日志同步写库：每请求多一次 insert，可改异步批量；但会引入丢失风险，需权衡</text>
+<text x="56" y="532" font-size="9" fill="#5F5E5A">详情接口的 collection 若数据量大，可分页查跟进记录，避免一次拉全量</text>
+</svg>

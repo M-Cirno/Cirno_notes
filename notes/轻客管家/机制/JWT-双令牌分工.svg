@@ -1,0 +1,38 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>access token 与 refresh token 的分工对比</title>
+<desc>访问令牌短命、每次请求都带、载荷含身份声明；刷新令牌长命、只在续期时发一次、服务端留记录用于撤销与轮换。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">一个管日常访问，一个管续期——寿命、用途、发送频率全不同</text>
+
+<rect x="40" y="42" width="292" height="230" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#04342C">access token　访问令牌</text>
+<text x="56" y="86" font-size="9" fill="#04342C">寿命</text>
+<text x="56" y="102" font-size="9" fill="#5F5E5A">15 分钟 ~ 2 小时，通常半小时</text>
+<text x="56" y="126" font-size="9" fill="#04342C">用途</text>
+<text x="56" y="142" font-size="9" fill="#5F5E5A">每次业务请求都带，证明身份</text>
+<text x="56" y="166" font-size="9" fill="#04342C">载荷</text>
+<text x="56" y="182" font-size="9" fill="#5F5E5A">放 id、角色等轻量身份声明</text>
+<text x="56" y="206" font-size="9" fill="#04342C">服务端</text>
+<text x="56" y="222" font-size="9" fill="#5F5E5A">不保存，只验签名——无状态</text>
+<text x="56" y="252" font-size="9" fill="#0F6E56">泄露了损失有限：很快过期</text>
+
+<rect x="348" y="42" width="292" height="230" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="364" y="62" font-size="11" font-weight="500" fill="#412402">refresh token　刷新令牌</text>
+<text x="364" y="86" font-size="9" fill="#412402">寿命</text>
+<text x="364" y="102" font-size="9" fill="#5F5E5A">7 ~ 30 天，甚至更长</text>
+<text x="364" y="126" font-size="9" fill="#412402">用途</text>
+<text x="364" y="142" font-size="9" fill="#5F5E5A">只用来换新令牌，不碰业务接口</text>
+<text x="364" y="166" font-size="9" fill="#412402">载荷</text>
+<text x="364" y="182" font-size="9" fill="#5F5E5A">一个随机编号即可，不放身份数据</text>
+<text x="364" y="206" font-size="9" fill="#412402">服务端</text>
+<text x="364" y="222" font-size="9" fill="#5F5E5A">保存记录——能撤销、能轮换</text>
+<text x="364" y="252" font-size="9" fill="#854F0B">泄露风险高，所以要特殊保护</text>
+
+<rect x="40" y="288" width="600" height="96" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="308" font-size="11" font-weight="500" fill="#26215C">为什么这样拆就解决了问题</text>
+<text x="56" y="330" font-size="9" fill="#26215C">访问令牌短命 → 陈旧窗口从几小时压到半小时，泄露了也很快失效</text>
+<text x="56" y="350" font-size="9" fill="#26215C">刷新令牌长命 → 用户半小时内无感，过期后自动续期，不用重新输密码</text>
+<text x="56" y="370" font-size="9" fill="#534AB7">代价只是多一个令牌要管，但换来了安全性和用户体验两头兼顾</text>
+</svg>

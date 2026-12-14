@@ -1,0 +1,38 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>JWT 载荷陈旧问题的时序：签出即快照，数据库变化无法自动同步</title>
+<desc>签发时令牌与数据库一致；数据库改名后令牌仍带旧值，直到过期；签名只防篡改，不保证数据最新。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">问题本质：令牌是签出瞬间的快照，之后数据库怎么变它都不知道</text>
+
+<rect x="40" y="42" width="600" height="72" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#04342C">① 登录签发时：两边一致</text>
+<text x="56" y="82" font-size="9" fill="#04342C">数据库里 username = 林冲　→　签出的令牌载荷里也是 林冲</text>
+<text x="56" y="102" font-size="8" fill="#5F5E5A">此刻没问题，验签后写进上下文，日志里显示"林冲"</text>
+
+<path d="M340 114L340 130" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="132" width="600" height="72" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="152" font-size="11" font-weight="500" fill="#501313">② 管理员改了库：单边变化</text>
+<text x="56" y="172" font-size="9" fill="#501313">数据库改成"林冲（已调岗）"，但令牌早已签出，里面还是"林冲"</text>
+<text x="56" y="192" font-size="8" fill="#5F5E5A">签名依然有效——因为令牌内容根本没被改，它只是过时了</text>
+
+<path d="M340 204L340 220" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="222" width="600" height="82" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="242" font-size="11" font-weight="500" fill="#412402">③ 陈旧窗口：旧值一直跑到令牌过期</text>
+<text x="56" y="262" font-size="9" fill="#412402">每次请求验签都通过，写进上下文的仍是旧名字，日志显示旧名字</text>
+<text x="56" y="280" font-size="9" fill="#412402">窗口长度 = 令牌剩余有效期（本项目 12 小时）</text>
+<text x="56" y="296" font-size="8" fill="#5F5E5A">如果存的是角色，这个窗口就意味着"权限撤销了但还能用到过期"</text>
+
+<rect x="40" y="318" width="600" height="66" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="338" font-size="11" font-weight="500" fill="#26215C">关键区分</text>
+<text x="56" y="358" font-size="9" fill="#26215C">篡改 = 有人改了令牌内容 → 签名对不上，能挡住</text>
+<text x="56" y="374" font-size="9" fill="#534AB7">陈旧 = 令牌没被改，但库里变了 → 签名照样对，挡不住</text>
+</svg>
