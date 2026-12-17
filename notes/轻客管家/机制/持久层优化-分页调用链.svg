@@ -1,0 +1,49 @@
+<svg viewBox="0 0 680 470" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>分页请求从入口校验到插件改写 SQL 的四步链路</title>
+<desc>前端参数经工具校验生成 Page 对象，Service 传给 Mapper，插件在 Executor 层拦截并改写 SQL，最终把总数和当前页填回 Page。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="470" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">分页的四步链路：入口校验、参数传递、插件改写、结果回填</text>
+
+<rect x="40" y="46" width="600" height="52" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="66" font-size="10" font-weight="500" fill="#412402">前端请求　page=-5　pageSize=1000</text>
+<text x="56" y="86" font-size="9" fill="#854F0B">用户可控参数</text>
+
+<path d="M340 98L340 112" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="114" width="600" height="60" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="134" font-size="10" font-weight="500" fill="#0C447C">第一步　PageUtils 入口校验</text>
+<text x="56" y="154" font-size="9" fill="#0C447C">页码小于 1 拉回 1　每页超过 100 压回 100　→　Page(current=1, size=100)</text>
+<text x="56" y="168" font-size="8" fill="#5F5E5A">层一：入口校验</text>
+
+<path d="M340 174L340 188" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="190" width="600" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="210" font-size="10" font-weight="500" fill="#26215C">第二步　Service 传 Page 和 DTO 给 Mapper</text>
+<text x="56" y="230" font-size="9" fill="#26215C">XML 只写筛选与联表　无 LIMIT</text>
+<text x="56" y="244" font-size="8" fill="#5F5E5A">DTO 决定筛什么　Page 决定取哪一页</text>
+
+<path d="M340 250L340 264" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="266" width="600" height="84" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="286" font-size="10" font-weight="500" fill="#04342C">第三步　分页插件在 Executor 层拦截</text>
+<text x="56" y="306" font-size="9" fill="#04342C">发一条 count 查询总数　→　把原 SQL 追加 LIMIT　→　发一条查当前页</text>
+<text x="56" y="324" font-size="9" fill="#0F6E56">count 带相同 WHERE　统计筛选后总数</text>
+<text x="56" y="342" font-size="8" fill="#5F5E5A">层二：执行层改写</text>
+
+<path d="M340 350L340 364" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="366" width="600" height="60" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="386" font-size="10" font-weight="500" fill="#412402">第四步　结果回填 Page</text>
+<text x="56" y="406" font-size="9" fill="#412402">total 存总数　records 存当前页　→　Service 包装成 PageResult 返回</text>
+<text x="56" y="420" font-size="8" fill="#5F5E5A">业务代码无 LIMIT 与 count　插件底层接管</text>
+
+<rect x="40" y="440" width="600" height="22" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="340" y="455" font-size="9" fill="#26215C" text-anchor="middle">配置装能力　→　工具校验　→　插件改写　→　业务管筛选</text>
+</svg>

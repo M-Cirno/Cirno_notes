@@ -1,0 +1,51 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>一条 SQL 的三种落点</title>
+<desc>按复杂度分三种写法：单表通用 CRUD 走 BaseMapper，带条件的单表走 Wrapper，多表复杂 SQL 走自定义方法加 XML。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">一条 SQL 的三种落点：按复杂度选，别一律写 XML</text>
+
+<rect x="270" y="42" width="140" height="40" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="340" y="67" font-size="11" font-weight="500" fill="#2C2C2A" text-anchor="middle">数据访问需求</text>
+
+<path d="M310 82L130 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M340 82L340 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M370 82L550 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="118" width="180" height="212" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="140" font-size="11" font-weight="500" fill="#04342C">单表通用 CRUD</text>
+<rect x="56" y="152" width="148" height="56" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="66" y="173" font-size="10" fill="#04342C">继承 BaseMapper</text>
+<text x="66" y="191" font-size="9" fill="#0F6E56">零 SQL，零 XML</text>
+<text x="56" y="232" font-size="9" fill="#04342C">insert / selectById</text>
+<text x="56" y="250" font-size="9" fill="#04342C">updateById / deleteById</text>
+<text x="56" y="282" font-size="9" fill="#0F6E56">最高频，优先走这条</text>
+<text x="56" y="304" font-size="9" fill="#0F6E56">分页/逻辑删除自动叠加</text>
+
+<rect x="250" y="118" width="180" height="212" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="266" y="140" font-size="11" font-weight="500" fill="#0C447C">单表 + 动态条件</text>
+<rect x="266" y="152" width="148" height="56" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="276" y="173" font-size="10" fill="#0C447C">LambdaQueryWrapper</text>
+<text x="276" y="191" font-size="9" fill="#185FA5">零 XML，链式拼条件</text>
+<text x="266" y="232" font-size="9" fill="#0C447C">多条件筛选 / 模糊搜索</text>
+<text x="266" y="250" font-size="9" fill="#0C447C">排序 / 只查部分列</text>
+<text x="266" y="282" font-size="9" fill="#185FA5">空值自动跳过，安全</text>
+<text x="266" y="304" font-size="9" fill="#185FA5">条件复杂就抽成方法</text>
+
+<rect x="460" y="118" width="180" height="212" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="476" y="140" font-size="11" font-weight="500" fill="#412402">多表 / 复杂 SQL</text>
+<rect x="476" y="152" width="148" height="56" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="486" y="173" font-size="10" fill="#412402">自定义方法 + XML</text>
+<text x="486" y="191" font-size="9" fill="#854F0B">手写 SQL，显式维护</text>
+<text x="476" y="232" font-size="9" fill="#412402">join / 子查询 / 聚合</text>
+<text x="476" y="250" font-size="9" fill="#412402">复杂报表 / 批量更新</text>
+<text x="476" y="282" font-size="9" fill="#854F0B">Wrapper 覆盖不了才用</text>
+<text x="476" y="304" font-size="9" fill="#854F0B">短 SQL 可用 @Select</text>
+
+<text x="40" y="356" font-size="11" font-weight="500" fill="#26215C">XML 的 namespace 指向接口全限定名，id 对应方法名；BaseMapper 方法无需 XML，由 SQL 注入器生成</text>
+</svg>

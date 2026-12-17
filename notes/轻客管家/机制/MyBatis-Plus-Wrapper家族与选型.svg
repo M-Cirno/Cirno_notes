@@ -1,0 +1,43 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>条件构造器 Wrapper 家族与选型</title>
+<desc>AbstractWrapper 分出 QueryWrapper 与 UpdateWrapper 两支，各有 Lambda 版本，Lambda 版列名类型安全。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">条件构造器家族：按用途分两支，按列名写法分两版</text>
+
+<rect x="250" y="42" width="180" height="42" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="340" y="68" font-size="11" font-weight="500" fill="#26215C" text-anchor="middle">AbstractWrapper</text>
+
+<path d="M290 84L200 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M390 84L480 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="118" width="290" height="196" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="140" font-size="11" font-weight="500" fill="#0C447C">查询侧｜拼 where 条件</text>
+<rect x="56" y="152" width="258" height="46" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="68" y="171" font-size="10" font-weight="500" fill="#0C447C">QueryWrapper</text>
+<text x="68" y="188" font-size="9" fill="#185FA5">字符串列名，改动不报错</text>
+<rect x="56" y="208" width="258" height="46" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="68" y="227" font-size="10" font-weight="500" fill="#0C447C">LambdaQueryWrapper</text>
+<text x="68" y="244" font-size="9" fill="#185FA5">方法引用列名，编译期校验</text>
+<text x="56" y="278" font-size="9" fill="#0C447C">用于 select / delete / 条件查询</text>
+<text x="56" y="298" font-size="9" fill="#185FA5">推荐 Lambda 版，列名写错当场报错</text>
+
+<rect x="350" y="118" width="290" height="196" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="366" y="140" font-size="11" font-weight="500" fill="#04342C">更新侧｜where + set</text>
+<rect x="366" y="152" width="258" height="46" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="378" y="171" font-size="10" font-weight="500" fill="#04342C">UpdateWrapper</text>
+<text x="378" y="188" font-size="9" fill="#0F6E56">可 set 字段，配合 entity 用</text>
+<rect x="366" y="208" width="258" height="46" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="378" y="227" font-size="10" font-weight="500" fill="#04342C">LambdaUpdateWrapper</text>
+<text x="378" y="244" font-size="9" fill="#0F6E56">类型安全的 set + 条件</text>
+<text x="366" y="278" font-size="9" fill="#04342C">用于 update，空值 set 需专门方法</text>
+<text x="366" y="298" font-size="9" fill="#0F6E56">只 set 固定值时，updateById 更简单</text>
+
+<text x="40" y="344" font-size="11" font-weight="500" fill="#26215C">两支都继承 AbstractWrapper，共享 eq / like / in / between / 嵌套 等条件方法</text>
+<text x="40" y="366" font-size="9" fill="#5F5E5A">坑：字符串列名重构时不会报错，运行时才抛 Unknown column；Lambda 版无此问题</text>
+</svg>

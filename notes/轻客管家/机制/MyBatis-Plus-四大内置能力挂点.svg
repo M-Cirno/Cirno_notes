@@ -1,0 +1,50 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>四大内置能力的挂点与实现机制</title>
+<desc>逻辑删除靠注解加 SQL 模板改写，乐观锁靠版本字段加拦截器，自动填充靠注解加元对象处理器，代码生成器是离线脚手架。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">四大能力：两个改 SQL，一个改对象，一个在启动前生成代码</text>
+
+<rect x="40" y="42" width="600" height="52" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="52" y="62" font-size="10" font-weight="500" fill="#2C2C2A">SQL 执行链：Mapper 调用 → SQL 解析/注入 → 拦截器改写 → 参数对象 → 执行</text>
+<text x="52" y="81" font-size="9" fill="#5F5E5A">挂载位置不同　配置方式不同：注解、拦截器、处理器</text>
+
+<rect x="40" y="110" width="290" height="120" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="132" font-size="11" font-weight="500" fill="#412402">逻辑删除｜防误删、留痕</text>
+<rect x="56" y="144" width="258" height="26" rx="5" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="66" y="161" font-size="9" fill="#412402">@TableLogic + 全局配置</text>
+<rect x="56" y="176" width="258" height="26" rx="5" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="66" y="193" font-size="9" fill="#412402">delete 改 UPDATE，查询自动加条件</text>
+<text x="56" y="218" font-size="9" fill="#854F0B">坑：唯一索引要带上删除标记字段</text>
+
+<rect x="350" y="110" width="290" height="120" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="366" y="132" font-size="11" font-weight="500" fill="#0C447C">乐观锁｜防并发覆盖</text>
+<rect x="366" y="144" width="258" height="26" rx="5" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="376" y="161" font-size="9" fill="#0C447C">@Version + 拦截器注册</text>
+<rect x="366" y="176" width="258" height="26" rx="5" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="376" y="193" font-size="9" fill="#0C447C">update 带 version 条件并自增</text>
+<text x="366" y="218" font-size="9" fill="#185FA5">坑：失败要靠影响行数判断后重试</text>
+
+<rect x="40" y="244" width="290" height="120" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="266" font-size="11" font-weight="500" fill="#04342C">自动填充｜统一审计字段</text>
+<rect x="56" y="278" width="258" height="26" rx="5" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="66" y="295" font-size="9" fill="#04342C">@TableField(fill = ...) + 处理器</text>
+<rect x="56" y="310" width="258" height="26" rx="5" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="66" y="327" font-size="9" fill="#04342C">MetaObjectHandler 塞值，改参数对象</text>
+<text x="56" y="352" font-size="9" fill="#0F6E56">坑：只在 insert/update 时触发</text>
+
+<rect x="350" y="244" width="290" height="120" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="366" y="266" font-size="11" font-weight="500" fill="#26215C">代码生成器｜省样板代码</text>
+<rect x="366" y="278" width="258" height="26" rx="5" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="376" y="295" font-size="9" fill="#26215C">AutoGenerator 读表结构</text>
+<rect x="366" y="310" width="258" height="26" rx="5" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="376" y="327" font-size="9" fill="#26215C">生成 Entity/Mapper/Service/Controller</text>
+<text x="366" y="352" font-size="9" fill="#534AB7">定位：一次性脚手架，非运行时依赖</text>
+
+<text x="40" y="386" font-size="11" font-weight="500" fill="#26215C">共同点：横切逻辑自动化　重复劳动收敛成配置</text>
+</svg>
