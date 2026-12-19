@@ -105,3 +105,4 @@ top: true
 - [自动配置机制](./spring-boot-自动配置机制.md)：starter 清单、加载规则、冲突处理、缺失补全
 - Spring Bean：扫描注入与作用域（已回滚至收件箱草稿，待改写）：Bean 的注册、注入与生命周期
 - [线程上下文-ThreadLocal与UserContext](./线程上下文-ThreadLocal与UserContext.md)：单例 Bean 保持无状态的具体做法
+- [Spring Boot 常用注解速查](./SpringBoot常用注解速查.md)：八类注解的定义、场景与示例；本篇讲其中组合注解为什么生效
