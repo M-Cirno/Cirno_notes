@@ -144,6 +144,9 @@ if ($DryRun) {
 }
 
 # ---------- 逐个推送 ----------
+# git 会把进度写入 stderr，PowerShell 在 Stop 模式下会把它当终止错误；
+# 这里改为 Continue，统一用 $LASTEXITCODE 判断成功与否。
+$ErrorActionPreference = 'Continue'
 $pushed = 0
 foreach ($p in $plan) {
   if ($p.Action -ne 'push') { Write-Host ("跳过 {0}（已在远端）" -f $p.Sha) -ForegroundColor DarkGray; continue }
