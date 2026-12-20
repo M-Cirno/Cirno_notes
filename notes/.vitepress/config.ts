@@ -124,16 +124,22 @@ export default defineConfig({
     siteTitle: "笔记",
     nav: [
       { text: "首页", link: "/" },
-      { text: "星海智伴", link: "/星海智伴/", activeMatch: "/星海智伴/" },
-      { text: "星海智伴-项目", link: "/星海智伴-项目/", activeMatch: "/星海智伴-项目/" },
       { text: "轻客管家", link: "/轻客管家/", activeMatch: "/轻客管家/" },
+      { text: "星海智伴-项目", link: "/星海智伴-项目/", activeMatch: "/星海智伴-项目/" },
       { text: "安心保项目", link: "/hm-insurance/", activeMatch: "/hm-insurance/" },
       { text: "面试题", link: "/面试与算法/", activeMatch: "/面试与算法/" },
       { text: "算法", link: "/算法/00_总览", activeMatch: "/算法/" },
       { text: "Agent 与 RAG", link: "/AI智能应用开发-Agent与RAG/", activeMatch: "/AI智能应用开发-Agent与RAG/" },
-      { text: "Java 后端", link: "/Java后端开发-轻客管家/", activeMatch: "/Java后端开发-轻客管家/" },
       { text: "Java / Spring", link: "/Java-Spring/", activeMatch: "/Java-Spring/" },
-      { text: "课程资料", link: "/课程资料/", activeMatch: "/课程资料/" },
+      {
+        text: "课程资料",
+        activeMatch: "/星海智伴/|/Java后端开发-轻客管家/|/课程资料/",
+        items: [
+          { text: "星海智伴", link: "/星海智伴/", activeMatch: "/星海智伴/" },
+          { text: "Java 后端开发-轻客管家", link: "/Java后端开发-轻客管家/", activeMatch: "/Java后端开发-轻客管家/" },
+          { text: "全部课程资料", link: "/课程资料/", activeMatch: "/课程资料/" },
+        ],
+      },
       {
         text: "索引",
         items: [
