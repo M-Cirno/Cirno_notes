@@ -29,6 +29,7 @@ coverage
 *.sw?
 
 /**/.vitepress/cache/*
+/**/.vitepress/.temp/*
 
 notes-src/
 

@@ -97,9 +97,10 @@ export const teekConfig = defineTeekConfig({
             ];
           }
           // 星海智伴-项目的分类目录只有 index.md，侧边栏插件生成的分组不带 link，
-          // 会表现为「有空分组但点不进去」。这里构建时扫磁盘，按「目录名」和「index 的 title」
-          // 两张映射给分组补 link：改目录名、改 title、加 H1 都不需要再回来改代码。
-          // 只对该分区生效；扫不到目录就跳过，不影响其它分区。
+          // 会表现为「有空分组但点不进去」。这里构建时扫磁盘，按「目录名」「frontmatter title」
+          // 「正文一级标题」三种键建映射再给分组补 link。实测：分组文案取自 index.md 的 frontmatter
+          // title（缺失时退回目录名），H1 不参与取值，登记它只是兜底；改其中任一都不必回改代码。
+          // 只对该分区生效，扫不到目录就跳过。
           const projItems = multi["/星海智伴-项目/"];
           const projRoot = path.join(NOTES_ROOT, "星海智伴-项目");
           if (Array.isArray(projItems) && fs.existsSync(projRoot)) {
@@ -110,9 +111,13 @@ export const teekConfig = defineTeekConfig({
               if (!fs.existsSync(indexFile)) continue;
               const href = `/星海智伴-项目/${entry.name}/`;
               indexLink.set(entry.name, href);
-              const frontmatter = fs.readFileSync(indexFile, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+              const raw = fs.readFileSync(indexFile, "utf8");
+              const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
               const title = frontmatter?.[1].match(/^title:\s*(.+?)\s*$/m)?.[1].replace(/^["\x27]|["\x27]$/g, "");
               if (title) indexLink.set(title, href);
+              // 侧边栏分组文案优先取 index.md 的一级标题（titleFormMd: true），所以 H1 也要作为键
+              const h1 = raw.replace(/^---\r?\n[\s\S]*?\r?\n---/, "").match(/^#\s+(.+?)\s*$/m)?.[1];
+              if (h1) indexLink.set(h1, href);
             }
             const attachIndexLink = (list: any[]) => {
               for (const item of list) {
