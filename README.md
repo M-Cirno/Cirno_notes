@@ -34,12 +34,13 @@ https://m-cirno.github.io/Cirno_notes/
 | 首页 | `/` | 站点首页与分区卡片 |
 | 轻客管家、星海智伴-项目、安心保项目 | 各自分区首页 | 项目线，平铺在顶栏 |
 | 面试题、算法 | `/面试与算法/`、`/算法/00_总览` | 面试与刷题专题 |
-| Agent 与 RAG | `/AI智能应用开发-Agent与RAG/` | 已独立成区的课程，仍保留顶层入口 |
 | Java / Spring | `/Java-Spring/` | 跨项目通用的 Java / Spring 原理 |
-| 课程资料（下拉） | 星海智伴、Java 后端开发-轻客管家、全部课程资料 | 课程类统一收进下拉，`activeMatch` 覆盖三个分区 |
+| 课程资料（下拉） | 星海智伴 → Agent 与 RAG → Java 后端开发-轻客管家 → 全部课程资料 | 课程类统一收进下拉，按课程性质排序，`activeMatch` 覆盖四个分区 |
 | 索引（下拉） | 分类、标签、归档、文章清单 | 由 `notes/@pages/` 生成 |
 
-下拉由 `notes/.vitepress/config.ts` 的 `nav` 配置，`items` 里的项带 `activeMatch`，进入对应分区时导航仍高亮。
+课程类分区（包括已独立成区的 `Agent 与 RAG`）全部收进下拉，顶栏只保留项目线（轻客管家、星海智伴-项目、安心保项目）与通用原理（Java / Spring）等入口。
+
+下拉由 `notes/.vitepress/config.ts` 的 `nav` 配置，`items` 里的项带 `activeMatch`，进入对应分区时下拉与对应项仍高亮。
 
 ## 目录结构
 
