@@ -1,5 +1,12 @@
+import fs from "node:fs";
+import path from "node:path";
 import { defineTeekConfig } from "../../packages/config";
 import { markFeaturedSidebar } from "./featured-sidebar";
+
+// 构建时的笔记根目录：pnpm notes:build 的 cwd 是 notes/，直接跑根脚本时是仓库根
+const NOTES_ROOT = fs.existsSync(path.join(process.cwd(), ".vitepress"))
+  ? process.cwd()
+  : path.join(process.cwd(), "notes");
 
 export const teekConfig = defineTeekConfig({
   teekHome: true,
@@ -89,19 +96,29 @@ export const teekConfig = defineTeekConfig({
               { text: "Agent 与 RAG", collapsed: false, items: agentItems },
             ];
           }
-          // 星海智伴-项目的三个分类目录只有 index.md，插件生成的目录分组不带 link，
-          // 会表现为「有空分组但点不进去」；这里按分类名把分组指向各自的 index 页。
+          // 星海智伴-项目的分类目录只有 index.md，侧边栏插件生成的分组不带 link，
+          // 会表现为「有空分组但点不进去」。这里构建时扫磁盘，按「目录名」和「index 的 title」
+          // 两张映射给分组补 link：改目录名、改 title、加 H1 都不需要再回来改代码。
+          // 只对该分区生效；扫不到目录就跳过，不影响其它分区。
           const projItems = multi["/星海智伴-项目/"];
-          if (Array.isArray(projItems)) {
-            const projIndex: Record<string, string> = {
-              业务: "/星海智伴-项目/业务/",
-              决策: "/星海智伴-项目/决策/",
-              bug记录: "/星海智伴-项目/bug记录/",
-            };
+          const projRoot = path.join(NOTES_ROOT, "星海智伴-项目");
+          if (Array.isArray(projItems) && fs.existsSync(projRoot)) {
+            const indexLink = new Map<string, string>();
+            for (const entry of fs.readdirSync(projRoot, { withFileTypes: true })) {
+              if (!entry.isDirectory()) continue;
+              const indexFile = path.join(projRoot, entry.name, "index.md");
+              if (!fs.existsSync(indexFile)) continue;
+              const href = `/星海智伴-项目/${entry.name}/`;
+              indexLink.set(entry.name, href);
+              const frontmatter = fs.readFileSync(indexFile, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+              const title = frontmatter?.[1].match(/^title:\s*(.+?)\s*$/m)?.[1].replace(/^["\x27]|["\x27]$/g, "");
+              if (title) indexLink.set(title, href);
+            }
             const attachIndexLink = (list: any[]) => {
               for (const item of list) {
-                if (!item) continue;
-                const href = typeof item.text === "string" ? projIndex[item.text] : undefined;
+                if (!item || typeof item.text !== "string") continue;
+                const plainText = item.text.replace(/<span class="tk-featured-star"[\s\S]*?<\/span>/g, "");
+                const href = indexLink.get(plainText);
                 if (href && !item.link) item.link = href;
                 if (Array.isArray(item.items) && item.items.length) attachIndexLink(item.items);
               }
