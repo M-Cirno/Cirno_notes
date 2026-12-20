@@ -124,6 +124,7 @@ export default defineConfig({
     siteTitle: "笔记",
     nav: [
       { text: "首页", link: "/" },
+      { text: "星海智伴", link: "/星海智伴/", activeMatch: "/星海智伴/" },
       { text: "轻客管家", link: "/轻客管家/", activeMatch: "/轻客管家/" },
       { text: "安心保项目", link: "/hm-insurance/", activeMatch: "/hm-insurance/" },
       { text: "面试题", link: "/面试与算法/", activeMatch: "/面试与算法/" },
