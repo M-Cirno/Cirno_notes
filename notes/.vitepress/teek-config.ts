@@ -89,6 +89,25 @@ export const teekConfig = defineTeekConfig({
               { text: "Agent 与 RAG", collapsed: false, items: agentItems },
             ];
           }
+          // 星海智伴-项目的三个分类目录只有 index.md，插件生成的目录分组不带 link，
+          // 会表现为「有空分组但点不进去」；这里按分类名把分组指向各自的 index 页。
+          const projItems = multi["/星海智伴-项目/"];
+          if (Array.isArray(projItems)) {
+            const projIndex: Record<string, string> = {
+              业务: "/星海智伴-项目/业务/",
+              决策: "/星海智伴-项目/决策/",
+              bug记录: "/星海智伴-项目/bug记录/",
+            };
+            const attachIndexLink = (list: any[]) => {
+              for (const item of list) {
+                if (!item) continue;
+                const href = typeof item.text === "string" ? projIndex[item.text] : undefined;
+                if (href && !item.link) item.link = href;
+                if (Array.isArray(item.items) && item.items.length) attachIndexLink(item.items);
+              }
+            };
+            attachIndexLink(projItems);
+          }
         }
         return data;
       },

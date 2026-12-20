@@ -17,12 +17,29 @@ https://m-cirno.github.io/Cirno_notes/
 
 - 本地全文搜索：使用 VitePress 本地搜索，搜索框、无结果提示等文案为中文。
 - 自动侧边栏：根据 `notes/` 下的目录和 Markdown 文件生成，忽略图片、资源目录和索引文件。
+- 分类入口：只有 `index.md` 的分类目录（如 `星海智伴-项目/业务/`）会在侧边栏生成可点击分组，链接由 `teek-config.ts` 的 `sidebarResolved` 补齐。
 - 文章索引：提供分类、标签、归档、文章清单四个独立页面，由 `notes/@pages/` 下的页面经 rewrites 生成。
 - 首页卡片：按分类、标签、置顶文章、文档分析排序展示。
 - 阅读辅助：字数统计、预计阅读时长、最后更新时间、上一篇/下一篇、二级和三级标题目录、代码行号、图片懒加载、带进度的返回顶部。
 - 精选标记：Markdown frontmatter 中设置 `top: true` 后，文章会在侧边栏标题前显示星标；本地开发时页面提供开关，可直接把 `top` 写回源文件。
 - 中文排版修正：针对中文标点导致 `**加粗**` 边界失效的情况，在 Markdown 渲染阶段自动补齐必要的空格，不修改正文文字和链接。
 - 自动部署：推送到 `main` 分支后，由 GitHub Actions 构建并发布到 GitHub Pages。
+
+## 顶部导航
+
+顶栏按内容线组织，课程类不再各占一项：
+
+| 导航项 | 指向 | 说明 |
+| --- | --- | --- |
+| 首页 | `/` | 站点首页与分区卡片 |
+| 轻客管家、星海智伴-项目、安心保项目 | 各自分区首页 | 项目线，平铺在顶栏 |
+| 面试题、算法 | `/面试与算法/`、`/算法/00_总览` | 面试与刷题专题 |
+| Agent 与 RAG | `/AI智能应用开发-Agent与RAG/` | 已独立成区的课程，仍保留顶层入口 |
+| Java / Spring | `/Java-Spring/` | 跨项目通用的 Java / Spring 原理 |
+| 课程资料（下拉） | 星海智伴、Java 后端开发-轻客管家、全部课程资料 | 课程类统一收进下拉，`activeMatch` 覆盖三个分区 |
+| 索引（下拉） | 分类、标签、归档、文章清单 | 由 `notes/@pages/` 生成 |
+
+下拉由 `notes/.vitepress/config.ts` 的 `nav` 配置，`items` 里的项带 `activeMatch`，进入对应分区时导航仍高亮。
 
 ## 目录结构
 
@@ -39,6 +56,10 @@ https://m-cirno.github.io/Cirno_notes/
 │  ├─ public/                          静态资源
 │  ├─ index.md                         首页
 │  ├─ hm-insurance/                    安心保项目笔记
+│  ├─ 轻客管家/                         轻客管家项目的业务与项目剖析
+│  ├─ 星海智伴/                         星海智伴课程：讲义、接口文档、扩展文档
+│  ├─ 星海智伴-项目/                    星海智伴项目个人记录：业务 / 决策 / bug记录
+│  ├─ Java-Spring/                     跨项目通用的 Java / Spring 原理（IOC、AOP、Boot、MyBatis、并发等）
 │  ├─ 面试与算法/                       面试题与算法专题
 │  ├─ 算法/                            算法知识点与题目清单
 │  ├─ AI智能应用开发-Agent与RAG/        Agent、RAG 与 LangGraph 课程
@@ -64,7 +85,7 @@ https://m-cirno.github.io/Cirno_notes/
 └─ pnpm-lock.yaml                      依赖锁文件
 ```
 
-`notes/` 下目前约有 300 篇 Markdown，一级栏目为首页上展示的六个内容分类。
+`notes/` 下目前约有 300 篇 Markdown。一级栏目按内容线分成三类：课程（`星海智伴/`、`Java后端开发-轻客管家/`、`课程资料/`、`AI智能应用开发-Agent与RAG/`）、项目（`轻客管家/`、`星海智伴-项目/`、`hm-insurance/`）、通用原理（`Java-Spring/`），另有面试与算法专题。
 
 ## 快速开始
 
