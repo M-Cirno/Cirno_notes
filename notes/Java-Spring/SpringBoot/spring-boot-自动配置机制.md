@@ -3,8 +3,8 @@ title: "Spring Boot 自动配置机制"
 date: 2026-12-07
 description: "starter 提供候选清单，条件注解决定谁生效，用户定义永远优先；自动配置只补没登记的 bean 和没写的属性值，不修补用户自己造的对象。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "SpringBoot"
 tags:
   - "Java"
   - "SpringBoot"

@@ -3,8 +3,8 @@ title: "Spring IOC 容器：进入单例池"
 date: 2026-12-10
 description: "addSingleton 的五件事、后续 getBean 的缓存命中、入池前一致性检查、提前代理避免早期引用不一致的机制与三种分支对照。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "IOC容器"
 tags:
   - "Java"
   - "SpringBoot"

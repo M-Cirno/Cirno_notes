@@ -3,8 +3,8 @@ title: "Spring IOC 容器：四阶段总览"
 date: 2026-12-09
 description: "从 BeanDefinition 到单例池的四阶段装配线：实例化、属性填充、初始化、进入单例池；每阶段的对象状态与不可换序的原因。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "IOC容器"
 tags:
   - "Java"
   - "SpringBoot"
@@ -91,7 +91,7 @@ Spring 容器创建 Bean 的过程是一条四工位的装配线：**实例化 �
 
 ## 相关
 
-- [Spring 框架模块架构](./spring框架模块架构.md)：四个阶段在 `spring-beans` / `spring-context` 模块中的位置
+- [Spring 框架模块架构](../SpringBoot/spring框架模块架构.md)：四个阶段在 `spring-beans` / `spring-context` 模块中的位置
 - [Spring IOC 容器：实例化](./IOC容器-一实例化.md)
 - [Spring IOC 容器：属性填充](./IOC容器-二属性填充.md)
 - [Spring IOC 容器：初始化](./IOC容器-三初始化.md)

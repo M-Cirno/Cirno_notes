@@ -3,8 +3,8 @@ title: "Spring IOC 容器：实例化"
 date: 2026-12-09
 description: "实例化阶段的四条创建路径、构造器推断规则、两种实例化策略、BeanWrapper 产出，以及不同创建方式对对象初始状态的影响。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "IOC容器"
 tags:
   - "Java"
   - "SpringBoot"
@@ -92,4 +92,4 @@ sidebarSort: 2
 - [Spring IOC 容器：四阶段总览](./IOC容器-四阶段总览.md)：本阶段在装配线中的位置
 - [Spring IOC 容器：属性填充](./IOC容器-二属性填充.md)：字段注入与构造器注入的阶段差异
 - [Spring IOC 容器：进入单例池](./IOC容器-四进入单例池.md)：构造器循环依赖为何救不了
-- [Spring 框架模块架构](./spring框架模块架构.md)：`spring-beans` 模块的职责
+- [Spring 框架模块架构](../SpringBoot/spring框架模块架构.md)：`spring-beans` 模块的职责

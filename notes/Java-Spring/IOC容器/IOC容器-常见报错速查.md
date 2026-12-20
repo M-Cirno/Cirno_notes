@@ -3,8 +3,8 @@ title: "IOC 容器常见报错速查"
 date: 2026-12-10
 description: "按四阶段分类的 IOC 容器常见报错：异常类名定位阶段、现象根因排查入口、容易记混的几条。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "IOC容器"
 tags:
   - "Java"
   - "SpringBoot"

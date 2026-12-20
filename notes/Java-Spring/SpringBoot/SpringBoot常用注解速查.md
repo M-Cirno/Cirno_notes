@@ -3,8 +3,8 @@ title: "Spring Boot 常用注解速查"
 date: 2026-12-17
 description: "按十类功能梳理常用注解的定义、作用、实用场景与示例：启动配置、组件注册、依赖注入、请求处理、数据与序列化、配置读取、事务管理、条件注解、MyBatis 与 MyBatis-Plus、其他常用注解。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "SpringBoot"
 tags:
   - "Java"
   - "Spring Boot"
@@ -1005,7 +1005,7 @@ List<Clue> selectByStatusAndOwner(
 
 ### 相关
 
-- [MyBatis-Plus核心能力](./MyBatis-Plus核心能力.md)：Wrapper 条件构造器、四个内置能力的挂载位置
+- [MyBatis-Plus核心能力](../MyBatis/MyBatis-Plus核心能力.md)：Wrapper 条件构造器、四个内置能力的挂载位置
 
 ## 十、其他常用注解
 

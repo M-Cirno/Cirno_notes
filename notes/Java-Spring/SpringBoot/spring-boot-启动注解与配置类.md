@@ -3,8 +3,8 @@ title: "Spring Boot 启动注解与配置类"
 date: 2026-12-07
 description: "@SpringBootApplication 是三个注解的组合；主类只是被读取的配置源，yml 给值、配置类给 bean，定义在前、创建在后。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "SpringBoot"
 tags:
   - "Java"
   - "SpringBoot"
@@ -101,8 +101,8 @@ top: true
 
 ## 相关
 
-- [回调：框架扩展点与三层调用链](./回调-框架扩展点与三层调用链.md)：哪些代码由框架反调、三层里谁在真正调用谁
+- [回调：框架扩展点与三层调用链](../认证与扩展/回调-框架扩展点与三层调用链.md)：哪些代码由框架反调、三层里谁在真正调用谁
 - [自动配置机制](./spring-boot-自动配置机制.md)：starter 清单、加载规则、冲突处理、缺失补全
 - Spring Bean：扫描注入与作用域（已回滚至收件箱草稿，待改写）：Bean 的注册、注入与生命周期
-- [线程上下文-ThreadLocal与UserContext](./线程上下文-ThreadLocal与UserContext.md)：单例 Bean 保持无状态的具体做法
+- [线程上下文-ThreadLocal与UserContext](../并发/线程上下文-ThreadLocal与UserContext.md)：单例 Bean 保持无状态的具体做法
 - [Spring Boot 常用注解速查](./SpringBoot常用注解速查.md)：八类注解的定义、场景与示例；本篇讲其中组合注解为什么生效

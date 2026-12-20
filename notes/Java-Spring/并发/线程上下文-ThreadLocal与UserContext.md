@@ -3,8 +3,8 @@ title: "线程上下文：ThreadLocal 与 UserContext"
 date: 2026-12-06
 description: "静态 ThreadLocal 只是一把钥匙，数据存在各线程自己的 map 里；污染不来自并发，只来自线程复用没清理。DTO 也能隔离，但切面拿不到它。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "并发"
 tags:
   - "Java"
   - "并发"

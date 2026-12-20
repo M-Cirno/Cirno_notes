@@ -3,8 +3,8 @@ title: "Spring 框架模块架构"
 date: 2026-12-09
 description: "Spring Framework 按依赖层次分成六层：核心容器、AOP、数据访问、Web、测试与消息，Boot 与 Cloud 在其上；上层依赖下层，核心容器不依赖任何上层模块。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "SpringBoot"
 tags:
   - "Java"
   - "SpringBoot"
@@ -94,4 +94,4 @@ Spring Framework 是一组按**依赖层次**分层的模块，从下往上依�
 
 - [spring-boot-启动注解与配置类](./spring-boot-启动注解与配置类.md)：核心容器之上的启动机制
 - [spring-boot-自动配置机制](./spring-boot-自动配置机制.md)：starter 如何把模块变成默认配置
-- [回调：框架扩展点与三层调用链](./回调-框架扩展点与三层调用链.md)：AOP 与扩展点在调用链上的落点
+- [回调：框架扩展点与三层调用链](../认证与扩展/回调-框架扩展点与三层调用链.md)：AOP 与扩展点在调用链上的落点

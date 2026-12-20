@@ -3,8 +3,8 @@ title: "Spring IOC 容器：属性填充"
 date: 2026-12-10
 description: "populateBean 四步流程、四种注入方式与多候选收敛规则、三级缓存解决循环依赖的时序，以及注解位置与解析策略的正交关系。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "IOC容器"
 tags:
   - "Java"
   - "SpringBoot"

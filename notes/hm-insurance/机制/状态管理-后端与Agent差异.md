@@ -71,4 +71,4 @@ tags:
 
 - [pregel-状态与持久化](./pregel-状态与持久化.md)：通道合并与 checkpoint 的底层机制
 - [state-字段与更新路径](./state-字段与更新路径.md)：项目里状态字段怎么读写
-- [线程上下文-ThreadLocal与UserContext](../../轻客管家/机制/线程上下文-ThreadLocal与UserContext.md)：Java 后端侧的同一条判据
+- [线程上下文-ThreadLocal与UserContext](../../Java-Spring/并发/线程上下文-ThreadLocal与UserContext.md)：Java 后端侧的同一条判据

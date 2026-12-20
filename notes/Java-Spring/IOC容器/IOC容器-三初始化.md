@@ -3,8 +3,8 @@ title: "Spring IOC 容器：初始化"
 date: 2026-12-10
 description: "initializeBean 四步、手写与框架的差别、真实业务场景三环节代码、@Bean 与 @Component 辨析，以及广义初始化阶段与狭义初始化方法的区分。"
 categories:
-  - "轻客管家项目"
-  - "机制"
+  - "技术笔记"
+  - "IOC容器"
 tags:
   - "Java"
   - "SpringBoot"
@@ -213,5 +213,5 @@ public class OrderService {
 - [Spring IOC 容器：四阶段总览](./IOC容器-四阶段总览.md)
 - [Spring IOC 容器：属性填充](./IOC容器-二属性填充.md)：本阶段只跑初始化、不填依赖
 - [Spring IOC 容器：进入单例池](./IOC容器-四进入单例池.md)：BPP 后置生成的代理如何入池
-- [Spring 框架模块架构](./spring框架模块架构.md)：`spring-context` 与 `spring-aop` 的关系
-- [回调：框架扩展点与三层调用链](./回调-框架扩展点与三层调用链.md)：BPP 作为扩展点的位置
+- [Spring 框架模块架构](../SpringBoot/spring框架模块架构.md)：`spring-context` 与 `spring-aop` 的关系
+- [回调：框架扩展点与三层调用链](../认证与扩展/回调-框架扩展点与三层调用链.md)：BPP 作为扩展点的位置
