@@ -1,0 +1,49 @@
+<svg viewBox="0 0 680 390" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>二叉查找树左小右大，有序插入退化为斜链表</title>
+<desc>平衡插入时形成正常二叉查找树，查找 O(log n)；按 1 到 5 有序插入则退化为单链，树高等于节点数，查找退回 O(n)。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="390" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">二叉查找树：左小右大，有序插入会退化</text>
+
+<rect x="40" y="42" width="292" height="250" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">① 平衡插入：查找 O(log n)</text>
+<path d="M186 108L120 166M186 108L252 166M120 166L84 224M120 166L156 224M252 166L288 224" fill="none" stroke="#185FA5" stroke-width="1.2"/>
+<circle cx="186" cy="108" r="17" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.8"/>
+<text x="186" y="112" font-size="10" fill="#0C447C" text-anchor="middle">8</text>
+<circle cx="120" cy="166" r="17" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.8"/>
+<text x="120" y="170" font-size="10" fill="#0C447C" text-anchor="middle">3</text>
+<circle cx="252" cy="166" r="17" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.8"/>
+<text x="252" y="170" font-size="10" fill="#0C447C" text-anchor="middle">10</text>
+<circle cx="84" cy="224" r="17" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.8"/>
+<text x="84" y="228" font-size="10" fill="#0C447C" text-anchor="middle">1</text>
+<circle cx="156" cy="224" r="17" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.8"/>
+<text x="156" y="228" font-size="10" fill="#0C447C" text-anchor="middle">6</text>
+<circle cx="288" cy="224" r="17" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.8"/>
+<text x="288" y="228" font-size="10" fill="#0C447C" text-anchor="middle">14</text>
+<text x="56" y="264" font-size="9" fill="#0C447C">每个节点只存 1 个关键字</text>
+<text x="56" y="280" font-size="9" fill="#185FA5">树高 = 查找次数</text>
+
+<rect x="348" y="42" width="292" height="250" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="364" y="62" font-size="11" font-weight="500" fill="#501313">② 有序插入 → 退化成链表</text>
+<path d="M390 98L430 136L470 174L510 212L550 250" fill="none" stroke="#A32D2D" stroke-width="1.2"/>
+<circle cx="390" cy="98" r="15" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.8"/>
+<text x="390" y="102" font-size="10" fill="#501313" text-anchor="middle">1</text>
+<circle cx="430" cy="136" r="15" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.8"/>
+<text x="430" y="140" font-size="10" fill="#501313" text-anchor="middle">2</text>
+<circle cx="470" cy="174" r="15" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.8"/>
+<text x="470" y="178" font-size="10" fill="#501313" text-anchor="middle">3</text>
+<circle cx="510" cy="212" r="15" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.8"/>
+<text x="510" y="216" font-size="10" fill="#501313" text-anchor="middle">4</text>
+<circle cx="550" cy="250" r="15" fill="#FFFFFF" stroke="#A32D2D" stroke-width="0.8"/>
+<text x="550" y="254" font-size="10" fill="#501313" text-anchor="middle">5</text>
+<text x="364" y="280" font-size="9" fill="#501313">树高 = n，查找退回 O(n)</text>
+
+<text x="40" y="328" font-size="11" font-weight="500" fill="#26215C">症结：不分多路，且不平衡时树高不可控</text>
+<text x="40" y="354" font-size="9" fill="#5F5E5A">改进方向：保持平衡（AVL），或让每个节点存更多键（B 树）</text>
+</svg>

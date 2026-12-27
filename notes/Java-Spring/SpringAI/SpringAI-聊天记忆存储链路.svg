@@ -1,0 +1,45 @@
+<svg viewBox="0 0 680 470" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Spring AI 用 MessageChatMemoryAdvisor + RedisChatMemoryService 存聊天记忆的链路</title>
+<desc>请求带 chatId 进入 ChatClient，MessageChatMemoryAdvisor 前置从 Redis 读历史 Message、后置把新旧 Message 写回 Redis；会话索引用另一个 Set 结构。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="470" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">Spring AI 记忆：Advisor 前后拦截，Redis 存两套结构</text>
+
+<rect x="40" y="42" width="600" height="58" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#26215C">ChatController /ai/chat?prompt=...&amp;chatId=...</text>
+<text x="56" y="84" font-size="9" fill="#534AB7">chatHistoryService.save(userId, chatId) 先登记会话；advisors 传 CONVERSATION_ID = chatId</text>
+
+<path d="M340 100L340 116" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="118" width="600" height="96" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="138" font-size="11" font-weight="500" fill="#0C447C">MessageChatMemoryAdvisor（框架提供的 AOP 式拦截）</text>
+<text x="56" y="160" font-size="9" fill="#0C447C">前置：调 ChatMemory.get(chatId) 取历史 Message，拼进 prompt 上下文</text>
+<text x="56" y="180" font-size="9" fill="#185FA5">后置：调 ChatMemory.add(chatId, 本轮用户问题 + 模型回复) 写回</text>
+<text x="56" y="202" font-size="9" fill="#185FA5">ChatMemory 是接口——项目自己实现它，就能换存储（这里是 Redis）</text>
+
+<path d="M340 214L340 230" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="232" width="600" height="106" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="252" font-size="11" font-weight="500" fill="#04342C">RedisChatMemoryService implements ChatMemory</text>
+<text x="56" y="274" font-size="9" fill="#04342C">add：List&lt;Message&gt; → Msg（加 createTime）→ JSON 串 → leftPushAll</text>
+<text x="56" y="294" font-size="9" fill="#0F6E56">get：range 取 JSON → Msg → 按 createTime 升序 → toMessage() 还原</text>
+<text x="56" y="314" font-size="9" fill="#0F6E56">Msg 是中间类型：补排序时间 + 绕开 Message 不能直接序列化</text>
+
+<rect x="40" y="354" width="290" height="66" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="374" font-size="10" font-weight="500" fill="#412402">chat:memory:{chatId}</text>
+<text x="56" y="394" font-size="9" fill="#412402">Redis List，每元素一条 Msg 的 JSON</text>
+<text x="56" y="410" font-size="9" fill="#854F0B">存的是所有消息，非仅最近 N 条</text>
+
+<rect x="350" y="354" width="290" height="66" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="366" y="374" font-size="10" font-weight="500" fill="#412402">chat:history:{userId}</text>
+<text x="366" y="394" font-size="9" fill="#412402">Redis Set，元素是 chatId</text>
+<text x="366" y="410" font-size="9" fill="#854F0B">会话索引，供 /ai/history 列会话</text>
+
+<text x="40" y="446" font-size="11" font-weight="500" fill="#26215C">两套结构分离：Set 管"有哪些会话"，List 管"某会话的具体消息"</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg viewBox="0 0 680 430" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>若依功能权限从三张表到 LoginUser 权限集合的流转</title>
+<desc>用户关联角色、角色关联菜单、菜单存权限标识；登录时按用户查角色、按角色查菜单权限，合并成权限 Set 放进 LoginUser；超管直接给通配串。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="430" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">权限不挂在用户上：用户 → 角色 → 菜单，权限标识存在菜单行里</text>
+
+<rect x="40" y="42" width="600" height="88" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">三张表的设计</text>
+<rect x="56" y="74" width="165" height="42" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="138" y="91" font-size="9" fill="#0C447C" text-anchor="middle">sys_user</text>
+<text x="138" y="107" font-size="9" fill="#185FA5" text-anchor="middle">用户</text>
+<rect x="256" y="74" width="165" height="42" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="338" y="91" font-size="9" fill="#0C447C" text-anchor="middle">sys_user_role</text>
+<text x="338" y="107" font-size="9" fill="#185FA5" text-anchor="middle">用户↔角色关联</text>
+<rect x="456" y="74" width="165" height="42" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="538" y="91" font-size="9" fill="#0C447C" text-anchor="middle">sys_role</text>
+<text x="538" y="107" font-size="9" fill="#185FA5" text-anchor="middle">角色</text>
+<text x="56" y="126" font-size="9" fill="#0C447C">角色再经 sys_role_menu 关联 sys_menu，菜单行的 perms 列存权限标识</text>
+
+<path d="M340 130L340 148" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="150" width="600" height="108" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="170" font-size="11" font-weight="500" fill="#26215C">登录时组装（SysPermissionService.getMenuPermission）</text>
+<text x="56" y="192" font-size="9" fill="#26215C">超管 userId=1 → 直接 add("*:*:*")，不查表</text>
+<text x="56" y="214" font-size="9" fill="#26215C">普通用户 → 取他的角色 → 每个角色查 sys_menu.perms → 合并进 Set</text>
+<text x="56" y="238" font-size="9" fill="#534AB7">SQL：distinct m.perms from sys_menu m join sys_role_menu rm where role_id=?</text>
+<text x="56" y="252" font-size="9" fill="#534AB7">只取 status=0 启用的菜单</text>
+
+<path d="M340 258L340 274" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="276" width="600" height="76" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="296" font-size="11" font-weight="500" fill="#04342C">登录用户对象</text>
+<text x="56" y="318" font-size="9" fill="#04342C">UserDetailsServiceImpl → new LoginUser(user, 权限集合)</text>
+<text x="56" y="338" font-size="9" fill="#0F6E56">权限集合存进 Redis，后续请求从 token 反查时带上</text>
+
+<rect x="40" y="368" width="600" height="44" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="388" font-size="10" font-weight="500" fill="#412402">新增功能时：建菜单行填 perms，勾给角色即可，用户不用动</text>
+<text x="56" y="405" font-size="9" fill="#854F0B">改角色的菜单勾选 = 批量改一批用户的权限，这是 RBAC 的收益</text>
+</svg>

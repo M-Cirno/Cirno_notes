@@ -1,0 +1,60 @@
+<svg viewBox="0 0 680 495" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>若依脚手架八个后端模块的职责与依赖分层</title>
+<desc>common 提供工具类无依赖；system 管用户角色菜单；framework 用 Spring Security、AOP、Redis 把通用能力组装成框架；generator 生成 CRUD；nursing-platform 放业务；quartz 管定时；admin 是启动入口聚合全部。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="495" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">若依后端八模块：越往上越具体，依赖只向下</text>
+
+<rect x="40" y="42" width="600" height="60" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#26215C">启动聚合层</text>
+<rect x="240" y="50" width="180" height="44" rx="6" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.5"/>
+<text x="330" y="68" font-size="10" fill="#26215C" text-anchor="middle">xhzb-admin</text>
+<text x="330" y="84" font-size="9" fill="#534AB7" text-anchor="middle">main 入口·启动全部</text>
+
+<path d="M330 102L330 118" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="120" width="600" height="82" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="140" font-size="11" font-weight="500" fill="#04342C">业务与工具层</text>
+<rect x="56" y="150" width="168" height="40" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="140" y="166" font-size="9" fill="#04342C" text-anchor="middle">nursing-platform</text>
+<text x="140" y="182" font-size="9" fill="#0F6E56" text-anchor="middle">护理项目·计划业务</text>
+<rect x="232" y="150" width="150" height="40" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="307" y="166" font-size="9" fill="#04342C" text-anchor="middle">generator</text>
+<text x="307" y="182" font-size="9" fill="#0F6E56" text-anchor="middle">代码生成器</text>
+<rect x="390" y="150" width="130" height="40" rx="6" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="455" y="166" font-size="9" fill="#04342C" text-anchor="middle">quartz</text>
+<text x="455" y="182" font-size="9" fill="#0F6E56" text-anchor="middle">定时任务</text>
+
+<path d="M200 202L200 218" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M430 202L430 218" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="220" width="600" height="92" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+<text x="56" y="240" font-size="11" font-weight="500" fill="#0C447C">框架装配层</text>
+<rect x="56" y="250" width="270" height="50" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="191" y="268" font-size="10" fill="#0C447C" text-anchor="middle">xhzb-framework</text>
+<text x="191" y="286" font-size="9" fill="#185FA5" text-anchor="middle">Security·JWT·AOP·Redis·动态数据源</text>
+<rect x="334" y="250" width="186" height="50" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="427" y="268" font-size="10" fill="#0C447C" text-anchor="middle">xhzb-system</text>
+<text x="427" y="286" font-size="9" fill="#185FA5" text-anchor="middle">用户·角色·菜单·字典</text>
+
+<path d="M250 312L250 328" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M430 312L430 328" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="40" y="330" width="600" height="82" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="350" font-size="11" font-weight="500" fill="#412402">地基工具层</text>
+<rect x="200" y="358" width="280" height="46" rx="6" fill="#FFFFFF" stroke="#854F0B" stroke-width="0.5"/>
+<text x="340" y="376" font-size="10" fill="#412402" text-anchor="middle">xhzb-common</text>
+<text x="340" y="394" font-size="9" fill="#854F0B" text-anchor="middle">工具类·常量·AjaxResult·BaseController</text>
+
+<rect x="40" y="430" width="600" height="50" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+<text x="56" y="450" font-size="10" font-weight="500" fill="#501313">读代码的顺序（自下而上）</text>
+<text x="56" y="468" font-size="9" fill="#501313">common → system → framework → 一个业务模块（护理项目）→ generator/quartz → admin 启动</text>
+
+<text x="40" y="490" font-size="9" fill="#5F5E5A">箭头是依赖方向：下层不认识上层，换掉业务模块不动地基</text>
+</svg>

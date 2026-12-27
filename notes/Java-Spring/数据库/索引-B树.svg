@@ -1,0 +1,52 @@
+<svg viewBox="0 0 680 380" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>B 树一个节点存多个键和数据、多路分叉，树高压到 2 到 4 层</title>
+<desc>B 树每个节点含多个键与对应数据行，所有叶子同一层，一次磁盘 IO 读入一页多个键；缺点是节点存数据导致分叉数变小，范围查询需中序回溯。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="380" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">B 树：多键多路，节点同时存键与数据</text>
+
+<rect x="40" y="42" width="600" height="242" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#04342C">① 三阶 B 树结构（格内 = 键 + 数据）</text>
+
+<path d="M340 106L170 178M340 106L340 178M340 106L510 178" fill="none" stroke="#0F6E56" stroke-width="1.2"/>
+<path d="M170 212L110 278M170 212L230 278M510 212L450 278M510 212L570 278" fill="none" stroke="#0F6E56" stroke-width="1.2"/>
+
+<rect x="280" y="84" width="120" height="34" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+<line x1="340" y1="84" x2="340" y2="118" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="310" y="105" font-size="9" fill="#04342C" text-anchor="middle">10·数据</text>
+<text x="370" y="105" font-size="9" fill="#04342C" text-anchor="middle">20·数据</text>
+
+<rect x="110" y="156" width="120" height="34" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+<line x1="170" y1="156" x2="170" y2="190" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="140" y="177" font-size="9" fill="#04342C" text-anchor="middle">5·数据</text>
+<text x="200" y="177" font-size="9" fill="#04342C" text-anchor="middle">8·数据</text>
+
+<rect x="280" y="156" width="120" height="34" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+<line x1="340" y1="156" x2="340" y2="190" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="310" y="177" font-size="9" fill="#04342C" text-anchor="middle">13·数据</text>
+<text x="370" y="177" font-size="9" fill="#04342C" text-anchor="middle">17·数据</text>
+
+<rect x="450" y="156" width="120" height="34" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+<line x1="510" y1="156" x2="510" y2="190" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="480" y="177" font-size="9" fill="#04342C" text-anchor="middle">25·数据</text>
+<text x="540" y="177" font-size="9" fill="#04342C" text-anchor="middle">30·数据</text>
+
+<rect x="56" y="262" width="108" height="30" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="110" y="281" font-size="9" fill="#04342C" text-anchor="middle">1,3·数据</text>
+<rect x="176" y="262" width="108" height="30" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="230" y="281" font-size="9" fill="#04342C" text-anchor="middle">6,7·数据</text>
+<rect x="396" y="262" width="108" height="30" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="450" y="281" font-size="9" fill="#04342C" text-anchor="middle">22,24·数据</text>
+<rect x="516" y="262" width="108" height="30" rx="4" fill="#FFFFFF" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="570" y="281" font-size="9" fill="#04342C" text-anchor="middle">28,35·数据</text>
+
+<text x="40" y="312" font-size="11" font-weight="500" fill="#26215C">一次 IO 读一页多键，树高压到 2~4 层；所有叶子同层</text>
+<text x="40" y="338" font-size="9" fill="#5F5E5A">缺点：非叶也存整行 → 分叉少；范围查询需回溯</text>
+<text x="40" y="362" font-size="9" fill="#5F5E5A">改进：非叶只存键不存数据，全部数据放叶子并串成链表 → B+ 树</text>
+</svg>

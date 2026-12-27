@@ -1,0 +1,52 @@
+<svg viewBox="0 0 680 360" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>QuestionAnswerAdvisor 内部：直接对原始问题向量检索，LLM 只在最后出现一次</title>
+<desc>用户原话经默认 QueryTransformer 原样取出，embedding 后向量相似度检索，命中文档拼成 context，最后才调用一次 LLM 生成回答；检索段没有 LLM 判断。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="360" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">检索段无 LLM：原话直接向量化，LLM 只在最后调一次</text>
+
+<rect x="40" y="42" width="600" height="150" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5" stroke-dasharray="5 3"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#0C447C">QuestionAnswerAdvisor 内部（纯检索，无模型判断）</text>
+
+<rect x="56" y="78" width="128" height="48" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="120" y="98" font-size="9" fill="#0C447C" text-anchor="middle">用户原话</text>
+<text x="120" y="114" font-size="9" fill="#185FA5" text-anchor="middle">userText</text>
+
+<path d="M184 102L204 102" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="206" y="78" width="140" height="48" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="276" y="98" font-size="9" fill="#0C447C" text-anchor="middle">默认 QueryTransformer</text>
+<text x="276" y="114" font-size="9" fill="#185FA5" text-anchor="middle">原样取用，不改写</text>
+
+<path d="M346 102L366 102" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="368" y="78" width="128" height="48" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="432" y="98" font-size="9" fill="#0C447C" text-anchor="middle">embedding + 检索</text>
+<text x="432" y="114" font-size="9" fill="#185FA5" text-anchor="middle">topK=10 阈值 0.7</text>
+
+<path d="M496 102L516 102" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="518" y="78" width="106" height="48" rx="6" fill="#FFFFFF" stroke="#185FA5" stroke-width="0.5"/>
+<text x="571" y="98" font-size="9" fill="#0C447C" text-anchor="middle">拼成 context</text>
+<text x="571" y="114" font-size="9" fill="#185FA5" text-anchor="middle">注入 prompt</text>
+
+<text x="56" y="154" font-size="9" fill="#0C447C">不判断要不要检索、不改查询词、不改指代——无条件</text>
+<text x="56" y="174" font-size="9" fill="#185FA5">"你好"也会检索 10 条；"它多少钱"直接拿"它多少钱"去搜</text>
+
+<path d="M340 192L340 210" fill="none" stroke="#534AB7" stroke-width="1.5" marker-end="url(#ar)"/>
+
+<rect x="180" y="212" width="320" height="46" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="340" y="232" font-size="10" font-weight="500" fill="#04342C" text-anchor="middle">DeepSeek 第 1 次也是唯一 1 次检索决策</text>
+<text x="340" y="248" font-size="9" fill="#0F6E56" text-anchor="middle">拿 context + 原问题生成回答</text>
+
+<rect x="40" y="278" width="600" height="66" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text x="56" y="298" font-size="10" font-weight="500" fill="#412402">想要 LLM 参与检索，Spring AI 有现成扩展点，但本项目没用</text>
+<text x="56" y="318" font-size="9" fill="#412402">自定义 QueryTransformer 改写；或换 RetrievalAugmentationAdvisor</text>
+<text x="56" y="336" font-size="9" fill="#854F0B">混合检索、重排、查询改写、按需检索都要自己配</text>
+</svg>

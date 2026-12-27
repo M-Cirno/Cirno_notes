@@ -1,0 +1,58 @@
+<svg viewBox="0 0 680 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>B+ 树非叶只存键、数据在叶子且叶子串成双向链表</title>
+<desc>三层 B+ 树：根节点存 10、20 三路分叉，中层存 7、15、25，六个叶子存全部数据且按键值单调递增，叶子间用双向链表相连。</desc>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif; }</style>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+<marker id="ar-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="680" height="400" rx="12" fill="#F1EFE8"/>
+
+<text x="40" y="26" font-size="13" font-weight="500" fill="#26215C">B+ 树：非叶只存键，数据全在叶子并串成链表</text>
+
+<rect x="40" y="42" width="600" height="272" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="56" y="62" font-size="11" font-weight="500" fill="#26215C">① 非叶仅存键（索引层）　② 叶子存数据 + 双向链表</text>
+
+<path d="M312 112L150 156M340 112L340 156M368 112L530 156" fill="none" stroke="#534AB7" stroke-width="1.2"/>
+<path d="M150 188L92 247M150 188L191 247M340 188L290 247M340 188L389 247M530 188L488 247M530 188L587 247" fill="none" stroke="#534AB7" stroke-width="1.2"/>
+
+<rect x="280" y="80" width="120" height="32" rx="4" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+<line x1="340" y1="80" x2="340" y2="112" stroke="#534AB7" stroke-width="0.5"/>
+<text x="310" y="101" font-size="10" fill="#26215C" text-anchor="middle">10</text>
+<text x="370" y="101" font-size="10" fill="#26215C" text-anchor="middle">20</text>
+
+<rect x="105" y="156" width="90" height="32" rx="4" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+<text x="150" y="177" font-size="10" fill="#26215C" text-anchor="middle">7</text>
+<rect x="295" y="156" width="90" height="32" rx="4" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+<text x="340" y="177" font-size="10" fill="#26215C" text-anchor="middle">15</text>
+<rect x="485" y="156" width="90" height="32" rx="4" fill="#FFFFFF" stroke="#534AB7" stroke-width="0.8"/>
+<text x="530" y="177" font-size="10" fill="#26215C" text-anchor="middle">25</text>
+
+<rect x="52" y="247" width="80" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="92" y="266" font-size="9" fill="#04342C" text-anchor="middle">1,3,5</text>
+<text x="92" y="282" font-size="8" fill="#0F6E56" text-anchor="middle">数据</text>
+<rect x="151" y="247" width="80" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="191" y="266" font-size="9" fill="#04342C" text-anchor="middle">7,8,9</text>
+<text x="191" y="282" font-size="8" fill="#0F6E56" text-anchor="middle">数据</text>
+<rect x="250" y="247" width="80" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="290" y="266" font-size="9" fill="#04342C" text-anchor="middle">10,12,13</text>
+<text x="290" y="282" font-size="8" fill="#0F6E56" text-anchor="middle">数据</text>
+<rect x="349" y="247" width="80" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="389" y="266" font-size="9" fill="#04342C" text-anchor="middle">15,17,19</text>
+<text x="389" y="282" font-size="8" fill="#0F6E56" text-anchor="middle">数据</text>
+<rect x="448" y="247" width="80" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="488" y="266" font-size="9" fill="#04342C" text-anchor="middle">20,22,23</text>
+<text x="488" y="282" font-size="8" fill="#0F6E56" text-anchor="middle">数据</text>
+<rect x="547" y="247" width="80" height="44" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.8"/>
+<text x="587" y="266" font-size="9" fill="#04342C" text-anchor="middle">25,28,30</text>
+<text x="587" y="282" font-size="8" fill="#0F6E56" text-anchor="middle">数据</text>
+
+<path d="M132 269L151 269M231 269L250 269M330 269L349 269M429 269L448 269M528 269L547 269" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-start="url(#ar-teal)" marker-end="url(#ar-teal)"/>
+
+<text x="40" y="342" font-size="11" font-weight="500" fill="#26215C">一页塞上千键 → 树更矮；范围查询沿叶子链表顺序扫</text>
+<text x="40" y="368" font-size="9" fill="#5F5E5A">InnoDB 聚簇索引叶子存整行；二级索引叶子存主键，需回表</text>
+</svg>
